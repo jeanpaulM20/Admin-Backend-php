@@ -23,11 +23,14 @@ struct WorkoutSessionView: View {
     var body: some View {
         ZStack {
             AppColor.background.ignoresSafeArea()
-            if recorder.phase == .finished {
-                summary
-            } else {
-                liveView
+            Group {
+                if recorder.phase == .finished {
+                    summary
+                } else {
+                    liveView
+                }
             }
+            .windowControlsClearance()
         }
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
@@ -221,9 +224,20 @@ struct WorkoutSessionView: View {
 
     // MARK: Grosse Karte — Übersicht wie Komoot, Werte kompakt darunter
 
+    /// In niedrigen Fenstern (iPad: Fenster, geteilte Ansicht) scrollt der
+    /// Bildschirm, statt die Steuerleiste abzuschneiden.
     private var expandedLayout: some View {
+        ViewThatFits(in: .vertical) {
+            expandedContent(mapHeight: nil)
+            ScrollView { expandedContent(mapHeight: 160) }
+        }
+    }
+
+    private func expandedContent(mapHeight: CGFloat?) -> some View {
         VStack(spacing: 0) {
             liveMap
+                .frame(minHeight: mapHeight ?? 160, idealHeight: mapHeight ?? 160,
+                       maxHeight: mapHeight ?? .infinity)
                 .clipShape(RoundedRectangle(cornerRadius: AppRadius.card))
                 .padding(.horizontal, AppSpacing.screen)
                 .padding(.top, 8)
@@ -273,12 +287,23 @@ struct WorkoutSessionView: View {
 
     // MARK: Kompakt — kleines Kartenfenster, grosse Werte (Joggen/Kraft)
 
+    /// Passt die volle Höhe nicht (iPad: Fenster, geteilte Ansicht), wird
+    /// zuerst die Karte kleiner; reicht auch das nicht, scrollt der
+    /// Bildschirm — die Steuerleiste bleibt so immer erreichbar.
     private var compactLayout: some View {
+        ViewThatFits(in: .vertical) {
+            compactContent(mapHeight: 280)
+            compactContent(mapHeight: 140)
+            ScrollView { compactContent(mapHeight: 140) }
+        }
+    }
+
+    private func compactContent(mapHeight: CGFloat) -> some View {
         VStack(spacing: 0) {
             // Live-Karte (nur Outdoor)
             if recorder.activity.usesGPS {
                 liveMap
-                    .frame(height: 280)
+                    .frame(height: mapHeight)
                     .clipShape(RoundedRectangle(cornerRadius: AppRadius.card))
                     .padding(.horizontal, AppSpacing.screen)
                     .padding(.top, 16)
