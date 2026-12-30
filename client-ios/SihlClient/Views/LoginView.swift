@@ -16,18 +16,11 @@ struct LoginView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     logo
-                    // Wortmarke SIHLTRAINING® — das Original-Logo in Weiss
-                    Image("SihltrainingWordmark")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 26)
-                        .padding(.top, 24)
-                        .accessibilityLabel("SIHLTRAINING")
                     // Anbieter wie im UID-Register
                     Text("Jean Paul Mvongo, Personal Training")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(AppColor.brass)
-                        .padding(.top, 8)
+                        .padding(.top, 24)
                     Text("Melde dich mit deinem Konto an")
                         .font(.subheadline)
                         .foregroundStyle(AppColor.muted)
@@ -132,7 +125,9 @@ struct LoginView: View {
             .resizable()
             .frame(width: 72, height: 72)
             .clipShape(RoundedRectangle(cornerRadius: AppRadius.hero))
-            .accessibilityHidden(true)
+            // Einzige Marke auf dem Bildschirm — VoiceOver nennt den App-Namen
+            .accessibilityLabel("SIHLTRAINING")
+            .accessibilityAddTraits(.isImage)
     }
 
     private var loginButton: some View {
