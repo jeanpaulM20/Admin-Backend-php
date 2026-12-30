@@ -234,7 +234,7 @@ private struct PackageCard: View {
                 // Preis — fixe Spalte, damit alle Paketnamen auf einer Achse starten.
                 VStack(alignment: .leading, spacing: 2) {
                     Text(package.priceFormatted)
-                        .font(.app(19, weight: .heavy))
+                        .font(.app(17, weight: .heavy))
                         .foregroundStyle(AppColor.text)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -249,7 +249,7 @@ private struct PackageCard: View {
                 Spacer().frame(width: 16)
 
                 // Name + Wertzeile
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(package.name)
                         .font(.subheadline.bold())
                         .foregroundStyle(AppColor.text)
@@ -268,7 +268,7 @@ private struct PackageCard: View {
                 Spacer().frame(width: 8)
 
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.app(20))
+                    .font(.app(22))
                     .foregroundStyle(isSelected ? AppColor.primary : AppColor.border)
                     .accessibilityHidden(true)
             }
@@ -346,7 +346,7 @@ private struct AGBSheet: View {
                             }
                             .accessibilityHidden(true)
                             Text("Ich habe die AGB gelesen und akzeptiere diese.")
-                                .font(.callout).foregroundStyle(AppColor.text)
+                                .font(.subheadline).foregroundStyle(AppColor.text)
                                 .multilineTextAlignment(.leading)
                             Spacer(minLength: 0)
                         }
@@ -363,7 +363,7 @@ private struct AGBSheet: View {
                         onDismiss(true)
                     } label: {
                         Text("AGB akzeptieren")
-                            .font(.callout.bold()).foregroundStyle(AppColor.white)
+                            .font(.subheadline.bold()).foregroundStyle(AppColor.white)
                             .frame(maxWidth: .infinity).padding(.vertical, 14)
                     }
                     .background(accepted ? AppColor.primary : AppColor.muted.opacity(0.3),
@@ -371,7 +371,7 @@ private struct AGBSheet: View {
                     .disabled(!accepted)
                 }
                 .padding(.horizontal, 20)
-                .padding(.bottom, 28)
+                .padding(.bottom, 24)
                 .padding(.top, 12)
                 .background(AppColor.surface)
             }
@@ -407,9 +407,9 @@ private struct AGBItemView: View {
                     .font(.caption.bold())
                     .foregroundStyle(AppColor.primary)
             }
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.callout.bold())
+                    .font(.subheadline.bold())
                     .foregroundStyle(AppColor.text)
                 Text(text)
                     .font(.caption)

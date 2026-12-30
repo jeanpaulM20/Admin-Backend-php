@@ -209,7 +209,7 @@ private struct WorkoutPhotoDetailView: View {
                         LinearGradient(colors: [AppColor.black.opacity(0.8), .clear],
                                        startPoint: .bottom, endPoint: .center)
                             .frame(maxWidth: .infinity, minHeight: 320, maxHeight: 320)
-                        VStack(alignment: .leading, spacing: 3) {
+                        VStack(alignment: .leading, spacing: 2) {
                             Text(photo.activity)
                                 .font(.headline)
                                 .foregroundStyle(AppColor.white)
@@ -276,12 +276,12 @@ private struct WorkoutPhotoDetailView: View {
     }
 
     private func stat(_ value: String, _ label: String, color: Color = AppColor.text) -> some View {
-        VStack(spacing: 3) {
+        VStack(spacing: 2) {
             Text(value)
                 .font(.app(17, weight: .bold).monospacedDigit())
                 .foregroundStyle(color)
                 .lineLimit(1).minimumScaleFactor(0.7)
-            Text(label).font(.caption2).foregroundStyle(AppColor.muted)
+            Text(label).font(.caption).foregroundStyle(AppColor.muted)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, AppSpacing.stack)

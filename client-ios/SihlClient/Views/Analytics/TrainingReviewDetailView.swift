@@ -41,7 +41,7 @@ struct TrainingReviewDetailView: View {
 
                     if let dur = review.duration {
                         Text("Dauer: \(dur)")
-                            .font(.callout).foregroundStyle(AppColor.muted)
+                            .font(.subheadline).foregroundStyle(AppColor.muted)
                     }
 
                     // ── Route + Höhenprofil (lazy geladen) ────────────────────
@@ -83,12 +83,12 @@ struct TrainingReviewDetailView: View {
         .toolbar {
             // Titel + Datum als Untertitel (wie Flutter AppBar, training_review_screen.dart:62-70)
             ToolbarItem(placement: .principal) {
-                VStack(spacing: 1) {
+                VStack(spacing: 2) {
                     Text(review.trainingType)
                         .font(.app(15, weight: .bold))
                         .foregroundStyle(AppColor.text)
                     Text(review.formattedDateTime())
-                        .font(.app(11))
+                        .font(.app(12))
                         .foregroundStyle(AppColor.muted)
                 }
             }
@@ -137,7 +137,7 @@ struct TrainingReviewDetailView: View {
     private var photoCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Trainings-Foto")
-                .font(.callout.bold()).foregroundStyle(AppColor.text)
+                .font(.subheadline.bold()).foregroundStyle(AppColor.text)
 
             if let img = photoImage {
                 Image(uiImage: img)
@@ -243,7 +243,7 @@ struct TrainingReviewDetailView: View {
     private var routeCard: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Route")
-                .font(.callout.bold()).foregroundStyle(AppColor.text)
+                .font(.subheadline.bold()).foregroundStyle(AppColor.text)
                 .padding(.horizontal, AppSpacing.card).padding(.top, AppSpacing.card).padding(.bottom, 12)
             ZStack(alignment: .topTrailing) {
                 Map {
@@ -256,7 +256,7 @@ struct TrainingReviewDetailView: View {
                     showRouteFullscreen = true
                 } label: {
                     Image(systemName: "arrow.up.left.and.arrow.down.right")
-                        .font(.app(14, weight: .semibold))
+                        .font(.app(15, weight: .semibold))
                         .foregroundStyle(AppColor.muted)
                         .frame(width: AppSpacing.touch, height: AppSpacing.touch)
                         .background(AppColor.surface, in: Circle())
@@ -299,7 +299,7 @@ struct TrainingReviewDetailView: View {
         let profile = elevationProfile
         return VStack(alignment: .leading, spacing: 12) {
             Text("Höhenprofil")
-                .font(.callout.bold()).foregroundStyle(AppColor.text)
+                .font(.subheadline.bold()).foregroundStyle(AppColor.text)
             Chart {
                 ForEach(profile.indices, id: \.self) { i in
                     let p = profile[i]
@@ -320,7 +320,7 @@ struct TrainingReviewDetailView: View {
                     AxisValueLabel {
                         if let km = value.as(Double.self) {
                             Text(String(format: "%.1f km", km))
-                                .font(.app(9)).foregroundStyle(AppColor.muted)
+                                .font(.app(10)).foregroundStyle(AppColor.muted)
                         }
                     }
                     AxisGridLine().foregroundStyle(AppColor.muted.opacity(0.15))
@@ -345,14 +345,14 @@ struct TrainingReviewDetailView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Text("Herzfrequenz-Verlauf (bpm)")
-                    .font(.callout.bold()).foregroundStyle(AppColor.text)
+                    .font(.subheadline.bold()).foregroundStyle(AppColor.text)
                 Spacer()
                 if review.hasChartData {
                     Button {
                         showFullscreen = true
                     } label: {
                         Image(systemName: "arrow.up.left.and.arrow.down.right")
-                            .font(.callout)
+                            .font(.subheadline)
                             .foregroundStyle(AppColor.muted)
                             .frame(width: 32, height: 32)
                             .background(AppColor.background, in: RoundedRectangle(cornerRadius: 8))
@@ -369,7 +369,7 @@ struct TrainingReviewDetailView: View {
                     .padding(.horizontal, 8).padding(.bottom, 12)
             } else {
                 Text("Keine HF-Kurvendaten vorhanden")
-                    .font(.callout).foregroundStyle(AppColor.muted)
+                    .font(.subheadline).foregroundStyle(AppColor.muted)
                     .frame(maxWidth: .infinity)
                     .padding(24)
             }
@@ -390,12 +390,12 @@ struct StatCard: View {
     var body: some View {
         VStack(spacing: 4) {
             Text(value)
-                .font(.app(18, weight: .black))
+                .font(.app(17, weight: .black))
                 .foregroundStyle(color)
             Text(unit)
-                .font(.caption2).foregroundStyle(AppColor.muted)
+                .font(.caption).foregroundStyle(AppColor.muted)
             Text(label)
-                .font(.caption2).foregroundStyle(AppColor.muted)
+                .font(.caption).foregroundStyle(AppColor.muted)
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 14)
@@ -417,18 +417,18 @@ private struct TrainingLoadCard: View {
 
         VStack(spacing: 4) {
             Text(value)
-                .font(.app(18, weight: .black))
+                .font(.app(17, weight: .black))
                 .foregroundStyle(color)
             Text("Belastung")
-                .font(.caption2).foregroundStyle(AppColor.muted)
+                .font(.caption).foregroundStyle(AppColor.muted)
             if !rating.isEmpty {
                 Text(rating)
-                    .font(.caption2.bold()).foregroundStyle(color)
+                    .font(.caption.bold()).foregroundStyle(color)
             } else {
                 Spacer(minLength: 14)
             }
             Text("Trainingsbelastung")
-                .font(.caption2).foregroundStyle(AppColor.muted)
+                .font(.caption).foregroundStyle(AppColor.muted)
                 .lineLimit(1).minimumScaleFactor(0.8)
         }
         .padding(.horizontal, 8)
@@ -563,7 +563,7 @@ struct HrLineChart: View {
                 AxisValueLabel {
                     if let idx = value.as(Int.self), idx < chart.count {
                         Text(Self.timeLabel(chart[idx].time))
-                            .font(.app(9))
+                            .font(.app(10))
                             .foregroundStyle(AppColor.muted)
                     }
                 }
@@ -623,7 +623,7 @@ struct HrLineChart: View {
         .font(.app(12, weight: .semibold))
         .foregroundStyle(color)
         .padding(.horizontal, 8)
-        .padding(.vertical, 5)
+        .padding(.vertical, 4)
         .background(AppColor.surface, in: RoundedRectangle(cornerRadius: 8))
         .overlay(RoundedRectangle(cornerRadius: 8).stroke(AppColor.border, lineWidth: 1))
     }
@@ -676,7 +676,7 @@ private struct FullscreenHrChart: View {
             Text(value)
                 .font(.caption.bold()).foregroundStyle(color)
         }
-        .padding(.horizontal, 10).padding(.vertical, 5)
+        .padding(.horizontal, 10).padding(.vertical, 4)
         .background(AppColor.surface, in: RoundedRectangle(cornerRadius: 8))
     }
 }

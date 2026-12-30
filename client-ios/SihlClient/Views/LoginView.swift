@@ -65,7 +65,7 @@ struct LoginView: View {
                     }
 
                     loginButton
-                        .padding(.top, 28)
+                        .padding(.top, 24)
 
                     Button {
                         auth.loginDemo()

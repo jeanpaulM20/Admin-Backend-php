@@ -92,7 +92,7 @@ struct TrainingCompareView: View {
     private var chartCard: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Herzfrequenz-Verlauf (bpm)")
-                .font(.callout.bold())
+                .font(.subheadline.bold())
                 .foregroundStyle(AppColor.text)
                 .padding(.horizontal, AppSpacing.card)
                 .padding(.top, AppSpacing.card)
@@ -144,7 +144,7 @@ struct TrainingCompareView: View {
                 AxisValueLabel {
                     if let v = value.as(Double.self) {
                         Text("\(Int(v))%")
-                            .font(.app(9))
+                            .font(.app(10))
                             .foregroundStyle(AppColor.muted)
                     }
                 }
@@ -189,11 +189,11 @@ struct TrainingCompareView: View {
                 HStack {
                     HStack(spacing: 6) {
                         Circle().fill(color).frame(width: 8, height: 8)
-                        VStack(alignment: .leading, spacing: 1) {
+                        VStack(alignment: .leading, spacing: 2) {
                             Text(review.trainingType)
                                 .font(.caption.bold()).foregroundStyle(AppColor.text)
                             Text(review.formattedDate())
-                                .font(.caption2).foregroundStyle(AppColor.muted)
+                                .font(.caption).foregroundStyle(AppColor.muted)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)

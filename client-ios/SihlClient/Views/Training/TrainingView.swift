@@ -207,7 +207,7 @@ private struct PlanCard: View {
                         .lineLimit(2)
                     if !phaseText.isEmpty {
                         Text(phaseText)
-                            .font(.app(11))
+                            .font(.app(12))
                             .foregroundStyle(AppColor.muted)
                             .lineLimit(2)
                     }
@@ -218,11 +218,11 @@ private struct PlanCard: View {
                 if plan.locked {
                     // Gesperrt — neutral, ohne Abo-/Kauf-Hinweis
                     Image(systemName: "lock.fill")
-                        .font(.app(14)).foregroundStyle(AppColor.muted)
+                        .font(.app(15)).foregroundStyle(AppColor.muted)
                         .accessibilityLabel("Gesperrt")
                 } else {
                     Image(systemName: "chevron.right")
-                        .font(.app(14)).foregroundStyle(AppColor.muted)
+                        .font(.app(15)).foregroundStyle(AppColor.muted)
                 }
             }
             .padding(AppSpacing.card)

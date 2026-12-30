@@ -108,7 +108,7 @@ private struct PerformanceSectionCard: View {
                         .fill(AppColor.primary.opacity(0.15))
                         .frame(width: 36, height: 36)
                     Image(systemName: "chart.bar.fill")
-                        .font(.app(18))
+                        .font(.app(17))
                         .foregroundStyle(AppColor.primary)
                 }
                 VStack(alignment: .leading, spacing: 2) {
@@ -143,7 +143,7 @@ private struct PerformanceSectionCard: View {
                     Text("Vorher").frame(width: 70)
                     Color.clear.frame(width: 40)
                 }
-                .font(.caption2)
+                .font(.caption)
                 .foregroundStyle(AppColor.muted)
                 .padding(.horizontal, AppSpacing.card)
                 .padding(.top, 8)
@@ -177,26 +177,26 @@ struct PerformanceItemRow: View {
     var body: some View {
         HStack {
             Text(item.name)
-                .font(.callout)
+                .font(.subheadline)
                 .foregroundStyle(AppColor.muted)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             Text(item.unit.isEmpty ? item.value : "\(item.value) \(item.unit)")
-                .font(.callout.bold())
+                .font(.subheadline.bold())
                 .foregroundStyle(AppColor.text)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
                 .frame(width: 70, alignment: .center)
 
             Text(item.previousValue)
-                .font(.callout)
+                .font(.subheadline)
                 .foregroundStyle(AppColor.muted)
                 .frame(width: 70, alignment: .center)
 
             HStack(spacing: 2) {
                 changeIcon
                 Image(systemName: "chevron.right")
-                    .font(.caption2)
+                    .font(.caption)
                     .foregroundStyle(AppColor.muted.opacity(0.5))
             }
             .frame(width: 40, alignment: .trailing)
@@ -258,7 +258,7 @@ private struct TrainingReviewSectionCard: View {
                         .fill(AppColor.red.opacity(0.15))
                         .frame(width: 36, height: 36)
                     Image(systemName: "waveform.path.ecg")
-                        .font(.app(18))
+                        .font(.app(17))
                         .foregroundStyle(AppColor.red)
                 }
                 VStack(alignment: .leading, spacing: 2) {
@@ -403,7 +403,7 @@ private struct ReviewRowView: View {
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(review.trainingType)
-                    .font(.callout.bold())
+                    .font(.subheadline.bold())
                     .foregroundStyle(AppColor.text)
                 Text(review.formattedDateTime())
                     .font(.caption)
@@ -412,12 +412,12 @@ private struct ReviewRowView: View {
             Spacer()
             if let max = review.hrMax {
                 Text("\(max) bpm")
-                    .font(.callout.bold())
+                    .font(.subheadline.bold())
                     .foregroundStyle(AppColor.red)
             }
             if !compareMode {
                 Image(systemName: "chevron.right")
-                    .font(.caption2).foregroundStyle(AppColor.muted.opacity(0.5))
+                    .font(.caption).foregroundStyle(AppColor.muted.opacity(0.5))
             }
         }
         .padding(.horizontal, AppSpacing.card)

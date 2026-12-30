@@ -96,7 +96,7 @@ struct CommentsSheet: View {
         HStack(spacing: 8) {
             TextField("Kommentar schreiben…", text: $text, axis: .vertical)
                 .lineLimit(1...3)
-                .font(.app(14)).foregroundStyle(AppColor.text)
+                .font(.app(15)).foregroundStyle(AppColor.text)
                 .padding(.horizontal, AppSpacing.card).padding(.vertical, 8)
                 .background(AppColor.surface2)
                 .clipShape(RoundedRectangle(cornerRadius: AppRadius.hero))
@@ -111,7 +111,7 @@ struct CommentsSheet: View {
                         ProgressView().tint(AppColor.white).scaleEffect(0.8)
                     } else {
                         Image(systemName: "paperplane.fill")
-                            .font(.app(16)).foregroundStyle(AppColor.white)
+                            .font(.app(15)).foregroundStyle(AppColor.white)
                     }
                 }
             }
@@ -141,15 +141,15 @@ struct CommentsSheet: View {
                         .font(.app(13, weight: .bold)).foregroundStyle(bubbleColor)
                 )
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 // Author row
                 HStack(spacing: 6) {
                     Text(author)
                         .font(.app(12, weight: .bold)).foregroundStyle(AppColor.text)
                     if isClient {
                         Text("Du")
-                            .font(.app(9, weight: .bold)).foregroundStyle(AppColor.primary)
-                            .padding(.horizontal, 5).padding(.vertical, 1)
+                            .font(.app(10, weight: .bold)).foregroundStyle(AppColor.primary)
+                            .padding(.horizontal, 6).padding(.vertical, 2)
                             .background(AppColor.primary.opacity(0.14))
                             .clipShape(RoundedRectangle(cornerRadius: 4))
                     }
@@ -159,7 +159,7 @@ struct CommentsSheet: View {
                             pendingDeleteId = (idVal as? Int) ?? Int("\(idVal)")
                             showDeleteAlert = true
                         } label: {
-                            Image(systemName: "xmark").font(.app(11)).foregroundStyle(AppColor.muted)
+                            Image(systemName: "xmark").font(.app(12)).foregroundStyle(AppColor.muted)
                         }
                         .accessibilityLabel("Kommentar löschen")
                     }

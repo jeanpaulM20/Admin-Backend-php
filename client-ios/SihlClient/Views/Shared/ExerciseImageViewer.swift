@@ -25,7 +25,7 @@ struct ExerciseImagePreview: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .overlay(alignment: .bottomTrailing) {
                     Label("Vergrössern", systemImage: "arrow.up.left.and.arrow.down.right")
-                        .font(.app(11, weight: .semibold))
+                        .font(.app(12, weight: .semibold))
                         .foregroundStyle(AppColor.text)
                         .padding(.horizontal, 10).padding(.vertical, 6)
                         .background(.ultraThinMaterial, in: Capsule())
@@ -89,7 +89,7 @@ struct ExerciseImageViewer: View {
                 header
                 Spacer()
                 Text("Zum Zoomen zwei Finger spreizen oder doppeltippen")
-                    .font(.app(11))
+                    .font(.app(12))
                     .foregroundStyle(AppColor.white.opacity(0.75))
                     .padding(.horizontal, 12).padding(.vertical, 6)
                     .background(AppColor.black.opacity(0.45), in: Capsule())
@@ -124,7 +124,7 @@ struct ExerciseImageViewer: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)
-        .padding(.bottom, 28)
+        .padding(.bottom, 24)
         .background(
             LinearGradient(colors: [AppColor.black.opacity(0.75), AppColor.black.opacity(0)],
                            startPoint: .top, endPoint: .bottom)

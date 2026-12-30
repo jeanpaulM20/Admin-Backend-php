@@ -30,7 +30,7 @@ struct DateSeparatorView: View {
     let label: String
     var body: some View {
         HStack {
-            line; Text(label).font(.caption2).foregroundStyle(AppColor.muted); line
+            line; Text(label).font(.caption).foregroundStyle(AppColor.muted); line
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 8)
@@ -61,15 +61,15 @@ struct BubbleView: View {
 
             VStack(alignment: message.isFromClient ? .trailing : .leading, spacing: 4) {
                 if isDataCard {
-                    VStack(alignment: .leading, spacing: 3) {
+                    VStack(alignment: .leading, spacing: 2) {
                         authorRow
                         DataCardView(text: message.text, onTap: onDataTap)
                     }
                 } else {
-                    VStack(alignment: message.isFromClient ? .trailing : .leading, spacing: 3) {
+                    VStack(alignment: message.isFromClient ? .trailing : .leading, spacing: 2) {
                         authorRow
                         Text(message.text)
-                            .font(.callout)
+                            .font(.subheadline)
                             .foregroundStyle(message.isFromClient ? AppColor.white : AppColor.text)
                     }
                     .padding(.horizontal, 14)
@@ -82,7 +82,7 @@ struct BubbleView: View {
 
                 if let date = message.createdAt {
                     Text(date, format: .dateTime.hour().minute())
-                        .font(.caption2)
+                        .font(.caption)
                         .foregroundStyle(AppColor.muted)
                 }
             }
@@ -98,7 +98,7 @@ struct BubbleView: View {
     private var authorRow: some View {
         if !message.isFromClient {
             Text(message.author ?? trainerName)
-                .font(.caption2.weight(.semibold))
+                .font(.caption.weight(.semibold))
                 .foregroundStyle(AppColor.muted)
         }
     }
@@ -136,7 +136,7 @@ struct DataCardView: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 8) {
                     Image(systemName: info.icon)
-                        .font(.callout)
+                        .font(.subheadline)
                         .foregroundStyle(AppColor.primary)
                     Text(info.tag)
                         .font(.caption.bold())
@@ -149,7 +149,7 @@ struct DataCardView: View {
                         .lineLimit(3)
                 }
                 Text("Antippen für Details")
-                    .font(.caption2)
+                    .font(.caption)
                     .foregroundStyle(AppColor.primary.opacity(0.7))
             }
             .padding(12)

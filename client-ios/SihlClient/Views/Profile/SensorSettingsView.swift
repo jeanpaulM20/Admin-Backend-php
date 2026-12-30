@@ -207,7 +207,7 @@ struct SensorSettingsView: View {
             Spacer(minLength: 0)
             Button { removeCandidate = strap } label: {
                 Image(systemName: "minus.circle")
-                    .font(.app(18))
+                    .font(.app(17))
                     .foregroundStyle(AppColor.red)
                     .frame(width: ProfileGrid.control, height: ProfileGrid.control)
                     .contentShape(Rectangle())
@@ -236,7 +236,7 @@ struct SensorSettingsView: View {
     private var addButton: some View {
         Button { model.beginAdding() } label: {
             Label("Neuen Sensor hinzufügen", systemImage: "plus")
-                .font(.app(14, weight: .semibold))
+                .font(.app(15, weight: .semibold))
                 .foregroundStyle(AppColor.primary)
                 .frame(maxWidth: .infinity, minHeight: ProfileGrid.control)
                 .background(AppColor.primary.opacity(0.14))
@@ -284,7 +284,7 @@ struct SensorSettingsView: View {
             HStack(spacing: ProfileGrid.gap) {
                 ProfileIconTile(tint: AppColor.primary) {
                     Image(systemName: "cellularbars", variableValue: Double(strap.signalLevel) / 3)
-                        .font(.app(16))
+                        .font(.app(15))
                         .foregroundStyle(AppColor.primary)
                 }
                 VStack(alignment: .leading, spacing: 2) {
@@ -299,7 +299,7 @@ struct SensorSettingsView: View {
                 }
                 Spacer(minLength: 0)
                 Text("Hinzufügen")
-                    .font(.app(14, weight: .semibold))
+                    .font(.app(15, weight: .semibold))
                     .foregroundStyle(AppColor.primary)
             }
             .padding(.horizontal, AppSpacing.card)

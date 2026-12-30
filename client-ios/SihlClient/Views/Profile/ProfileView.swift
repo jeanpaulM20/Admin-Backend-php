@@ -166,7 +166,7 @@ struct ProfileView: View {
                 .frame(width: 90, height: 90)
                 .overlay(
                     Text(vm.data?.initials ?? "?")
-                        .font(.app(32, weight: .heavy))
+                        .font(.app(34, weight: .heavy))
                         .foregroundStyle(AppColor.white)
                 )
             VStack(spacing: 4) {
@@ -174,7 +174,7 @@ struct ProfileView: View {
                     .font(.app(22, weight: .bold))
                     .foregroundStyle(AppColor.text)
                 Text("Mitglied")
-                    .font(.app(14))
+                    .font(.app(15))
                     .foregroundStyle(AppColor.muted)
             }
         }
@@ -426,7 +426,7 @@ struct ProfileView: View {
             } label: {
                 Label(savedStraps.isEmpty ? "Sensor hinzufügen" : "Sensoren verwalten",
                       systemImage: savedStraps.isEmpty ? "plus" : "slider.horizontal.3")
-                    .font(.app(14, weight: .semibold))
+                    .font(.app(15, weight: .semibold))
                     .lineLimit(1)
                     .foregroundStyle(AppColor.primary)
                     .frame(maxWidth: .infinity, minHeight: ProfileGrid.control)
@@ -506,7 +506,7 @@ struct ProfileView: View {
                     ProgressView().tint(AppColor.red)
                 } else {
                     Image(systemName: "rectangle.portrait.and.arrow.right")
-                        .font(.app(16))
+                        .font(.app(15))
                 }
                 Text(auth.isLoggingOut ? "Wird abgemeldet …" : "Abmelden")
                     .font(.app(15, weight: .semibold))
@@ -555,7 +555,7 @@ struct SectionDisclosure<Content: View>: View {
                     }
                     Spacer()
                     Image(systemName: expanded ? "chevron.up" : "chevron.down")
-                        .font(.app(14))
+                        .font(.app(15))
                         .foregroundStyle(AppColor.muted)
                 }
                 .padding(.horizontal, AppSpacing.card)
@@ -592,7 +592,7 @@ private struct CreditPackCard: View {
             HStack(spacing: ProfileGrid.gap) {
                 ProfileIconTile(icon: "creditcard", tint: AppColor.primary)
                 Text(pack.title)
-                    .font(.app(14, weight: .bold))
+                    .font(.app(15, weight: .bold))
                     .foregroundStyle(AppColor.text)
                 Spacer()
                 Text("\(pack.remainingCredits) / \(pack.prepaidCredits)")
@@ -641,7 +641,7 @@ private struct InvoiceRow: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text("Rechnung \(invoice.invoiceNumber)")
-                    .font(.app(14, weight: .bold))
+                    .font(.app(15, weight: .bold))
                     .foregroundStyle(AppColor.text)
                 if let d = invoice.transactionDate {
                     Text(Self.dateFmt.string(from: d))
@@ -654,10 +654,10 @@ private struct InvoiceRow: View {
 
             VStack(alignment: .trailing, spacing: 4) {
                 Text(invoice.amountFormatted)
-                    .font(.app(16, weight: .heavy))
+                    .font(.app(15, weight: .heavy))
                     .foregroundStyle(AppColor.text)
                 Text(isPaid ? "Bezahlt" : "Offen")
-                    .font(.app(11, weight: .bold))
+                    .font(.app(12, weight: .bold))
                     .foregroundStyle(color)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
@@ -666,7 +666,7 @@ private struct InvoiceRow: View {
             }
 
             Image(systemName: "chevron.right")
-                .font(.app(14))
+                .font(.app(15))
                 .foregroundStyle(AppColor.muted)
         }
         .padding(.vertical, ProfileGrid.itemVertical)
@@ -691,7 +691,7 @@ private struct FileRow: View {
                 ProfileIconTile(icon: "doc.fill", tint: AppColor.primary)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(file.name)
-                        .font(.app(14, weight: .bold))
+                        .font(.app(15, weight: .bold))
                         .foregroundStyle(AppColor.text)
                     Text(file.date.map { Self.dateFmt.string(from: $0) } ?? "-")
                         .font(.app(12))
@@ -702,7 +702,7 @@ private struct FileRow: View {
                     ProgressView().tint(AppColor.primary)
                 } else if file.hasUrl {
                     Image(systemName: file.externalURL != nil ? "arrow.up.right.square" : "eye")
-                        .font(.app(16))
+                        .font(.app(15))
                         .foregroundStyle(AppColor.primary)
                 }
             }
@@ -738,7 +738,7 @@ private struct ProfileRowLabel: View {
             .multilineTextAlignment(.leading)
             Spacer()
             Image(systemName: trailingIcon)
-                .font(.app(14))
+                .font(.app(15))
                 .foregroundStyle(AppColor.muted)
         }
         .padding(.horizontal, AppSpacing.card)
@@ -771,7 +771,7 @@ private struct DeleteAccountSheet: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
                 Text("Konto löschen")
-                    .font(.app(20, weight: .bold))
+                    .font(.app(22, weight: .bold))
                     .foregroundStyle(AppColor.text)
                 Spacer()
                 Button("Abbrechen") { dismiss() }
@@ -835,7 +835,7 @@ private struct PolarCard: View {
             HStack(spacing: ProfileGrid.gap) {
                 ProfileIconTile(tint: polarRed) {
                     Text("P")
-                        .font(.app(18, weight: .black))
+                        .font(.app(17, weight: .black))
                         .foregroundStyle(polarRed)
                 }
                 VStack(alignment: .leading, spacing: 2) {
@@ -876,7 +876,7 @@ private struct PolarCard: View {
                               action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(title, systemImage: icon)
-                .font(.app(14, weight: .semibold))
+                .font(.app(15, weight: .semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)   // grosse Schrift: lieber kleiner als umbrechen
                 .foregroundStyle(tint)
@@ -945,7 +945,7 @@ private struct PushNotificationCard: View {
                     onToggle(true)
                 } label: {
                     Text("Einstellungen")
-                        .font(.app(14, weight: .semibold))
+                        .font(.app(15, weight: .semibold))
                         .lineLimit(1)
                         .foregroundStyle(AppColor.primary)
                         .padding(.horizontal, 12)
@@ -1007,7 +1007,7 @@ extension ProfileIconTile where Glyph == AnyView {
         self.tint = tint
         self.glyph = {
             AnyView(Image(systemName: icon)
-                .font(.app(16))
+                .font(.app(15))
                 .foregroundStyle(tint))
         }
     }

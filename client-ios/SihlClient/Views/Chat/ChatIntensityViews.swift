@@ -53,7 +53,7 @@ struct CircleGroupView: View {
                             .font(.footnote.weight(.medium))
                             .foregroundStyle(AppColor.text)
                         Text("Intensität: Ø \(String(format: "%.1f", avg))/10 · Max \(maxVal)/10")
-                            .font(.caption2)
+                            .font(.caption)
                             .foregroundStyle(AppColor.muted)
                     }
                     Image(systemName: "chevron.right")
@@ -107,10 +107,10 @@ struct CirclesExpandedSheet: View {
             VStack(alignment: .leading, spacing: 16) {
                 HStack(spacing: 8) {
                     Image(systemName: "dumbbell.fill")
-                        .font(.callout)
+                        .font(.subheadline)
                         .foregroundStyle(AppColor.primary)
                     Text("Trainingsintensitäten (\(values.count))")
-                        .font(.callout.weight(.semibold))
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(AppColor.text)
                 }
                 ScrollView {
@@ -121,7 +121,7 @@ struct CirclesExpandedSheet: View {
                             Button { onSelect(val) } label: {
                                 VStack(spacing: 0) {
                                     Text("\(val)")
-                                        .font(.app(18, weight: .bold))
+                                        .font(.app(17, weight: .bold))
                                         .foregroundStyle(intensityColor(val))
                                     Text("/10")
                                         .font(.app(10))
@@ -160,7 +160,7 @@ struct CircleDetailSheet: View {
             AppColor.surface.ignoresSafeArea()
             VStack(spacing: 20) {
                 Text("Trainingsintensität")
-                    .font(.callout)
+                    .font(.subheadline)
                     .foregroundStyle(AppColor.text)
 
                 ZStack {
@@ -178,7 +178,7 @@ struct CircleDetailSheet: View {
                 .frame(width: 240, height: 240)
 
                 Button("Schliessen") { dismiss() }
-                    .font(.callout)
+                    .font(.subheadline)
                     .foregroundStyle(AppColor.primary)
             }
             .padding(24)

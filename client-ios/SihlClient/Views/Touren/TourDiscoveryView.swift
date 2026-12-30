@@ -170,7 +170,7 @@ struct TourDiscoveryView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { showAssistant = true } label: {
                     Image(systemName: "sparkles")
-                        .font(.callout)
+                        .font(.subheadline)
                         .foregroundStyle(AppColor.brass)
                 }
                 .accessibilityLabel("Touren-Assistent")
@@ -179,7 +179,7 @@ struct TourDiscoveryView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { showImporter = true } label: {
                     HStack(spacing: 4) {
-                        Image(systemName: "square.and.arrow.down").font(.callout)
+                        Image(systemName: "square.and.arrow.down").font(.subheadline)
                         Text("GPX").font(.footnote.weight(.medium))
                     }
                     .foregroundStyle(AppColor.muted)
@@ -324,7 +324,7 @@ struct TourDiscoveryView: View {
             // Suche vollbreit
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass")
-                    .font(.callout)
+                    .font(.subheadline)
                     .foregroundStyle(AppColor.muted)
                 TextField("Ort oder Region suchen", text: $searchText)
                     .font(.subheadline)
@@ -346,7 +346,7 @@ struct TourDiscoveryView: View {
                         searchModel.clear()
                     } label: {
                         Image(systemName: "xmark.circle.fill")
-                            .font(.callout)
+                            .font(.subheadline)
                             .foregroundStyle(AppColor.muted)
                     }
                     .accessibilityLabel("Suche löschen")
@@ -385,7 +385,7 @@ struct TourDiscoveryView: View {
             }
             .accessibilityLabel("Planung abbrechen")
 
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(planner.savedRoute?.name ?? "Route planen")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(AppColor.text)
@@ -433,13 +433,13 @@ struct TourDiscoveryView: View {
                     showPlanSheet = true
                 } label: {
                     HStack(spacing: 6) {
-                        Image(systemName: "plus.circle.fill").font(.callout)
+                        Image(systemName: "plus.circle.fill").font(.subheadline)
                         Text("Rundtour").font(.footnote.bold())
                     }
                     .lineLimit(1)
                     .foregroundStyle(AppColor.white)
                     .padding(.horizontal, 14)
-                    .padding(.vertical, 11)
+                    .padding(.vertical, 12)
                     .background(AppColor.cta, in: RoundedRectangle(cornerRadius: AppRadius.control))
                     .fixedSize()
                 }
@@ -457,7 +457,7 @@ struct TourDiscoveryView: View {
             HStack(spacing: 6) {
                 Image(systemName: "scope").font(.caption)
                 Text("\(Int(radiusKm)) km").font(.footnote.weight(.medium))
-                Image(systemName: "chevron.down").font(.app(9, weight: .semibold))
+                Image(systemName: "chevron.down").font(.app(10, weight: .semibold))
             }
             .foregroundStyle(AppColor.text)
             .padding(.horizontal, 12)
@@ -614,7 +614,7 @@ struct TourDiscoveryView: View {
                 if let pin = searchPin {
                     Annotation(pin.name, coordinate: pin.coordinate, anchor: .bottom) {
                         Image(systemName: "mappin.circle.fill")
-                            .font(.app(30))
+                            .font(.app(28))
                             .symbolRenderingMode(.palette)
                             .foregroundStyle(AppColor.white, AppColor.blue)
                             .shadow(color: .black.opacity(0.3), radius: 2, y: 1)
@@ -826,7 +826,7 @@ struct TourDiscoveryView: View {
                     Text(diff)
                         .font(.app(10, weight: .bold))
                         .foregroundStyle(AppColor.white)
-                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .padding(.horizontal, 8).padding(.vertical, 4)
                         .background(AppColor.primaryDark)
                         .clipShape(Capsule())
                 }
@@ -902,9 +902,9 @@ struct TourDiscoveryView: View {
     private func suggestionRow(_ s: LocationSearchModel.Suggestion) -> some View {
         HStack(spacing: 10) {
             Image(systemName: "mappin.and.ellipse")
-                .font(.callout)
+                .font(.subheadline)
                 .foregroundStyle(AppColor.muted)
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(s.title)
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(AppColor.text)
@@ -1182,7 +1182,7 @@ private struct PlanTourSheet: View {
                     .disabled(isGenerating)
 
                 Text("Routing: BRouter auf OpenStreetMap-Daten — inklusive Höhenmeter.")
-                    .font(.caption2)
+                    .font(.caption)
                     .foregroundStyle(AppColor.muted)
                     .frame(maxWidth: .infinity, alignment: .center)
 

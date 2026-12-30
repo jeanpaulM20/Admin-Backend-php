@@ -111,7 +111,7 @@ private struct ConversationTile: View {
             .overlay(alignment: .topTrailing) {
                 if conversation.unreadCount > 0 {
                     Text("\(conversation.unreadCount)")
-                        .font(.caption2.bold())
+                        .font(.caption.bold())
                         .foregroundStyle(AppColor.white)
                         .padding(4)
                         .background(Color.red, in: Circle())
@@ -119,7 +119,7 @@ private struct ConversationTile: View {
                 }
             }
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 HStack {
                     Text(conversation.trainerName)
                         .font(.subheadline.bold())
@@ -127,7 +127,7 @@ private struct ConversationTile: View {
                     Spacer()
                     if let at = conversation.lastMessageAt {
                         Text(at, format: .relative(presentation: .numeric))
-                            .font(.caption2)
+                            .font(.caption)
                             .foregroundStyle(AppColor.muted)
                     }
                 }

@@ -46,13 +46,13 @@ struct ChatThreadView: View {
         .toolbar {
             // Titel + Untertitel "N Nachrichten · M Workouts" (Flutter `_getStatusText`)
             ToolbarItem(placement: .principal) {
-                VStack(spacing: 1) {
+                VStack(spacing: 2) {
                     Text(trainerName)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(AppColor.text)
                         .lineLimit(1)
                     Text(statusText)
-                        .font(.caption2)
+                        .font(.caption)
                         .foregroundStyle(AppColor.muted)
                 }
             }
@@ -62,7 +62,7 @@ struct ChatThreadView: View {
                     Task { await refresh() }
                 } label: {
                     Image(systemName: "arrow.clockwise")
-                        .font(.callout)
+                        .font(.subheadline)
                         .foregroundStyle(AppColor.muted)
                 }
                 .accessibilityLabel("Aktualisieren")
@@ -152,7 +152,7 @@ struct ChatThreadView: View {
                     ProgressView().tint(AppColor.primary)
                 } else {
                     Image(systemName: "paperplane.fill")
-                        .font(.title3)
+                        .font(.title2)
                         .foregroundStyle(messageText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                                          ? AppColor.muted : AppColor.primary)
                 }

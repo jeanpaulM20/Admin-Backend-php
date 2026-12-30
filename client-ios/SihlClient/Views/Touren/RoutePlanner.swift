@@ -500,7 +500,7 @@ struct RoutePinView: View {
 
     var body: some View {
         Text(text)
-            .font(.app(11, weight: .bold))
+            .font(.app(12, weight: .bold))
             .foregroundStyle(AppColor.white)
             .frame(width: 26, height: 26)
             .background(color, in: Circle())
@@ -578,7 +578,7 @@ struct RoutePlannerPanel: View {
                     .lineLimit(1)
                     .foregroundStyle(AppColor.white)
                     .padding(.horizontal, 14)
-                    .padding(.vertical, 11)
+                    .padding(.vertical, 12)
                     .background(AppColor.cta, in: RoundedRectangle(cornerRadius: AppRadius.control))
                     .fixedSize()
                 }
@@ -630,13 +630,13 @@ struct RoutePlannerPanel: View {
                 }
                 if let note = r.description, r.elevationGain == nil {
                     Text(note)
-                        .font(.caption2)
+                        .font(.caption)
                         .foregroundStyle(AppColor.muted)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 if let warning = model.warning {
                     Label(warning, systemImage: "exclamationmark.triangle.fill")
-                        .font(.caption2)
+                        .font(.caption)
                         .foregroundStyle(AppColor.red)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -688,7 +688,7 @@ struct RoutePlannerPanel: View {
             .disabled(model.points.isEmpty)
         } label: {
             Image(systemName: "ellipsis")
-                .font(.app(14, weight: .semibold))
+                .font(.app(15, weight: .semibold))
                 .foregroundStyle(AppColor.text)
                 .frame(width: 40, height: 40)
                 .background(AppColor.surface2, in: RoundedRectangle(cornerRadius: AppRadius.control))
@@ -739,7 +739,7 @@ struct RoutePlannerPanel: View {
                             active: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
-                .font(.app(14, weight: .semibold))
+                .font(.app(15, weight: .semibold))
                 .foregroundStyle(active ? AppColor.white
                                  : disabled ? AppColor.muted.opacity(0.5) : AppColor.text)
                 .frame(width: 40, height: 40)

@@ -73,7 +73,7 @@ struct TourAssistantView: View {
     /// Dauerhafter Hinweis über dem Eingabefeld
     private var aiNotice: some View {
         Text("KI-Antworten können Fehler enthalten – Wege und Verhältnisse selbst prüfen.")
-            .font(.app(11))
+            .font(.app(12))
             .foregroundStyle(AppColor.muted)
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
@@ -192,10 +192,10 @@ struct TourAssistantView: View {
                         .fill(AppColor.primary.opacity(0.15))
                         .frame(width: 40, height: 40)
                     Image(systemName: tourActivityIcon(route.activity))
-                        .font(.app(18))
+                        .font(.app(17))
                         .foregroundStyle(AppColor.primary)
                 }
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(route.name)
                         .font(.subheadline.bold())
                         .foregroundStyle(AppColor.text)
@@ -250,12 +250,12 @@ struct TourAssistantView: View {
             launcher.start(started)
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: "record.circle").font(.callout)
+                Image(systemName: "record.circle").font(.subheadline)
                 Text("Tour starten").font(.subheadline.bold())
             }
             .foregroundStyle(AppColor.white)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 11)
+            .padding(.vertical, 12)
             .background(AppColor.cta)
         }
         .buttonStyle(.plain)
@@ -355,10 +355,10 @@ struct TourAssistantConsentView: View {
         VStack(alignment: .leading, spacing: AppSpacing.card) {
             HStack(spacing: AppSpacing.stack) {
                 Image(systemName: "sparkles")
-                    .font(.app(20, weight: .semibold))
+                    .font(.app(22, weight: .semibold))
                     .foregroundStyle(AppColor.primaryLight)
                 Text("Touren-Assistent")
-                    .font(.app(20, weight: .bold))
+                    .font(.app(22, weight: .bold))
                     .foregroundStyle(AppColor.text)
             }
             .accessibilityElement(children: .combine)
@@ -374,13 +374,13 @@ struct TourAssistantConsentView: View {
                     Text("Datenschutz")
                     Image(systemName: "arrow.up.right.square")
                 }
-                .font(.app(14, weight: .medium))
+                .font(.app(15, weight: .medium))
                 .foregroundStyle(AppColor.primaryLight)
             }
 
             Button(action: onAccept) {
                 Text("Zustimmen")
-                    .font(.app(16, weight: .bold))
+                    .font(.app(15, weight: .bold))
                     .foregroundStyle(AppColor.white)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)

@@ -108,7 +108,7 @@ struct SavedRoutesSheet: View {
                 .frame(width: 36, height: 36)
                 .background(AppColor.surface2, in: Circle())
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(route.name)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(AppColor.text)
@@ -142,7 +142,7 @@ struct SavedRoutesSheet: View {
                 }
             } label: {
                 Image(systemName: "ellipsis")
-                    .font(.app(14, weight: .semibold))
+                    .font(.app(15, weight: .semibold))
                     .foregroundStyle(AppColor.muted)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())

@@ -51,12 +51,12 @@ struct PerformanceDetailView: View {
                 Text("Vorher")
                     .font(.caption).foregroundStyle(AppColor.muted)
                 Text(item.previousValue)
-                    .font(.app(20, weight: .semibold))
+                    .font(.app(22, weight: .semibold))
                     .foregroundStyle(AppColor.muted)
             }
             if !item.change.isEmpty && item.change != "0" {
                 Text(item.change)
-                    .font(.callout.bold())
+                    .font(.subheadline.bold())
                     .foregroundStyle(item.changeColor)
                     .padding(.horizontal, 10).padding(.vertical, 6)
                     .background(item.changeColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
@@ -135,10 +135,10 @@ struct PerformanceDetailView: View {
                 let p = entry.element
                 HStack {
                     Text(p.date, format: .dateTime.day().month().year())
-                        .font(.callout).foregroundStyle(AppColor.muted)
+                        .font(.subheadline).foregroundStyle(AppColor.muted)
                     Spacer()
                     Text("\(p.value.formatted(.number.precision(.fractionLength(1))))\(p.unit.isEmpty ? "" : " \(p.unit)")")
-                        .font(.callout.bold()).foregroundStyle(AppColor.text)
+                        .font(.subheadline.bold()).foregroundStyle(AppColor.text)
                 }
                 .padding(.horizontal, 14).padding(.vertical, 10)
                 .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.control))
@@ -149,7 +149,7 @@ struct PerformanceDetailView: View {
 
     private var noHistoryCard: some View {
         Text("Kein Verlauf vorhanden")
-            .font(.callout).foregroundStyle(AppColor.muted)
+            .font(.subheadline).foregroundStyle(AppColor.muted)
             .frame(maxWidth: .infinity)
             .padding(AppSpacing.card)
             .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.card))

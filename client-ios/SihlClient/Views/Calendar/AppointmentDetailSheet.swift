@@ -35,7 +35,7 @@ struct AppointmentDetailSheet: View {
                     HStack(alignment: .top) {
                         Text(appointment.trainingTypeName.isEmpty
                              ? "Training" : appointment.trainingTypeName)
-                            .font(.app(18, weight: .bold))
+                            .font(.app(17, weight: .bold))
                             .foregroundStyle(isCancelled ? AppColor.muted : AppColor.text)
                             .strikethrough(isCancelled)
                         Spacer()
@@ -78,7 +78,7 @@ struct AppointmentDetailSheet: View {
                                 dismiss()
                             } label: {
                                 Label("Absagen", systemImage: "xmark.circle")
-                                    .font(.app(14, weight: .medium))
+                                    .font(.app(15, weight: .medium))
                                     .foregroundStyle(AppColor.red)
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 12)
@@ -134,7 +134,7 @@ struct AppointmentDetailSheet: View {
 
     private func calendarLabel(_ title: String) -> some View {
         Label(title, systemImage: "calendar.badge.plus")
-            .font(.app(14, weight: .medium))
+            .font(.app(15, weight: .medium))
             .foregroundStyle(AppColor.primary)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 12)
@@ -154,7 +154,7 @@ struct AppointmentDetailSheet: View {
             }
         }()
         return Text(label)
-            .font(.app(11, weight: .semibold))
+            .font(.app(12, weight: .semibold))
             .foregroundStyle(color)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
@@ -168,7 +168,7 @@ struct AppointmentDetailSheet: View {
     private func detailRow(_ icon: String, _ label: String, _ value: String) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: icon)
-                .font(.app(14))
+                .font(.app(15))
                 .foregroundStyle(AppColor.muted)
                 .frame(width: 16)
             Text(label)
@@ -176,7 +176,7 @@ struct AppointmentDetailSheet: View {
                 .foregroundStyle(AppColor.muted)
                 .frame(width: 65, alignment: .leading)
             Text(value)
-                .font(.app(14))
+                .font(.app(15))
                 .foregroundStyle(AppColor.text)
                 .fixedSize(horizontal: false, vertical: true)
         }

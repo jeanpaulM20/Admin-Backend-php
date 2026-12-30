@@ -109,11 +109,11 @@ struct ReviewDetailSheet: View {
             if isLoading {
                 ProgressView().tint(AppColor.primary)
             } else if let error {
-                Text(error).font(.callout).foregroundStyle(AppColor.muted)
+                Text(error).font(.subheadline).foregroundStyle(AppColor.muted)
             } else if let review {
                 content(review)
             } else {
-                Text("Aufzeichnung nicht gefunden").font(.callout).foregroundStyle(AppColor.muted)
+                Text("Aufzeichnung nicht gefunden").font(.subheadline).foregroundStyle(AppColor.muted)
             }
         }
         .presentationDetents([.fraction(0.7), .large])
@@ -151,12 +151,12 @@ struct ReviewDetailSheet: View {
                             .fill(AppColor.red.opacity(0.1))
                             .frame(width: 48, height: 48)
                         Image(systemName: "waveform.path.ecg")
-                            .font(.title3)
+                            .font(.title2)
                             .foregroundStyle(AppColor.red)
                     }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(trainingTypeLabel(r.trainingType.isEmpty ? nil : r.trainingType))
-                            .font(.app(18, weight: .semibold))
+                            .font(.app(17, weight: .semibold))
                             .foregroundStyle(AppColor.text)
                         Text(fmtChatDate(rawDate))
                             .font(.footnote)
@@ -194,13 +194,13 @@ struct ReviewDetailSheet: View {
     private func reviewStatCard(icon: String, label: String, value: String, color: Color) -> some View {
         VStack(spacing: 6) {
             Image(systemName: icon)
-                .font(.callout)
+                .font(.subheadline)
                 .foregroundStyle(color)
             Text(value)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(AppColor.text)
             Text(label)
-                .font(.caption2)
+                .font(.caption)
                 .foregroundStyle(AppColor.muted)
         }
         .frame(maxWidth: .infinity)
@@ -248,7 +248,7 @@ struct ReviewHrChartSection: View {
                         .foregroundStyle(AppColor.text)
                     Spacer()
                     Text("Min \(Int(minHr.rounded()))  /  Max \(Int(maxHr.rounded())) bpm")
-                        .font(.caption2)
+                        .font(.caption)
                         .foregroundStyle(AppColor.muted)
                 }
                 HrLineChart(chart: validPoints, showXAxis: false, maxHrLine: clientMaxHr)
@@ -309,11 +309,11 @@ struct PerformanceDetailSheet: View {
             if isLoading {
                 ProgressView().tint(AppColor.primary)
             } else if let error {
-                Text(error).font(.callout).foregroundStyle(AppColor.muted)
+                Text(error).font(.subheadline).foregroundStyle(AppColor.muted)
             } else if let test {
                 content(test)
             } else {
-                Text("Test nicht gefunden").font(.callout).foregroundStyle(AppColor.muted)
+                Text("Test nicht gefunden").font(.subheadline).foregroundStyle(AppColor.muted)
             }
         }
         .presentationDetents([.fraction(0.7), .large])
@@ -367,12 +367,12 @@ struct PerformanceDetailSheet: View {
                             .fill(AppColor.green.opacity(0.1))
                             .frame(width: 48, height: 48)
                         Image(systemName: "chart.line.uptrend.xyaxis")
-                            .font(.title3)
+                            .font(.title2)
                             .foregroundStyle(AppColor.green)
                     }
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Performance-Test")
-                            .font(.app(18, weight: .semibold))
+                            .font(.app(17, weight: .semibold))
                             .foregroundStyle(AppColor.text)
                         Text(fmtChatDate(t.date))
                             .font(.footnote)
@@ -383,7 +383,7 @@ struct PerformanceDetailSheet: View {
 
                 if fields.isEmpty {
                     Text("Keine Messwerte vorhanden")
-                        .font(.callout)
+                        .font(.subheadline)
                         .foregroundStyle(AppColor.muted)
                         .frame(maxWidth: .infinity)
                 }
@@ -392,14 +392,14 @@ struct PerformanceDetailSheet: View {
                     ForEach(fields) { f in
                         HStack(spacing: 12) {
                             Image(systemName: f.icon)
-                                .font(.callout)
+                                .font(.subheadline)
                                 .foregroundStyle(f.color)
                             Text(f.label)
-                                .font(.callout)
+                                .font(.subheadline)
                                 .foregroundStyle(AppColor.text)
                             Spacer()
                             Text(f.value)
-                                .font(.app(16, weight: .semibold))
+                                .font(.app(15, weight: .semibold))
                                 .foregroundStyle(AppColor.text)
                         }
                         .padding(.horizontal, 14)
@@ -440,7 +440,7 @@ struct MetricDetailSheet: View {
             } else if let metric {
                 content(metric)
             } else {
-                Text("Nicht gefunden").font(.callout).foregroundStyle(AppColor.muted)
+                Text("Nicht gefunden").font(.subheadline).foregroundStyle(AppColor.muted)
             }
         }
         .presentationDetents([.fraction(0.7), .large])
@@ -474,18 +474,18 @@ struct MetricDetailSheet: View {
                             .fill(AppColor.blue.opacity(0.1))
                             .frame(width: 48, height: 48)
                         Image(systemName: "scalemass")
-                            .font(.title3)
+                            .font(.title2)
                             .foregroundStyle(AppColor.blue)
                     }
                     Text("Körperwerte")
-                        .font(.app(18, weight: .semibold))
+                        .font(.app(17, weight: .semibold))
                         .foregroundStyle(AppColor.text)
                     Spacer()
                 }
 
                 if fields.isEmpty {
                     Text("Keine Messwerte vorhanden")
-                        .font(.callout)
+                        .font(.subheadline)
                         .foregroundStyle(AppColor.muted)
                         .frame(maxWidth: .infinity)
                 } else {
@@ -493,14 +493,14 @@ struct MetricDetailSheet: View {
                         ForEach(fields) { f in
                             HStack(spacing: 12) {
                                 Image(systemName: f.icon)
-                                    .font(.callout)
+                                    .font(.subheadline)
                                     .foregroundStyle(f.color)
                                 Text(f.label)
-                                    .font(.callout)
+                                    .font(.subheadline)
                                     .foregroundStyle(AppColor.text)
                                 Spacer()
                                 Text(f.value)
-                                    .font(.app(16, weight: .semibold))
+                                    .font(.app(15, weight: .semibold))
                                     .foregroundStyle(AppColor.text)
                             }
                             .padding(.horizontal, 14)

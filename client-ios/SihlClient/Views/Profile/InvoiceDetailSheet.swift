@@ -63,13 +63,13 @@ struct InvoiceDetailSheet: View {
                 .fill(AppColor.primary.opacity(0.12))
                 .frame(width: 48, height: 48)
                 .overlay(Image(systemName: "receipt")
-                    .font(.app(20))
+                    .font(.app(22))
                     .foregroundStyle(AppColor.primary))
 
             // Number + Status
             VStack(alignment: .leading, spacing: 4) {
                 Text("Rechnung \(invoice.invoiceNumber)")
-                    .font(.app(18, weight: .heavy))
+                    .font(.app(17, weight: .heavy))
                     .foregroundStyle(AppColor.text)
                 statusBadge
             }
@@ -78,7 +78,7 @@ struct InvoiceDetailSheet: View {
 
             // Amount
             Text(invoice.amountFormatted)
-                .font(.app(20, weight: .heavy))
+                .font(.app(22, weight: .heavy))
                 .foregroundStyle(AppColor.text)
         }
     }
@@ -86,10 +86,10 @@ struct InvoiceDetailSheet: View {
     private var statusBadge: some View {
         let color = invoice.isPaid ? AppColor.green : AppColor.primary
         return Text(invoice.isPaid ? "Bezahlt" : "Offen")
-            .font(.app(11, weight: .bold))
+            .font(.app(12, weight: .bold))
             .foregroundStyle(color)
             .padding(.horizontal, 8)
-            .padding(.vertical, 3)
+            .padding(.vertical, 4)
             .background(color.opacity(0.12))
             .clipShape(RoundedRectangle(cornerRadius: 6))
     }
@@ -168,7 +168,7 @@ struct InvoiceDetailSheet: View {
                         Task { await loadQr() }
                     } label: {
                         Label("Erneut versuchen", systemImage: "arrow.clockwise")
-                            .font(.app(14))
+                            .font(.app(15))
                             .foregroundStyle(AppColor.primary)
                     }
                 }

@@ -63,12 +63,12 @@ struct AttachMenuSheet: View {
                         .fill(color.opacity(0.1))
                         .frame(width: 40, height: 40)
                     Image(systemName: icon)
-                        .font(.callout)
+                        .font(.subheadline)
                         .foregroundStyle(color)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(label)
-                        .font(.callout)
+                        .font(.subheadline)
                         .foregroundStyle(AppColor.text)
                     Text(subtitle)
                         .font(.caption)
@@ -123,7 +123,7 @@ struct DataPickerSheet: View {
                     Text(type == .review
                          ? "Keine Aufzeichnungen vorhanden"
                          : "Keine Performance-Daten vorhanden")
-                        .font(.callout)
+                        .font(.subheadline)
                         .foregroundStyle(AppColor.muted)
                 } else {
                     itemList
@@ -163,7 +163,7 @@ struct DataPickerSheet: View {
                         }
                         VStack(alignment: .leading, spacing: 2) {
                             Text(row.title)
-                                .font(.callout)
+                                .font(.subheadline)
                                 .foregroundStyle(AppColor.text)
                             Text(row.subtitle)
                                 .font(.caption)

@@ -69,7 +69,7 @@ struct BookingSheet: View {
                                 .font(.app(12))
                                 .foregroundStyle(AppColor.orange)
                             Text("Der bisherige Standort ist bei diesem Trainer nicht frei.")
-                                .font(.app(11))
+                                .font(.app(12))
                                 .foregroundStyle(AppColor.orange)
                         }
                         .padding(.top, 6)
@@ -110,7 +110,7 @@ struct BookingSheet: View {
                     .font(.app(13))
                     .foregroundStyle(AppColor.primary)
                 Text(Self.dateFmt.string(from: day))
-                    .font(.app(14, weight: .semibold))
+                    .font(.app(15, weight: .semibold))
                     .foregroundStyle(AppColor.primary)
             }
             HStack(spacing: 6) {
@@ -118,7 +118,7 @@ struct BookingSheet: View {
                     .font(.app(13))
                     .foregroundStyle(AppColor.primary)
                 Text("\(slot.timeStr) – \(slot.endTimeStr) (60 Min.)")
-                    .font(.app(14, weight: .semibold))
+                    .font(.app(15, weight: .semibold))
                     .foregroundStyle(AppColor.primary)
             }
         }
@@ -253,7 +253,7 @@ struct BookingSheet: View {
     private func pickerRow(label: String, hasValue: Bool) -> some View {
         HStack {
             Text(label)
-                .font(.app(14))
+                .font(.app(15))
                 .foregroundStyle(hasValue ? AppColor.text : AppColor.muted)
             Spacer()
             Image(systemName: "chevron.down")

@@ -198,21 +198,21 @@ struct WorkoutSessionView: View {
             .overlay(alignment: .bottom) {
                 HStack(spacing: 10) {
                     Text(recorder.durationString)
-                        .font(.app(16, weight: .heavy).monospacedDigit())
+                        .font(.app(15, weight: .heavy).monospacedDigit())
                         .foregroundStyle(AppColor.text)
                     Text("·").foregroundStyle(AppColor.muted)
                     Text(recorder.distanceString)
-                        .font(.app(16, weight: .semibold).monospacedDigit())
+                        .font(.app(15, weight: .semibold).monospacedDigit())
                         .foregroundStyle(AppColor.text)
                     if let p = recorder.routeProgress {
                         Text("·").foregroundStyle(AppColor.muted)
                         Text("noch \(Self.km(p.leftM))")
-                            .font(.app(16, weight: .semibold).monospacedDigit())
+                            .font(.app(15, weight: .semibold).monospacedDigit())
                             .foregroundStyle(AppColor.blue)
                     }
                 }
                 .padding(.horizontal, 16)
-                .padding(.vertical, 9)
+                .padding(.vertical, 10)
                 .background(AppColor.surface.opacity(0.95), in: Capsule())
                 .overlay(Capsule().stroke(AppColor.border, lineWidth: 1))
                 .padding(.bottom, 60)
@@ -245,10 +245,10 @@ struct WorkoutSessionView: View {
                     Spacer()
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Image(systemName: "heart.fill")
-                            .font(.app(16))
+                            .font(.app(15))
                             .foregroundStyle(recorder.currentHR != nil ? AppColor.red : AppColor.muted)
                         Text(recorder.currentHR.map { "\($0)" } ?? "–")
-                            .font(.app(30, weight: .black).monospacedDigit())
+                            .font(.app(28, weight: .black).monospacedDigit())
                             .foregroundStyle(recorder.currentHR != nil ? AppColor.red : AppColor.muted)
                         Text("bpm")
                             .font(.footnote)
@@ -305,14 +305,14 @@ struct WorkoutSessionView: View {
                 // ohne Gurt ist ein legitimer Zustand, kein Alarm (Gute Form)
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Image(systemName: "heart.fill")
-                        .font(.app(24))
+                        .font(.app(22))
                         .foregroundStyle(recorder.currentHR != nil ? AppColor.red : AppColor.muted)
                     Text(recorder.currentHR.map { "\($0)" } ?? "–")
                         .font(.app(recorder.activity.usesGPS ? 56 : 88,
                                       weight: .black).monospacedDigit())
                         .foregroundStyle(recorder.currentHR != nil ? AppColor.red : AppColor.muted)
                     Text("bpm")
-                        .font(.title3)
+                        .font(.title2)
                         .foregroundStyle(AppColor.muted)
                 }
 
@@ -348,7 +348,7 @@ struct WorkoutSessionView: View {
                 openCamera()
             } label: {
                 Image(systemName: photo == nil ? "camera" : "camera.fill")
-                    .font(.app(18, weight: .semibold))
+                    .font(.app(17, weight: .semibold))
                     .foregroundStyle(photo == nil ? AppColor.text : AppColor.primary)
                     .frame(width: 52, height: 52)
                     .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.control))
@@ -435,7 +435,7 @@ struct WorkoutSessionView: View {
                     Image(systemName: hint.symbol)
                         .font(.app(22, weight: .bold))
                         .foregroundStyle(AppColor.white)
-                    VStack(alignment: .leading, spacing: 1) {
+                    VStack(alignment: .leading, spacing: 2) {
                         Text(recorder.nextHintDistance <= 15
                              ? "Jetzt \(hint.phrase)"
                              : "In \(Self.hintMeters(recorder.nextHintDistance)) \(hint.phrase)")
@@ -450,7 +450,7 @@ struct WorkoutSessionView: View {
                 .padding(.vertical, 10)
                 .background(AppColor.primary.opacity(0.96), in: RoundedRectangle(cornerRadius: AppRadius.control))
                 .padding(10)
-                .padding(.trailing, 50)
+                .padding(.trailing, 48)
                 .transition(.move(edge: .top).combined(with: .opacity))
                 .accessibilityLabel("Abbiegehinweis: in \(Int(recorder.nextHintDistance)) Metern \(hint.phrase)")
             }
@@ -468,7 +468,7 @@ struct WorkoutSessionView: View {
                     }
                 } label: {
                     Image(systemName: voiceEnabled ? "speaker.wave.2.fill" : "speaker.slash")
-                        .font(.app(14, weight: .semibold))
+                        .font(.app(15, weight: .semibold))
                         .foregroundStyle(voiceEnabled ? AppColor.primary : AppColor.muted)
                         .frame(width: 40, height: 40)
                         .background(AppColor.surface, in: Circle())
@@ -505,7 +505,7 @@ struct WorkoutSessionView: View {
                 .background(AppColor.surface.opacity(0.96), in: RoundedRectangle(cornerRadius: AppRadius.control))
                 .overlay(RoundedRectangle(cornerRadius: AppRadius.control).stroke(AppColor.border, lineWidth: 1))
                 .padding(10)
-                .padding(.trailing, 50)
+                .padding(.trailing, 48)
                 .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
@@ -514,7 +514,7 @@ struct WorkoutSessionView: View {
             if recorder.isOffRoute, let target = recorder.nearestRoutePoint, let pos = bestPosition {
                 HStack(spacing: 8) {
                     Image(systemName: "arrow.up")
-                        .font(.app(16, weight: .bold))
+                        .font(.app(15, weight: .bold))
                         .foregroundStyle(AppColor.white)
                         .rotationEffect(.degrees(Self.bearing(from: pos, to: target) - cameraHeading))
                         .animation(.easeOut(duration: 0.3), value: cameraHeading)
@@ -523,7 +523,7 @@ struct WorkoutSessionView: View {
                         .foregroundStyle(AppColor.white)
                 }
                 .padding(.horizontal, 12)
-                .padding(.vertical, 9)
+                .padding(.vertical, 10)
                 .background(AppColor.red, in: Capsule())
                 .padding(10)
                 .accessibilityLabel("Zurück zur Route: \(Int(recorder.offRouteDistance)) Meter")
@@ -537,7 +537,7 @@ struct WorkoutSessionView: View {
                 Image(systemName: mapFullscreen
                       ? "arrow.down.right.and.arrow.up.left"
                       : "arrow.up.left.and.arrow.down.right")
-                    .font(.app(14, weight: .semibold))
+                    .font(.app(15, weight: .semibold))
                     .foregroundStyle(AppColor.muted)
                     .frame(width: 40, height: 40)
                     .background(AppColor.surface, in: Circle())
@@ -609,7 +609,7 @@ struct WorkoutSessionView: View {
 
     private var routeFlag: some View {
         Image(systemName: "flag.fill")
-            .font(.app(11, weight: .semibold))
+            .font(.app(12, weight: .semibold))
             .foregroundStyle(AppColor.white)
             .frame(width: 24, height: 24)
             .background(AppColor.blue, in: Circle())
@@ -764,12 +764,12 @@ struct WorkoutSessionView: View {
     private func liveStat(_ label: String, _ value: String) -> some View {
         VStack(spacing: 2) {
             Text(value)
-                .font(.app(20, weight: .bold).monospacedDigit())
+                .font(.app(22, weight: .bold).monospacedDigit())
                 .foregroundStyle(AppColor.text)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             Text(label)
-                .font(.caption2)
+                .font(.caption)
                 .foregroundStyle(AppColor.muted)
         }
         .frame(maxWidth: .infinity)
@@ -779,14 +779,14 @@ struct WorkoutSessionView: View {
         let hr = recorder.hrState
         let gps = recorder.gpsState
         return HStack(spacing: 10) {
-            HStack(spacing: 5) {
+            HStack(spacing: 6) {
                 Circle()
                     .fill(hr.isConnected ? AppColor.green : AppColor.muted)
                     .frame(width: 8, height: 8)
                 Text("Gurt").font(.caption).foregroundStyle(AppColor.muted)
             }
             if recorder.activity.usesGPS {
-                HStack(spacing: 5) {
+                HStack(spacing: 6) {
                     Circle()
                         .fill(gps.isActive ? AppColor.green : AppColor.orange)
                         .frame(width: 8, height: 8)
@@ -800,7 +800,7 @@ struct WorkoutSessionView: View {
         HStack(spacing: 4) {
             Text(label).font(.caption).foregroundStyle(AppColor.muted)
             Text(value.map { "\($0)" } ?? "–")
-                .font(.callout.bold().monospacedDigit())
+                .font(.subheadline.bold().monospacedDigit())
                 .foregroundStyle(AppColor.text)
         }
     }
@@ -841,7 +841,7 @@ struct WorkoutSessionView: View {
                             showRouteFullscreen = true
                         } label: {
                             Image(systemName: "arrow.up.left.and.arrow.down.right")
-                                .font(.app(14, weight: .semibold))
+                                .font(.app(15, weight: .semibold))
                                 .foregroundStyle(AppColor.muted)
                                 .frame(width: 40, height: 40)
                                 .background(AppColor.surface, in: Circle())
@@ -877,7 +877,7 @@ struct WorkoutSessionView: View {
                 if recorder.samples.count >= 2 {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Herzfrequenz-Verlauf (bpm)")
-                            .font(.callout.bold())
+                            .font(.subheadline.bold())
                             .foregroundStyle(AppColor.text)
                         HrLineChart(chart: recorder.hrPoints)
                             .frame(height: 180)
@@ -934,9 +934,9 @@ struct WorkoutSessionView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             if !unit.isEmpty {
-                Text(unit).font(.caption2).foregroundStyle(AppColor.muted)
+                Text(unit).font(.caption).foregroundStyle(AppColor.muted)
             }
-            Text(label).font(.caption2).foregroundStyle(AppColor.muted)
+            Text(label).font(.caption).foregroundStyle(AppColor.muted)
         }
         .padding(.vertical, 14)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

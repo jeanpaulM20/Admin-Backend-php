@@ -124,7 +124,7 @@ struct CalendarView: View {
                     VStack(spacing: 12) {
                         ProgressView().tint(AppColor.primary).scaleEffect(1.4)
                         Text(vm.isBooking ? "Termin wird gebucht…" : "Termin wird abgesagt…")
-                            .font(.app(14))
+                            .font(.app(15))
                             .foregroundStyle(AppColor.text)
                     }
                     .padding(AppSpacing.card)
@@ -239,7 +239,7 @@ struct CalendarView: View {
         } label: {
             HStack(spacing: 10) {
                 Image(systemName: "exclamationmark.triangle")
-                    .font(.app(14))
+                    .font(.app(15))
                     .foregroundStyle(AppColor.orange)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Kalender konnte nicht aktualisiert werden")
@@ -290,11 +290,11 @@ struct CalendarView: View {
                 HStack(spacing: 4) {
                     Circle().fill(AppColor.green).frame(width: 6, height: 6)
                     Text(slots.count == 1 ? "1 Startzeit" : "\(slots.count) Startzeiten")
-                        .font(.app(11, weight: .medium))
+                        .font(.app(12, weight: .medium))
                         .foregroundStyle(AppColor.green)
                 }
                 .padding(.horizontal, 8)
-                .padding(.vertical, 3)
+                .padding(.vertical, 4)
                 .background(AppColor.green.opacity(0.08))
                 .clipShape(RoundedRectangle(cornerRadius: AppRadius.control))
             }
@@ -385,7 +385,7 @@ private struct MonthCalendarView: View {
             // Month header
             ZStack {
                 Text(monthTitle)
-                    .font(.app(16, weight: .bold))
+                    .font(.app(15, weight: .bold))
                     .foregroundStyle(AppColor.text)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -426,7 +426,7 @@ private struct MonthCalendarView: View {
             LazyVGrid(columns: columns, spacing: 0) {
                 ForEach(weekDays, id: \.self) { d in
                     Text(d)
-                        .font(.app(11))
+                        .font(.app(12))
                         .foregroundStyle(AppColor.muted)
                         .frame(height: 28)
                 }
@@ -509,7 +509,7 @@ private struct DayCell: View {
                         Circle().fill(AppColor.primary.opacity(0.3)).frame(width: 32, height: 32)
                     }
                     Text("\(dayNum)")
-                        .font(.app(14, weight: isSelected ? .bold : .regular))
+                        .font(.app(15, weight: isSelected ? .bold : .regular))
                         .foregroundStyle(
                             isOutOfRange ? AppColor.muted.opacity(0.35)
                             : isSelected ? AppColor.white
@@ -548,7 +548,7 @@ private struct DayCell: View {
         Text("\(n)")
             .font(.app(7, weight: .bold))
             .foregroundStyle(AppColor.white)
-            .padding(.horizontal, 3)
+            .padding(.horizontal, 4)
             .frame(height: 10)
             .background(color)
             .clipShape(Capsule())
@@ -677,15 +677,15 @@ struct CalEventCard: View {
 
                 // Status badge / chevron
                 if isCancelled {
-                    Text("Abgesagt").font(.app(11)).foregroundStyle(AppColor.red)
-                        .padding(.horizontal, 8).padding(.vertical, 3)
+                    Text("Abgesagt").font(.app(12)).foregroundStyle(AppColor.red)
+                        .padding(.horizontal, 8).padding(.vertical, 4)
                         .background(AppColor.red.opacity(0.1)).clipShape(RoundedRectangle(cornerRadius: AppRadius.control))
                 } else if isMissed {
-                    Text("Verpasst").font(.app(11)).foregroundStyle(AppColor.orange)
-                        .padding(.horizontal, 8).padding(.vertical, 3)
+                    Text("Verpasst").font(.app(12)).foregroundStyle(AppColor.orange)
+                        .padding(.horizontal, 8).padding(.vertical, 4)
                         .background(AppColor.orange.opacity(0.1)).clipShape(RoundedRectangle(cornerRadius: AppRadius.control))
                 } else {
-                    Image(systemName: "chevron.right").font(.app(14)).foregroundStyle(AppColor.muted)
+                    Image(systemName: "chevron.right").font(.app(15)).foregroundStyle(AppColor.muted)
                 }
             }
             .padding(AppSpacing.card)

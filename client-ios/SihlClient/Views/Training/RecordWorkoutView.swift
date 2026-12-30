@@ -234,7 +234,7 @@ struct RecordWorkoutView: View {
     private func countdownOverlay(_ value: Int) -> some View {
         ZStack {
             AppColor.background.opacity(0.92).ignoresSafeArea()
-            VStack(spacing: 18) {
+            VStack(spacing: 16) {
                 Text(tour?.name ?? "Route")
                     .font(.headline)
                     .foregroundStyle(AppColor.text)
@@ -268,7 +268,7 @@ struct RecordWorkoutView: View {
                     .fill(AppColor.primary.opacity(0.15))
                     .frame(width: 40, height: 40)
                 Image(systemName: "map")
-                    .font(.app(18))
+                    .font(.app(17))
                     .foregroundStyle(AppColor.primary)
             }
             VStack(alignment: .leading, spacing: 2) {

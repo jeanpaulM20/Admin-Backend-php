@@ -80,9 +80,9 @@ struct GlucoseView: View {
     private var medicalDisclaimer: some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "info.circle")
-                .font(.app(14))
+                .font(.app(15))
                 .foregroundStyle(AppColor.muted)
-                .padding(.top, 1)
+                .padding(.top, 2)
             Text("SIHLTRAINING ist kein Medizinprodukt. Die Blutzucker-Anzeige dient ausschliesslich als Kontext für dein Training. Triff keine Therapieentscheidungen (z. B. Insulindosierung) auf Basis dieser App — massgeblich sind die offiziellen FreeStyle-Libre-Apps und dein Arzt.")
                 .font(.app(12))
                 .foregroundStyle(AppColor.muted)
@@ -104,7 +104,7 @@ struct GlucoseView: View {
             HStack(spacing: 8) {
                 Image(systemName: "rectangle.portrait.and.arrow.right")
                 Text("LibreView trennen")
-                    .font(.app(14, weight: .semibold))
+                    .font(.app(15, weight: .semibold))
             }
             .foregroundStyle(AppColor.red)
             .frame(maxWidth: .infinity)
@@ -144,7 +144,7 @@ private struct CurrentValueCard: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("mmol/L")
-                        .font(.app(18, weight: .semibold))
+                        .font(.app(17, weight: .semibold))
                         .foregroundStyle(AppColor.muted)
                     Text(reading.trendIcon)
                         .font(.app(28))
@@ -154,7 +154,7 @@ private struct CurrentValueCard: View {
 
             // mg/dL Zusatz
             Text("\(reading.valueMgDl) mg/dL")
-                .font(.app(14))
+                .font(.app(15))
                 .foregroundStyle(AppColor.muted)
 
             // Status-Chip
@@ -162,7 +162,7 @@ private struct CurrentValueCard: View {
                 .font(.app(12, weight: .semibold))
                 .foregroundStyle(valueColor)
                 .padding(.horizontal, 14)
-                .padding(.vertical, 5)
+                .padding(.vertical, 4)
                 .background(valueColor.opacity(0.15))
                 .clipShape(Capsule())
                 .padding(.top, 4)
@@ -192,7 +192,7 @@ private struct SyncInfoRow: View {
                 .font(.app(12))
                 .foregroundStyle(AppColor.muted)
             Text(label)
-                .font(.app(11))
+                .font(.app(12))
                 .foregroundStyle(AppColor.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -261,7 +261,7 @@ private struct ReadingRow: View {
                 .foregroundStyle(valueColor)
 
             Text(reading.trendIcon)
-                .font(.app(14))
+                .font(.app(15))
                 .foregroundStyle(AppColor.muted)
 
             Spacer()
@@ -300,7 +300,7 @@ struct LibreLoginView: View {
                         .font(.subheadline)
                         .foregroundStyle(AppColor.muted)
                 }
-                .padding(.bottom, 36)
+                .padding(.bottom, 32)
 
                 // Form
                 VStack(spacing: 14) {
@@ -318,7 +318,7 @@ struct LibreLoginView: View {
                     // Region
                     HStack(spacing: 12) {
                         Image(systemName: "globe")
-                            .font(.app(16))
+                            .font(.app(15))
                             .foregroundStyle(AppColor.muted)
                             .frame(width: 20)
                         Picker("Region", selection: $region) {
@@ -387,7 +387,7 @@ private struct LibreField: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: icon)
-                .font(.app(16))
+                .font(.app(15))
                 .foregroundStyle(AppColor.muted)
                 .frame(width: 20)
             TextField(label, text: $value)
@@ -412,7 +412,7 @@ private struct LibreSecureField: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "lock")
-                .font(.app(16))
+                .font(.app(15))
                 .foregroundStyle(AppColor.muted)
                 .frame(width: 20)
             if visible {
@@ -428,7 +428,7 @@ private struct LibreSecureField: View {
                 visible.toggle()
             } label: {
                 Image(systemName: visible ? "eye.slash" : "eye")
-                    .font(.app(14))
+                    .font(.app(15))
                     .foregroundStyle(AppColor.muted)
             }
             .accessibilityLabel(visible ? "Wert verbergen" : "Wert anzeigen")

@@ -60,7 +60,12 @@ enum AppColor {
     ]
 }
 
-/// Abstands-Raster (4er-Grid) — Designsystem-Tokens statt Literale in den Views.
+/// Abstands-Raster — Designsystem-Tokens statt Literale in den Views.
+///
+/// Regel (prüft `DesignGridTests`): Jeder Abstand ist gerade (2er-Raster für
+/// das Innere von Bauteilen: 2, 4, 6, 8, 10, 12, 14), ab 16 gilt das
+/// 4er-Raster (16, 20, 24, 32, 40, 48 …). 10 und 14 sind die Polster von
+/// Chips und Zeilen laut `Brand/sihlmove-tokens.css`.
 enum AppSpacing {
     /// Horizontales Screen-Randpadding aller Haupt-Screens
     static let screen: CGFloat = 20
@@ -123,6 +128,18 @@ extension Color {
 
 
 // MARK: - Schrift
+
+/// Schriftskala des Designsystems (`Brand/sihlmove-tokens.css`). Sie deckt
+/// sich mit den iOS-Textstilen caption (12), footnote (13), subheadline (15),
+/// headline/body (17), title2 (22), title (28) und largeTitle (34). Nicht auf
+/// der Skala und darum nicht verwendet: caption2 (11), callout (16),
+/// title3 (20). `DesignGridTests` prüft beides.
+enum AppType {
+    /// Textgrössen: Badge, Caption, Chip, Body/Zeile, Headline, Titel, Titel XL, Kennzahl
+    static let scale: [CGFloat] = [10, 12, 13, 15, 17, 22, 28, 34]
+    /// Display-Grössen für Timer, Countdown und grosse Symbole
+    static let display: [CGFloat] = [40, 48, 64, 90, 96]
+}
 
 extension Font {
     /// Systemschrift in fester Grundgrösse, die mit Dynamic Type mitskaliert —

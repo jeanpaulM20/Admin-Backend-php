@@ -233,7 +233,7 @@ struct TrainingPlanDetailView: View {
                         .fill(running ? AppColor.primary : AppColor.surface2)
                         .frame(width: 44, height: 44)
                     Image(systemName: running ? "pause.fill" : "play.fill")
-                        .font(.app(20))
+                        .font(.app(22))
                         .foregroundStyle(running ? AppColor.white : AppColor.primary)
                 }
             }
@@ -255,7 +255,7 @@ struct TrainingPlanDetailView: View {
             // Reset
             Button { timer.reset() } label: {
                 Image(systemName: "arrow.counterclockwise")
-                    .font(.app(18)).foregroundStyle(AppColor.muted)
+                    .font(.app(17)).foregroundStyle(AppColor.muted)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Timer zurücksetzen")
@@ -337,10 +337,10 @@ struct TrainingPlanDetailView: View {
     private func lockedView(plan: ClientTrainingPlan) -> some View {
         VStack(spacing: 16) {
             Image(systemName: "lock.fill")
-                .font(.app(44)).foregroundStyle(AppColor.muted)
+                .font(.app(48)).foregroundStyle(AppColor.muted)
                 .accessibilityHidden(true)
             Text("Dieser Plan ist gesperrt")
-                .font(.app(16, weight: .bold)).foregroundStyle(AppColor.text)
+                .font(.app(15, weight: .bold)).foregroundStyle(AppColor.text)
             Text(LockedPlanInfo.message)
                 .font(.app(13)).foregroundStyle(AppColor.muted)
                 .multilineTextAlignment(.center)
@@ -406,7 +406,7 @@ private struct ExerciseTile: View {
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text(row.exercise.isEmpty ? "Übung \(index + 1)" : row.exercise)
-                            .font(.app(14, weight: .semibold))
+                            .font(.app(15, weight: .semibold))
                             .foregroundStyle(AppColor.text)
                             .multilineTextAlignment(.leading)
 
@@ -415,7 +415,7 @@ private struct ExerciseTile: View {
                         let parts = [row.device, row.sets, load].filter { !$0.isEmpty }
                         if !parts.isEmpty {
                             Text(parts.joined(separator: " · "))
-                                .font(.app(11)).foregroundStyle(AppColor.muted)
+                                .font(.app(12)).foregroundStyle(AppColor.muted)
                                 .lineLimit(1)
                         }
                     }
@@ -426,9 +426,9 @@ private struct ExerciseTile: View {
                         Button(action: onComment) {
                             HStack(spacing: 2) {
                                 Image(systemName: "bubble.left")
-                                    .font(.app(11)).foregroundStyle(meta.color.opacity(0.8))
+                                    .font(.app(12)).foregroundStyle(meta.color.opacity(0.8))
                                 Text("\(commentCount)")
-                                    .font(.app(11)).foregroundStyle(meta.color)
+                                    .font(.app(12)).foregroundStyle(meta.color)
                             }
                         }
                         .buttonStyle(.plain)
@@ -436,7 +436,7 @@ private struct ExerciseTile: View {
                     }
 
                     Image(systemName: "chevron.down")
-                        .font(.app(14)).foregroundStyle(AppColor.muted)
+                        .font(.app(15)).foregroundStyle(AppColor.muted)
                         .rotationEffect(.degrees(isExpanded ? 180 : 0))
                         .animation(.easeInOut(duration: 0.2), value: isExpanded)
                 }
@@ -515,7 +515,7 @@ private struct ExerciseTile: View {
                             ForEach(details, id: \.0) { label, value in
                                 HStack(alignment: .top, spacing: 8) {
                                     Text(label)
-                                        .font(.app(11, weight: .semibold))
+                                        .font(.app(12, weight: .semibold))
                                         .foregroundStyle(AppColor.muted)
                                         .frame(width: 56, alignment: .leading)
                                     Text(value)
@@ -589,7 +589,7 @@ private struct TimerChip: View {
             HStack(spacing: 4) {
                 if isActive {
                     Image(systemName: "play.fill")
-                        .font(.app(11)).foregroundStyle(meta.color)
+                        .font(.app(12)).foregroundStyle(meta.color)
                 }
                 Text(label())
                     .font(.app(12, weight: .semibold))

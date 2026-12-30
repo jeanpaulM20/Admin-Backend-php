@@ -56,7 +56,7 @@ struct TourDetailView: View {
                     ShareLink(item: url) {
                         Label("Route als GPX teilen", systemImage: "square.and.arrow.up")
                             .labelStyle(.iconOnly)
-                            .font(.callout)
+                            .font(.subheadline)
                             .foregroundStyle(AppColor.muted)
                     }
                     .accessibilityLabel("Route als GPX teilen")
@@ -95,7 +95,7 @@ struct TourDetailView: View {
                         showMapFullscreen = true
                     } label: {
                         Image(systemName: "arrow.up.left.and.arrow.down.right")
-                            .font(.app(14, weight: .semibold))
+                            .font(.app(15, weight: .semibold))
                             .foregroundStyle(AppColor.muted)
                             .frame(width: 40, height: 40)
                             .background(AppColor.surface, in: Circle())
@@ -212,7 +212,7 @@ struct TourDetailView: View {
                     .padding(.top, 8)
 
                 Text(Self.footnote(d))
-                    .font(.caption2)
+                    .font(.caption)
                     .foregroundStyle(AppColor.muted)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, 4)
@@ -277,14 +277,14 @@ struct TourDetailView: View {
     private func stat(_ label: String, _ value: String, _ unit: String) -> some View {
         VStack(spacing: 4) {
             Text(value)
-                .font(.app(16, weight: .black))
+                .font(.app(15, weight: .black))
                 .foregroundStyle(AppColor.text)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             if !unit.isEmpty {
-                Text(unit).font(.caption2).foregroundStyle(AppColor.muted)
+                Text(unit).font(.caption).foregroundStyle(AppColor.muted)
             }
-            Text(label).font(.caption2).foregroundStyle(AppColor.muted)
+            Text(label).font(.caption).foregroundStyle(AppColor.muted)
         }
         .padding(.vertical, AppSpacing.card)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -382,7 +382,7 @@ private struct TourMapFullscreenView: View {
                         }
                     }
                     .padding(.horizontal, 14)
-                    .padding(.vertical, 9)
+                    .padding(.vertical, 10)
                     .background(AppColor.surface.opacity(0.95), in: Capsule())
                     .overlay(Capsule().stroke(AppColor.border, lineWidth: 1))
 
@@ -390,7 +390,7 @@ private struct TourMapFullscreenView: View {
 
                     Button { dismiss() } label: {
                         Image(systemName: "arrow.down.right.and.arrow.up.left")
-                            .font(.app(14, weight: .semibold))
+                            .font(.app(15, weight: .semibold))
                             .foregroundStyle(AppColor.muted)
                             .frame(width: 40, height: 40)
                             .background(AppColor.surface, in: Circle())
@@ -408,7 +408,7 @@ private struct TourMapFullscreenView: View {
 
     private var flag: some View {
         Image(systemName: "flag.fill")
-            .font(.app(11, weight: .semibold))
+            .font(.app(12, weight: .semibold))
             .foregroundStyle(AppColor.white)
             .frame(width: 24, height: 24)
             .background(AppColor.blue, in: Circle())

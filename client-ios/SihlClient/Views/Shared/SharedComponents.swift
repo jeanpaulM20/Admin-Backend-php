@@ -106,7 +106,7 @@ struct EmptyStateView: View {
     var body: some View {
         VStack(spacing: 16) {
             Image(systemName: icon)
-                .font(.app(32))
+                .font(.app(34))
                 .foregroundStyle(AppColor.muted)
             Text(message)
                 .font(.subheadline)
@@ -317,7 +317,7 @@ struct ExerciseBadge: View {
                             .foregroundStyle(accentColor)
                     } else {
                         Image(systemName: fallbackIcon)
-                            .font(.app(20))
+                            .font(.app(22))
                             .foregroundStyle(accentColor)
                     }
                 }
@@ -368,7 +368,7 @@ struct NavRow<Destination: View>: View {
                     .fill(tint.opacity(0.14))
                     .frame(width: 36, height: 36)
                     .overlay(Image(systemName: icon)
-                        .font(.app(16))
+                        .font(.app(15))
                         .foregroundStyle(tint))
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -385,7 +385,7 @@ struct NavRow<Destination: View>: View {
 
                 Spacer()
                 Image(systemName: "chevron.right")
-                    .font(.app(14))
+                    .font(.app(15))
                     .foregroundStyle(AppColor.muted)
             }
             .padding(.horizontal, 16)
