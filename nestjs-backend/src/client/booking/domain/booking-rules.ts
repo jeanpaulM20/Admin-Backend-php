@@ -92,6 +92,32 @@ export function trainerConflict(
   return null;
 }
 
+export interface CancellationOutcome {
+  /** Begonnene oder vergangene Termine lassen sich nicht absagen. */
+  allowed: boolean;
+  /** Weniger als 12 Stunden vorher. */
+  late: boolean;
+  /** Für den Termin wurde eine Lektion abgebucht. */
+  charged: boolean;
+  /** Die abgebuchte Lektion kommt zurück ins Guthaben. */
+  refund: boolean;
+}
+
+/**
+ * Folgen einer Absage: Rechtzeitig (mindestens 12 Stunden vorher) kommt eine
+ * abgebuchte Lektion zurück, spät verfällt sie. Ohne Abbuchung (z. B. vom
+ * Trainer eingetragen) gibt es nichts gutzuschreiben und nichts zu verlieren.
+ */
+export function cancellationOutcome(
+  hoursUntilStart: number,
+  creditsCharged: number | null | undefined,
+): CancellationOutcome {
+  const allowed = hoursUntilStart > 0;
+  const late = hoursUntilStart < MIN_ADVANCE_HOURS;
+  const charged = (creditsCharged ?? 0) > 0;
+  return { allowed, late, charged, refund: allowed && charged && !late };
+}
+
 /** Überschneidung zweier Zeiträume ohne Puffer. */
 export function overlaps(a: { start: number; end: number }, b: { start: number; end: number }): boolean {
   return a.start < b.end && b.start < a.end;

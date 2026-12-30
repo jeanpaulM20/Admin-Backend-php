@@ -173,9 +173,11 @@ final class CalendarViewModel {
         isBooking = false
     }
 
-    /// Gibt `creditRefunded` (vom Backend) zurück; wirft bei Fehler — auch
-    /// wenn das Backend `success != true` meldet.
-    func cancel(appointment: Appointment, clientId: String) async throws -> Bool {
+    /// Was aus der Lektion eines abgesagten Termins wurde.
+    enum CancelOutcome { case refunded, forfeited, noCharge }
+
+    /// Wirft bei Fehler — auch wenn das Backend `success != true` meldet.
+    func cancel(appointment: Appointment, clientId: String) async throws -> CancelOutcome {
         isCancelling = true
         defer { isCancelling = false }
         let result = try await apptService.cancelAppointment(
@@ -185,7 +187,11 @@ final class CalendarViewModel {
             throw APIError(statusCode: -1, message: "Der Termin konnte nicht abgesagt werden.")
         }
         await load(clientId: clientId)
-        return result["creditRefunded"] as? Bool ?? false
+        // Ohne Abbuchung (z. B. vom Trainer eingetragen) gibt es weder
+        // Gutschrift noch Verfall. Ältere Backends melden `creditCharged` nicht.
+        let charged = result["creditCharged"] as? Bool ?? (appointment.creditsCharged > 0)
+        guard charged else { return .noCharge }
+        return (result["creditRefunded"] as? Bool ?? false) ? .refunded : .forfeited
     }
 
     // MARK: - Slot Generation (1:1 aus Flutter portiert)
@@ -236,8 +242,8 @@ final class CalendarViewModel {
             for a in dayAvail {
                 guard let fromMin = parseTime(a.from), let toMin = parseTime(a.to),
                       startMin >= fromMin, endMin <= toMin else { continue }
-                if calData.isTrainerFree(trainerId: a.trainerId, locationId: a.locationId,
-                                         dateStr: dateStr, startMin: startMin, endMin: endMin) {
+                if calData.isTrainerFreeForAvailability(trainerId: a.trainerId, locationId: a.locationId,
+                                                        dateStr: dateStr, startMin: startMin, endMin: endMin) {
                     anyFree = true; break
                 }
             }
@@ -258,8 +264,8 @@ final class CalendarViewModel {
         for a in dayAvail {
             guard let fromMin = parseTime(a.from), let toMin = parseTime(a.to),
                   startMin >= fromMin, endMin <= toMin else { continue }
-            if calData.isTrainerFree(trainerId: a.trainerId, locationId: a.locationId,
-                                     dateStr: dateStr, startMin: startMin, endMin: endMin) {
+            if calData.isTrainerFreeForAvailability(trainerId: a.trainerId, locationId: a.locationId,
+                                                    dateStr: dateStr, startMin: startMin, endMin: endMin) {
                 options.append(SlotOption(trainerId: a.trainerId,
                                           locationId: a.locationId,
                                           trainingTypeId: a.trainingTypeId))

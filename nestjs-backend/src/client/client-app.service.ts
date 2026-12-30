@@ -16,7 +16,7 @@ import { ExternalBusy } from '../calendar/entities/external-busy.entity';
 import { wallClockToInstant } from '../calendar/ics-parser';
 import {
   SLOT_MINUTES, MIN_ADVANCE_HOURS, DEFAULT_BUFFER_MINUTES, isIsoDay, parseClock, formatClock,
-  matchingWindow, trainerConflict, overlaps, toLocalSegments,
+  matchingWindow, trainerConflict, overlaps, toLocalSegments, cancellationOutcome,
 } from './booking/domain/booking-rules';
 
 @Injectable()
@@ -860,39 +860,42 @@ export class ClientAppService {
 
   /** Cancel appointment — with credit refund */
   async cancelAppointment(clientId: number, appointmentId: number) {
-    const training = await this.trainingRepo.findOne({
-      where: { id: appointmentId, clientId },
-    });
-    if (!training) throw new NotFoundException('Termin nicht gefunden.');
+    // Lesen, prüfen, gutschreiben und Status setzen in EINER Transaktion mit
+    // Sperre auf dem Termin: Zwei gleichzeitige Absagen laufen nacheinander,
+    // die zweite sieht "bereits abgesagt" — keine doppelte Gutschrift.
+    const outcome = await this.dataSource.transaction(async (manager) => {
+      const training = await manager.findOne(Training, {
+        where: { id: appointmentId, clientId },
+        lock: { mode: 'pessimistic_write' },
+      });
+      if (!training) throw new NotFoundException('Termin nicht gefunden.');
 
-    if (training.status === TrainingStatus.CANCELLED) {
-      throw new BadRequestException('Termin ist bereits abgesagt.');
-    }
-    if (training.status === TrainingStatus.ATTENDED) {
-      throw new BadRequestException('Absolvierte Termine können nicht storniert werden.');
-    }
-    if (training.status === TrainingStatus.MISSED) {
-      throw new BadRequestException('Verpasste Termine können nicht storniert werden.');
-    }
+      if (training.status === TrainingStatus.CANCELLED) {
+        throw new BadRequestException('Termin ist bereits abgesagt.');
+      }
+      if (training.status === TrainingStatus.ATTENDED) {
+        throw new BadRequestException('Absolvierte Termine können nicht storniert werden.');
+      }
+      if (training.status === TrainingStatus.MISSED) {
+        throw new BadRequestException('Verpasste Termine können nicht storniert werden.');
+      }
 
-    // Spät (weniger als 12 Stunden vorher): Lektion verfällt. Begonnene oder
-    // vergangene Termine lassen sich nicht mehr absagen.
-    const appointmentDate = this.swissDateTime(training.date, training.starttime);
-    const hoursUntilAppointment =
-      (appointmentDate.getTime() - Date.now()) / (1000 * 60 * 60);
-    if (hoursUntilAppointment <= 0) {
-      throw new BadRequestException('Vergangene Termine können nicht abgesagt werden.');
-    }
-    const isLateCancellation = hoursUntilAppointment < MIN_ADVANCE_HOURS;
+      // Spät (weniger als 12 Stunden vorher): Lektion verfällt. Begonnene oder
+      // vergangene Termine lassen sich nicht mehr absagen.
+      const appointmentDate = this.swissDateTime(training.date, training.starttime ?? '00:00');
+      const hoursUntilAppointment =
+        (appointmentDate.getTime() - Date.now()) / (1000 * 60 * 60);
+      const result = cancellationOutcome(hoursUntilAppointment, training.creditsCharged);
+      if (!result.allowed) {
+        throw new BadRequestException('Vergangene Termine können nicht abgesagt werden.');
+      }
 
-    // Refund + status update in a single transaction to prevent partial state
-    await this.dataSource.transaction(async (manager) => {
-      // Refund credit only for timely cancellations (>= 12 hours before)
-      if (training.creditsCharged && training.creditsCharged > 0 && !isLateCancellation) {
-        // Try to refund to the exact pack that was charged
+      if (result.refund) {
         if (training.creditPackId) {
+          // Gutschrift auf genau das Paket, von dem abgebucht wurde
           const originalPack = await manager.findOne(ClientCredits, {
             where: { id: training.creditPackId },
+            lock: { mode: 'pessimistic_write' },
           });
           if (originalPack && (originalPack.attended ?? 0) > 0) {
             originalPack.attended = (originalPack.attended ?? 0) - 1;
@@ -903,6 +906,7 @@ export class ClientAppService {
           const creditPacks = await manager.find(ClientCredits, {
             where: { clientId },
             order: { expires: 'ASC' },
+            lock: { mode: 'pessimistic_write' },
           });
           for (const pack of creditPacks) {
             if ((pack.attended ?? 0) > 0) {
@@ -917,17 +921,22 @@ export class ClientAppService {
       training.status = TrainingStatus.CANCELLED;
       training.cancelledAt = new Date().toISOString();
       training.cancelledByClientId = clientId;
-      if (!isLateCancellation) {
+      if (!result.late) {
         training.creditsCharged = 0;
       }
       // Late cancellation: creditsCharged stays 1 (penalty)
       await manager.save(training);
+      return result;
     });
 
     return {
       success: true,
-      lateCancellation: isLateCancellation,
-      creditRefunded: !isLateCancellation,
+      lateCancellation: outcome.late,
+      // Für ältere App-Versionen unverändert: "nicht spät" = nichts verloren
+      creditRefunded: !outcome.late,
+      // Wurde für den Termin überhaupt eine Lektion abgebucht? Ohne Abbuchung
+      // (z. B. vom Trainer eingetragen) gibt es weder Gutschrift noch Verfall.
+      creditCharged: outcome.charged,
     };
   }
 

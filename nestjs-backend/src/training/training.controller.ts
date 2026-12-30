@@ -53,9 +53,11 @@ export class TrainingController {
   findOne(
     @Param('id', ParseIntPipe) id: number,
     @CurrentClient() client: Client,
+    @CurrentTrainer() trainer: Trainer,
   ) {
-    // Client ownership is checked after fetch if needed
-    return this.service.findOne(id);
+    // Kunden sehen nur eigene Termine; ohne Kunden- oder Trainer-Sitzung nichts
+    if (!client && !trainer) throw new ForbiddenException('Kein Zugriff auf diesen Termin.');
+    return this.service.findOne(id, false, client ? client.id : undefined);
   }
 
   @Post()

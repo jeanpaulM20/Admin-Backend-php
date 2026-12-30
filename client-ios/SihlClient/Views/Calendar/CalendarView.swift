@@ -85,10 +85,14 @@ struct CalendarView: View {
                 Task {
                     guard let id = auth.clientId else { return }
                     do {
-                        let refunded = try await vm.cancel(appointment: appt, clientId: id)
-                        vm.toast = refunded
-                            ? AppToast(message: "Termin abgesagt – die Lektion ist wieder in deinem Guthaben.", style: .success)
-                            : AppToast(message: "Termin abgesagt – die Lektion verfällt.", style: .neutral)
+                        switch try await vm.cancel(appointment: appt, clientId: id) {
+                        case .refunded:
+                            vm.toast = AppToast(message: "Termin abgesagt – die Lektion ist wieder in deinem Guthaben.", style: .success)
+                        case .forfeited:
+                            vm.toast = AppToast(message: "Termin abgesagt – die Lektion verfällt.", style: .neutral)
+                        case .noCharge:
+                            vm.toast = AppToast(message: "Termin abgesagt.", style: .success)
+                        }
                     } catch {
                         vm.toast = AppToast(message: "Absage fehlgeschlagen: \(error.localizedDescription)", style: .error)
                     }
@@ -96,7 +100,9 @@ struct CalendarView: View {
             }
         } message: { appt in
             let hoursUntil = appt.startDate.timeIntervalSinceNow / 3600.0
-            if hoursUntil < 12 {
+            if appt.creditsCharged <= 0 {
+                Text("Für diesen Termin wurde keine Lektion abgebucht.")
+            } else if hoursUntil < 12 {
                 Text("Späte Absage (weniger als 12 Stunden vorher): Die Lektion verfällt.")
             } else {
                 Text("Die Lektion kommt wieder in dein Guthaben.")
@@ -140,6 +146,13 @@ struct CalendarView: View {
     private var mainContent: some View {
         ScrollView {
             VStack(spacing: 0) {
+                // ── Aktualisierung fehlgeschlagen: alter Stand bleibt sichtbar ──
+                if vm.error != nil {
+                    staleBanner
+                        .padding(.horizontal, AppSpacing.screen)
+                        .padding(.top, 12)
+                }
+
                 // ── Monats-Kalender ────────────────────────────────────────────
                 MonthCalendarView(
                     displayMonth: Binding(
@@ -214,6 +227,40 @@ struct CalendarView: View {
             return
         }
         bookingSlot = slot
+    }
+
+    /// Neuladen schlug fehl, es sind aber noch ältere Daten da: sagen, dass der
+    /// Stand veraltet sein kann, und erneutes Laden anbieten.
+    private var staleBanner: some View {
+        Button {
+            guard let id = realClientId else { return }
+            Task { await vm.load(clientId: id) }
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "exclamationmark.triangle")
+                    .font(.app(14))
+                    .foregroundStyle(AppColor.orange)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Kalender konnte nicht aktualisiert werden")
+                        .font(.app(13, weight: .semibold))
+                        .foregroundStyle(AppColor.text)
+                    Text("Der Stand ist möglicherweise veraltet. Antippen, um erneut zu laden.")
+                        .font(.app(12))
+                        .foregroundStyle(AppColor.muted)
+                        .multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 0)
+                if vm.isLoading { ProgressView().tint(AppColor.orange) }
+            }
+            .padding(AppSpacing.card)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .background(AppColor.orange.opacity(0.08))
+            .clipShape(RoundedRectangle(cornerRadius: AppRadius.card))
+            .overlay(RoundedRectangle(cornerRadius: AppRadius.card)
+                .stroke(AppColor.orange.opacity(0.3), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .disabled(vm.isLoading)
     }
 
     /// Warum frühe Startzeiten fehlen können.

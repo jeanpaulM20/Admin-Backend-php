@@ -133,6 +133,22 @@ struct CalendarData {
         return true
     }
 
+    /// Wie `isTrainerFree`, aber für eine Verfügbarkeit: Ist dort kein Standort
+    /// gesetzt, sind alle Standorte möglich — frei ist der Trainer dann, wenn
+    /// es an mindestens einem geht (z. B. ohne Puffer am Standort des
+    /// Nachbartermins). So zeigt die Slot-Liste dasselbe wie das Buchungs-Sheet.
+    func isTrainerFreeForAvailability(trainerId: String, locationId: String?, dateStr: String,
+                                      startMin: Int, endMin: Int) -> Bool {
+        guard locationId == nil, !locations.isEmpty else {
+            return isTrainerFree(trainerId: trainerId, locationId: locationId,
+                                 dateStr: dateStr, startMin: startMin, endMin: endMin)
+        }
+        return locations.contains {
+            isTrainerFree(trainerId: trainerId, locationId: $0.id,
+                          dateStr: dateStr, startMin: startMin, endMin: endMin)
+        }
+    }
+
     /// "HH:mm" bzw. "HH:mm:ss" → Minuten seit Mitternacht.
     static func minutes(_ time: String) -> Int? {
         let parts = time.split(separator: ":").compactMap { Int($0) }

@@ -1,6 +1,6 @@
 import {
   isIsoDay, parseClock, matchingWindow, bufferBetween, trainerConflict,
-  overlaps, toLocalSegments, formatClock,
+  overlaps, toLocalSegments, formatClock, cancellationOutcome,
 } from '../domain/booking-rules';
 
 const TZ = 'Europe/Zurich';
@@ -89,4 +89,23 @@ describe('toLocalSegments', () => {
     expect(toLocalSegments(t, t, TZ)).toEqual([]);
   });
   it('formatClock', () => expect(formatClock(545)).toBe('09:05'));
+});
+
+describe('cancellationOutcome', () => {
+  it('rechtzeitig mit Abbuchung: Lektion kommt zurück', () => {
+    expect(cancellationOutcome(12, 1)).toEqual({ allowed: true, late: false, charged: true, refund: true });
+  });
+  it('spät mit Abbuchung: Lektion verfällt', () => {
+    expect(cancellationOutcome(11.9, 1)).toEqual({ allowed: true, late: true, charged: true, refund: false });
+  });
+  it('ohne Abbuchung: nichts gutzuschreiben, nichts zu verlieren', () => {
+    for (const charged of [0, null, undefined]) {
+      expect(cancellationOutcome(48, charged)).toMatchObject({ allowed: true, charged: false, refund: false });
+      expect(cancellationOutcome(2, charged)).toMatchObject({ allowed: true, late: true, charged: false, refund: false });
+    }
+  });
+  it('begonnene oder vergangene Termine: keine Absage, keine Gutschrift', () => {
+    expect(cancellationOutcome(0, 1)).toMatchObject({ allowed: false, refund: false });
+    expect(cancellationOutcome(-3, 1)).toMatchObject({ allowed: false, refund: false });
+  });
 });

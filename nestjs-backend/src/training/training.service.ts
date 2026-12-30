@@ -54,14 +54,20 @@ export class TrainingService {
     return rows.map((t) => this.formatTraining(t));
   }
 
-  async findOne(id: number, includeExercises = false) {
+  /**
+   * `ownerClientId` gesetzt: Der Termin muss diesem Kunden gehören — sonst
+   * dieselbe Antwort wie bei einem unbekannten Termin (verrät keine IDs).
+   */
+  async findOne(id: number, includeExercises = false, ownerClientId?: number) {
     const relations = ['trainer', 'client', 'trainingType', 'location', 'trainingPlan'];
     if (includeExercises) relations.push('exercisesets');
     const training = await this.repo.findOne({
       where: { id },
       relations,
     });
-    if (!training) throw new NotFoundException(`Training ${id} not found`);
+    if (!training || (ownerClientId != null && training.clientId !== ownerClientId)) {
+      throw new NotFoundException(`Training ${id} not found`);
+    }
     return this.formatTraining(training);
   }
 
