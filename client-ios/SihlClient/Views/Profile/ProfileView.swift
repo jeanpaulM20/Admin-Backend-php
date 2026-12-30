@@ -119,6 +119,7 @@ struct ProfileView: View {
             .padding(.horizontal, AppSpacing.screen)
             .padding(.top, 16)
             .padding(.bottom, AppSpacing.bottomInset)
+            .contentColumn()
         }
     }
 
@@ -152,6 +153,7 @@ struct ProfileView: View {
             .padding(.horizontal, AppSpacing.screen)
             .padding(.top, 24)
             .padding(.bottom, AppSpacing.bottomInset)
+            .contentColumn()
         }
     }
 

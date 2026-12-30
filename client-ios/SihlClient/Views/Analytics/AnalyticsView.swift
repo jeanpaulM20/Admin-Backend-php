@@ -85,6 +85,7 @@ struct AnalyticsView: View {
             }
             .padding(.horizontal, AppSpacing.screen)
             .padding(.top, AppSpacing.card)
+            .contentColumn()
         }
     }
 }
@@ -272,20 +273,25 @@ private struct TrainingReviewSectionCard: View {
 
                 // Vergleichen-Button (nur wenn genug vergleichbare Reviews vorhanden)
                 if comparableCount >= minCompare {
-                    Button(compareMode ? "Abbrechen" : "Vergleichen") {
+                    Button {
                         withAnimation {
                             compareMode.toggle()
                             selectedIds.removeAll()
                         }
+                    } label: {
+                        Text(compareMode ? "Abbrechen" : "Vergleichen")
+                            .font(.caption.bold())
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(compareMode ? AppColor.primary : AppColor.surface)
+                            .foregroundStyle(compareMode ? AppColor.white : AppColor.text)
+                            .clipShape(RoundedRectangle(cornerRadius: AppRadius.control))
+                            .overlay(RoundedRectangle(cornerRadius: AppRadius.control).stroke(
+                                compareMode ? AppColor.primary : AppColor.muted.opacity(0.3), lineWidth: 1))
+                            // Sichtbar bleibt die kleine Pille, getippt wird auf 44 pt
+                            .touchTarget(visibleHeight: 28)
                     }
-                    .font(.caption.bold())
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(compareMode ? AppColor.primary : AppColor.surface)
-                    .foregroundStyle(compareMode ? AppColor.white : AppColor.text)
-                    .clipShape(RoundedRectangle(cornerRadius: AppRadius.control))
-                    .overlay(RoundedRectangle(cornerRadius: AppRadius.control).stroke(
-                        compareMode ? AppColor.primary : AppColor.muted.opacity(0.3), lineWidth: 1))
+                    .buttonStyle(.plain)
                 }
 
                 Image(systemName: expanded ? "chevron.up" : "chevron.down")

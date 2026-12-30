@@ -34,8 +34,9 @@ struct TrainingCompareView: View {
 
                             Spacer(minLength: 24)
                         }
-                        .padding(.horizontal, 16)
+                        .padding(.horizontal, AppSpacing.screen)
                         .padding(.top, 20)
+                        .contentColumn()
                     }
                 }
             }

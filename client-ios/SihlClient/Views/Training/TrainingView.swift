@@ -67,7 +67,7 @@ struct TrainingView: View {
         if embedded {
             planStack
         } else {
-            ScrollView { planStack.padding(.bottom, AppSpacing.bottomInset) }
+            ScrollView { planStack.padding(.bottom, AppSpacing.bottomInset).contentColumn() }
         }
     }
 

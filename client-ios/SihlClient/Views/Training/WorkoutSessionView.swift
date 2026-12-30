@@ -864,12 +864,14 @@ struct WorkoutSessionView: View {
                                     recorder.paceString, "", AppColor.text)
                         summaryStat("Höhenmeter", "\(Int(recorder.elevationGain))", "m", AppColor.text)
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
                 HStack(spacing: AppSpacing.stack) {
                     summaryStat("Ø HF", recorder.avgHR.map { "\($0)" } ?? "–", "bpm", AppColor.primary)
                     summaryStat("Max HF", recorder.maxHR.map { "\($0)" } ?? "–", "bpm", AppColor.red)
                     summaryStat("Messwerte", "\(recorder.samples.count)", "", AppColor.muted)
                 }
+                .fixedSize(horizontal: false, vertical: true)
 
                 // HF-Kurve (geteiltes Chart aus Analytics)
                 if recorder.samples.count >= 2 {
@@ -910,6 +912,7 @@ struct WorkoutSessionView: View {
             }
             .padding(.horizontal, AppSpacing.screen)
             .padding(.bottom, AppSpacing.bottomInset)
+            .contentColumn()
         }
         .alert("Training verwerfen?", isPresented: $confirmDiscard) {
             Button("Abbrechen", role: .cancel) {}
@@ -935,8 +938,8 @@ struct WorkoutSessionView: View {
             }
             Text(label).font(.caption2).foregroundStyle(AppColor.muted)
         }
-        .frame(maxWidth: .infinity)
         .padding(.vertical, 14)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.card))
     }
 

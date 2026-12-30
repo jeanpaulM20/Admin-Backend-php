@@ -48,6 +48,7 @@ struct LoginView: View {
                         } label: {
                             Image(systemName: obscurePassword ? "eye.slash" : "eye")
                                 .foregroundStyle(AppColor.muted)
+                                .touchTarget(visibleHeight: 22)
                         }
                         .accessibilityLabel(obscurePassword ? "Passwort anzeigen" : "Passwort verbergen")
                     })
@@ -66,11 +67,14 @@ struct LoginView: View {
                     loginButton
                         .padding(.top, 28)
 
-                    Button("Demo ansehen") {
+                    Button {
                         auth.loginDemo()
+                    } label: {
+                        Text("Demo ansehen")
+                            .font(.footnote)
+                            .foregroundStyle(AppColor.muted)
+                            .touchTarget(visibleHeight: 18)
                     }
-                    .font(.footnote)
-                    .foregroundStyle(AppColor.muted)
                     .padding(.top, 16)
 
                     footer
@@ -97,15 +101,21 @@ struct LoginView: View {
                 .font(.footnote)
                 .foregroundStyle(AppColor.muted)
             if let mail = AppLinks.supportMail() {
-                Link(AppLinks.supportEmail, destination: mail)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(AppColor.primary)
+                Link(destination: mail) {
+                    Text(AppLinks.supportEmail)
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(AppColor.primary)
+                        .touchTarget(visibleHeight: 18)
+                }
             }
-            Link("Datenschutz", destination: AppLinks.privacy)
-                .font(.footnote)
-                .foregroundStyle(AppColor.muted)
-                .underline()
-                .padding(.top, 6)
+            Link(destination: AppLinks.privacy) {
+                Text("Datenschutz")
+                    .font(.footnote)
+                    .foregroundStyle(AppColor.muted)
+                    .underline()
+                    .touchTarget(visibleHeight: 18)
+            }
+            .padding(.top, 6)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)

@@ -140,6 +140,7 @@ struct SensorSettingsView: View {
                 .padding(.horizontal, AppSpacing.screen)
                 .padding(.top, AppSpacing.card)
                 .padding(.bottom, AppSpacing.bottomInset)
+                .contentColumn()
             }
         }
         .navigationTitle("Sensoren")

@@ -63,6 +63,7 @@ struct GlucoseView: View {
             }
             .padding(AppSpacing.screen)
             .padding(.bottom, AppSpacing.bottomInset)
+            .contentColumn()
         }
         .refreshable {
             await libre.loadReadings(forceRefresh: true)

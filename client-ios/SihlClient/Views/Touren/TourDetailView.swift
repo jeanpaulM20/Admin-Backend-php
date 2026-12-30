@@ -130,6 +130,7 @@ struct TourDetailView: View {
                         stat("Schwierigkeit", diff, "")
                     }
                 }
+                .fixedSize(horizontal: false, vertical: true)
                 if d.elevationGain != nil, let diff = d.difficulty {
                     HStack(spacing: 8) {
                         Image(systemName: tourActivityIcon(d.activity))
@@ -218,6 +219,7 @@ struct TourDetailView: View {
             }
             .padding(.horizontal, AppSpacing.screen)
             .padding(.bottom, AppSpacing.bottomInset)
+            .contentColumn()
         }
     }
 
@@ -284,8 +286,8 @@ struct TourDetailView: View {
             }
             Text(label).font(.caption2).foregroundStyle(AppColor.muted)
         }
-        .frame(maxWidth: .infinity)
         .padding(.vertical, AppSpacing.card)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.card))
     }
 

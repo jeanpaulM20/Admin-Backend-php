@@ -116,6 +116,7 @@ struct CreditsView: View {
             }
             .padding(.horizontal, AppSpacing.screen)
             .padding(.top, 16)
+            .contentColumn()
         }
     }
 

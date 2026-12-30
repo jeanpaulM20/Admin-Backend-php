@@ -62,8 +62,9 @@ struct TrainingReviewDetailView: View {
 
                     Spacer(minLength: 24)
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, AppSpacing.screen)
                 .padding(.top, 20)
+                .contentColumn()
             }
         }
         .task {
@@ -100,7 +101,7 @@ struct TrainingReviewDetailView: View {
     // MARK: - Stat-Karten
 
     private var statRow: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: AppSpacing.stack) {
             StatCard(label: "Max HF",
                      value: review.hrMax.map { "\($0)" } ?? "-",
                      unit: "bpm", color: .red)
@@ -109,12 +110,14 @@ struct TrainingReviewDetailView: View {
                      unit: "bpm", color: AppColor.primary)
             TrainingLoadCard(trimp: review.edwardsTrimp)
         }
+        // Alle Kacheln so hoch wie die höchste — gemeinsame Ober-/Unterkante
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     // MARK: - Outdoor-Stats
 
     private var outdoorStatRow: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: AppSpacing.stack) {
             if let d = review.distance {
                 StatCard(label: "Distanz",
                          value: d >= 1000 ? String(format: "%.2f", d / 1000) : "\(Int(d))",
@@ -255,7 +258,7 @@ struct TrainingReviewDetailView: View {
                     Image(systemName: "arrow.up.left.and.arrow.down.right")
                         .font(.app(14, weight: .semibold))
                         .foregroundStyle(AppColor.muted)
-                        .frame(width: 40, height: 40)
+                        .frame(width: AppSpacing.touch, height: AppSpacing.touch)
                         .background(AppColor.surface, in: Circle())
                         .overlay(Circle().stroke(AppColor.border, lineWidth: 1))
                 }
@@ -350,10 +353,12 @@ struct TrainingReviewDetailView: View {
                     } label: {
                         Image(systemName: "arrow.up.left.and.arrow.down.right")
                             .font(.callout)
-                            .padding(6)
-                            .background(AppColor.background, in: RoundedRectangle(cornerRadius: 8))
                             .foregroundStyle(AppColor.muted)
+                            .frame(width: 32, height: 32)
+                            .background(AppColor.background, in: RoundedRectangle(cornerRadius: 8))
+                            .touchTarget(visibleHeight: 32)
                     }
+                    .accessibilityLabel("Herzfrequenz-Verlauf im Vollbild ansehen")
                 }
             }
             .padding(.horizontal, AppSpacing.card).padding(.top, AppSpacing.card).padding(.bottom, 12)
@@ -392,8 +397,9 @@ struct StatCard: View {
             Text(label)
                 .font(.caption2).foregroundStyle(AppColor.muted)
         }
-        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 8)
         .padding(.vertical, 14)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.card))
         .overlay(RoundedRectangle(cornerRadius: AppRadius.card).stroke(AppColor.muted.opacity(0.15), lineWidth: 1))
     }
@@ -423,9 +429,11 @@ private struct TrainingLoadCard: View {
             }
             Text("Trainingsbelastung")
                 .font(.caption2).foregroundStyle(AppColor.muted)
+                .lineLimit(1).minimumScaleFactor(0.8)
         }
-        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 8)
         .padding(.vertical, 14)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.card))
         .overlay(RoundedRectangle(cornerRadius: AppRadius.card).stroke(AppColor.muted.opacity(0.15), lineWidth: 1))
     }

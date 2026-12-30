@@ -74,6 +74,31 @@ enum AppSpacing {
     static let bottomInset: CGFloat = 24
     /// Bottom-Offset für Toasts
     static let toastBottom: CGFloat = 32
+    /// Mindestmass einer Tippfläche (Apple HIG)
+    static let touch: CGFloat = 44
+    /// Maximale Breite der Inhaltsspalte (inkl. Screen-Rand) — greift nur
+    /// auf dem iPad, das iPhone ist schmaler
+    static let contentMaxWidth: CGFloat = 720
+}
+
+extension View {
+    /// Hält Scroll-Inhalte auf breiten Bildschirmen (iPad) in einer mittigen
+    /// Spalte, statt Knöpfe und Karten über die volle Breite zu ziehen.
+    /// Nach dem horizontalen Screen-Padding anwenden.
+    func contentColumn() -> some View {
+        frame(maxWidth: AppSpacing.contentMaxWidth)
+            .frame(maxWidth: .infinity)
+    }
+
+    /// Vergrössert die Tippfläche auf mindestens 44 pt Höhe, ohne das
+    /// Layout zu verschieben: `visibleHeight` ist die sichtbare Höhe des
+    /// Elements, der Überstand wird per negativem Padding ausgeglichen.
+    func touchTarget(visibleHeight: CGFloat) -> some View {
+        let extra = max(0, (AppSpacing.touch - visibleHeight) / 2)
+        return frame(minWidth: AppSpacing.touch, minHeight: AppSpacing.touch)
+            .contentShape(Rectangle())
+            .padding(.vertical, -extra)
+    }
 }
 
 /// Eckenradien — zwei Arbeitsstufen plus Hero.

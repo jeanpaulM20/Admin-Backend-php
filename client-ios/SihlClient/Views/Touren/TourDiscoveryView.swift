@@ -461,7 +461,7 @@ struct TourDiscoveryView: View {
             }
             .foregroundStyle(AppColor.text)
             .padding(.horizontal, 12)
-            .padding(.vertical, 10)
+            .frame(height: AppSpacing.touch)
             .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.control))
             .overlay(RoundedRectangle(cornerRadius: AppRadius.control)
                 .stroke(AppColor.border, lineWidth: 1))
@@ -479,7 +479,7 @@ struct TourDiscoveryView: View {
             }
             .foregroundStyle(AppColor.text)
             .padding(.horizontal, 12)
-            .padding(.vertical, 10)
+            .frame(height: AppSpacing.touch)
             .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.control))
             .overlay(RoundedRectangle(cornerRadius: AppRadius.control)
                 .stroke(AppColor.border, lineWidth: 1))
@@ -741,7 +741,7 @@ struct TourDiscoveryView: View {
             }
             .foregroundStyle(selected ? AppColor.white : AppColor.muted)
             .padding(.horizontal, 14)
-            .padding(.vertical, 10)
+            .frame(height: AppSpacing.touch)
             .background(selected ? AppColor.primary : AppColor.surface,
                         in: RoundedRectangle(cornerRadius: AppRadius.control))
             .overlay(RoundedRectangle(cornerRadius: AppRadius.control)
@@ -1207,7 +1207,7 @@ private struct PlanTourSheet: View {
             }
             .foregroundStyle(selected ? AppColor.white : AppColor.muted)
             .padding(.horizontal, 14)
-            .padding(.vertical, 10)
+            .frame(height: AppSpacing.touch)
             .background(selected ? AppColor.primary : AppColor.surface,
                         in: RoundedRectangle(cornerRadius: AppRadius.control))
             .overlay(RoundedRectangle(cornerRadius: AppRadius.control)

@@ -212,6 +212,7 @@ struct CalendarView: View {
                     advanceHint.padding(.bottom, 80)
                 }
             }
+            .contentColumn()
         }
     }
 

@@ -126,6 +126,7 @@ struct RecordWorkoutView: View {
                 }
                 .padding(.horizontal, AppSpacing.screen)
                 .padding(.top, 16)
+                .contentColumn()
                 .padding(.bottom, AppSpacing.bottomInset)
         }
         // Ziehen lädt, was gerade gezeigt wird: Pläne bzw. Galerie
@@ -330,7 +331,7 @@ struct RecordWorkoutView: View {
             }
             .foregroundStyle(selected ? AppColor.white : AppColor.muted)
             .padding(.horizontal, 14)
-            .padding(.vertical, 10)
+            .frame(height: AppSpacing.touch)
             .background(selected ? AppColor.primary : AppColor.surface,
                         in: RoundedRectangle(cornerRadius: AppRadius.control))
             .overlay(RoundedRectangle(cornerRadius: AppRadius.control)
@@ -359,7 +360,7 @@ struct RecordWorkoutView: View {
                     .foregroundStyle(selected ? AppColor.white : AppColor.muted)
             }
             .padding(.horizontal, 14)
-            .padding(.vertical, 10)
+            .frame(height: AppSpacing.touch)
             .background(selected ? AppColor.primary : AppColor.surface,
                         in: RoundedRectangle(cornerRadius: AppRadius.control))
             .overlay(RoundedRectangle(cornerRadius: AppRadius.control)
