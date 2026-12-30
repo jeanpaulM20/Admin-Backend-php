@@ -33,6 +33,14 @@ targets:
         # Layouts (Aufzeichnung, Karte) sind fürs Hochformat gebaut
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+        # iPad: Die Vorgänger-App im Store lief auch auf dem iPad, ein Update
+        # muss das weiterhin (Apple lehnt den Upload sonst ab). Auf dem iPad
+        # verlangt Apple alle vier Ausrichtungen.
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         # Kein remote-notification: die App nutzt nur sichtbare Pushes,
         # keine stillen — der Modus wäre ohne Funktion (Guideline 2.5.4)
         UIBackgroundModes:
@@ -47,12 +55,17 @@ targets:
         NSPhotoLibraryUsageDescription: "SIHLTRAINING wählt auf Wunsch ein Foto aus deiner Mediathek für deine Trainings-Galerie."
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: ch.sihltraining.SihlClient
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: 10
+        # Bundle-ID der bestehenden Store-App „SIHLTRAINING“ (seit 2013, zuletzt
+        # 2.1.4): Die native App erscheint als deren Update — so bleiben Name,
+        # Store-Eintrag und bisherige Nutzer. Bis Build 10 lief sie als eigener
+        # Eintrag „SIHLMOVE“ unter ch.sihltraining.SihlClient (nur TestFlight).
+        PRODUCT_BUNDLE_IDENTIFIER: ch.sihltraining.SportClinic
+        # Muss höher sein als die letzte Store-Version 2.1.4
+        MARKETING_VERSION: "3.0"
+        CURRENT_PROJECT_VERSION: 11
         CODE_SIGN_ENTITLEMENTS: SihlClient/SihlClient.entitlements
         SWIFT_VERSION: "5.9"
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: 5T2L372D79
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -68,7 +81,7 @@ targets:
       - target: SihlClient
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: ch.sihltraining.SihlClientTests
+        PRODUCT_BUNDLE_IDENTIFIER: ch.sihltraining.SportClinicTests
         GENERATE_INFOPLIST_FILE: YES
         SWIFT_VERSION: "5.9"
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"

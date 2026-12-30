@@ -13,7 +13,7 @@ import Security
 enum KeychainStore {
     private static let service = "ch.sihltraining.client"
     private static let accessibility = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-    private static let log = Logger(subsystem: "ch.sihltraining.SihlClient", category: "Keychain")
+    private static let log = Logger(subsystem: "ch.sihltraining.SportClinic", category: "Keychain")
 
     /// Stand der Keychain-Einträge (1 = auf ThisDeviceOnly umgestellt).
     private static let versionKey = "keychain_store_version"

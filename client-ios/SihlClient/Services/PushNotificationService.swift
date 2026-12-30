@@ -28,7 +28,7 @@ actor PushNotificationService {
     private func optOutKey(_ clientId: String) -> String { "sihl_push_opt_out_\(clientId)" }
     private var clientId: String?
 
-    private static let log = Logger(subsystem: "ch.sihltraining.SihlClient", category: "APNs")
+    private static let log = Logger(subsystem: "ch.sihltraining.SportClinic", category: "APNs")
 
     // MARK: - Public API
 

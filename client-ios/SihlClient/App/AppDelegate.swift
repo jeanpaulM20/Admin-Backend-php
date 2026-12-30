@@ -7,7 +7,7 @@ import UserNotifications
 /// Wird in `SihlClientApp` via `@UIApplicationDelegateAdaptor` eingebunden.
 class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
 
-    private static let log = Logger(subsystem: "ch.sihltraining.SihlClient", category: "APNs")
+    private static let log = Logger(subsystem: "ch.sihltraining.SportClinic", category: "APNs")
 
     func application(
         _ application: UIApplication,
