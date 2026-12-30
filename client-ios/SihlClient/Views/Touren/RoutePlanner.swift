@@ -545,7 +545,7 @@ struct RoutePlannerPanel: View {
             // Mini-Höhenprofil — Tipp öffnet die Details mit dem vollen Profil
             if let r = model.result, ElevationProfileView.hasProfile(r.elevations) {
                 ElevationProfileView(segments: r.segments, elevations: r.elevations, compact: true)
-                    .frame(height: 40)
+                    .frame(height: AppSpacing.touch)
                     .background(AppColor.surface2, in: RoundedRectangle(cornerRadius: AppRadius.control))
                     .contentShape(Rectangle())
                     .onTapGesture { onDetails(r) }
@@ -690,7 +690,7 @@ struct RoutePlannerPanel: View {
             Image(systemName: "ellipsis")
                 .font(.app(15, weight: .semibold))
                 .foregroundStyle(AppColor.text)
-                .frame(width: 40, height: 40)
+                .frame(width: AppSpacing.touch, height: AppSpacing.touch)
                 .background(AppColor.surface2, in: RoundedRectangle(cornerRadius: AppRadius.control))
                 .overlay(RoundedRectangle(cornerRadius: AppRadius.control)
                     .stroke(AppColor.border, lineWidth: 1))
@@ -742,7 +742,7 @@ struct RoutePlannerPanel: View {
                 .font(.app(15, weight: .semibold))
                 .foregroundStyle(active ? AppColor.white
                                  : disabled ? AppColor.muted.opacity(0.5) : AppColor.text)
-                .frame(width: 40, height: 40)
+                .frame(width: AppSpacing.touch, height: AppSpacing.touch)
                 .background(active ? AppColor.primary : AppColor.surface2,
                             in: RoundedRectangle(cornerRadius: AppRadius.control))
                 .overlay(RoundedRectangle(cornerRadius: AppRadius.control)

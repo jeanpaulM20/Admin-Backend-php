@@ -51,7 +51,7 @@ struct RouteFullscreenView: View {
                         Image(systemName: "arrow.down.right.and.arrow.up.left")
                             .font(.app(15, weight: .semibold))
                             .foregroundStyle(AppColor.muted)
-                            .frame(width: 40, height: 40)
+                            .frame(width: AppSpacing.touch, height: AppSpacing.touch)
                             .background(AppColor.surface, in: Circle())
                             .overlay(Circle().stroke(AppColor.border, lineWidth: 1))
                     }

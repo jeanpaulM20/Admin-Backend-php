@@ -500,7 +500,7 @@ struct TourDiscoveryView: View {
             }
             .foregroundStyle(AppColor.text)
             .padding(.horizontal, 14)
-            .frame(height: 40)
+            .frame(height: AppSpacing.touch)
             .background(AppColor.surface, in: Capsule())
             .overlay(Capsule().stroke(AppColor.border, lineWidth: 1))
         }
@@ -515,7 +515,7 @@ struct TourDiscoveryView: View {
             Image(systemName: "bookmark")
                 .font(.app(15, weight: .semibold))
                 .foregroundStyle(AppColor.text)
-                .frame(width: 40, height: 40)
+                .frame(width: AppSpacing.touch, height: AppSpacing.touch)
                 .background(AppColor.surface, in: Circle())
                 .overlay(Circle().stroke(AppColor.border, lineWidth: 1))
         }
@@ -1000,7 +1000,7 @@ struct TourDiscoveryView: View {
                         .foregroundStyle(locator.isAuthorized ? AppColor.primary : AppColor.muted)
                 }
             }
-            .frame(width: 40, height: 40)
+            .frame(width: AppSpacing.touch, height: AppSpacing.touch)
             .background(AppColor.surface, in: Circle())
             .overlay(Circle().stroke(AppColor.border, lineWidth: 1))
         }

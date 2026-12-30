@@ -117,7 +117,7 @@ struct ExerciseImageViewer: View {
                 Image(systemName: "xmark")
                     .font(.app(15, weight: .semibold))
                     .foregroundStyle(AppColor.white)
-                    .frame(width: 40, height: 40)
+                    .frame(width: AppSpacing.touch, height: AppSpacing.touch)
                     .background(AppColor.white.opacity(0.18), in: Circle())
             }
             .accessibilityLabel("Schliessen")

@@ -287,7 +287,7 @@ struct TourAssistantView: View {
                 Image(systemName: "arrow.up")
                     .font(.app(15, weight: .bold))
                     .foregroundStyle(AppColor.white)
-                    .frame(width: 40, height: 40)
+                    .frame(width: AppSpacing.touch, height: AppSpacing.touch)
                     .background(canSend ? AppColor.cta : AppColor.surface2, in: Circle())
             }
             .accessibilityLabel("Frage senden")

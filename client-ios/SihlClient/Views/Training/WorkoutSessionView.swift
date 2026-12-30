@@ -470,7 +470,7 @@ struct WorkoutSessionView: View {
                     Image(systemName: voiceEnabled ? "speaker.wave.2.fill" : "speaker.slash")
                         .font(.app(15, weight: .semibold))
                         .foregroundStyle(voiceEnabled ? AppColor.primary : AppColor.muted)
-                        .frame(width: 40, height: 40)
+                        .frame(width: AppSpacing.touch, height: AppSpacing.touch)
                         .background(AppColor.surface, in: Circle())
                         .overlay(Circle().stroke(AppColor.border, lineWidth: 1))
                 }
@@ -539,7 +539,7 @@ struct WorkoutSessionView: View {
                       : "arrow.up.left.and.arrow.down.right")
                     .font(.app(15, weight: .semibold))
                     .foregroundStyle(AppColor.muted)
-                    .frame(width: 40, height: 40)
+                    .frame(width: AppSpacing.touch, height: AppSpacing.touch)
                     .background(AppColor.surface, in: Circle())
                     .overlay(Circle().stroke(AppColor.border, lineWidth: 1))
             }
@@ -557,7 +557,7 @@ struct WorkoutSessionView: View {
                 Image(systemName: followUser ? "location.fill" : "location")
                     .font(.app(15, weight: .semibold))
                     .foregroundStyle(followUser ? AppColor.primary : AppColor.muted)
-                    .frame(width: 40, height: 40)
+                    .frame(width: AppSpacing.touch, height: AppSpacing.touch)
                     .background(AppColor.surface, in: Circle())
                     .overlay(Circle().stroke(AppColor.border, lineWidth: 1))
             }
@@ -843,7 +843,7 @@ struct WorkoutSessionView: View {
                             Image(systemName: "arrow.up.left.and.arrow.down.right")
                                 .font(.app(15, weight: .semibold))
                                 .foregroundStyle(AppColor.muted)
-                                .frame(width: 40, height: 40)
+                                .frame(width: AppSpacing.touch, height: AppSpacing.touch)
                                 .background(AppColor.surface, in: Circle())
                                 .overlay(Circle().stroke(AppColor.border, lineWidth: 1))
                         }
