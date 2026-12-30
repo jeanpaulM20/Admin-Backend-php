@@ -203,6 +203,7 @@ struct PerformanceItemRow: View {
         }
         .padding(.horizontal, AppSpacing.card)
         .padding(.vertical, AppSpacing.stack)
+        .frame(minHeight: AppSpacing.touch)
         .overlay(alignment: .bottom) {
             if !isLast {
                 Rectangle().fill(AppColor.muted.opacity(0.1)).frame(height: 1)

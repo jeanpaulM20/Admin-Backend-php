@@ -389,11 +389,17 @@ struct StatCard: View {
 
     var body: some View {
         VStack(spacing: 4) {
-            Text(value)
-                .font(.app(17, weight: .black))
-                .foregroundStyle(color)
-            Text(unit)
-                .font(.caption).foregroundStyle(AppColor.muted)
+            // Einheit steht in allen Kacheln neben der Zahl, nie darunter
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(value)
+                    .font(.app(17, weight: .black))
+                    .foregroundStyle(color)
+                if !unit.isEmpty {
+                    Text(unit).font(.caption).foregroundStyle(AppColor.muted)
+                }
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
             Text(label)
                 .font(.caption).foregroundStyle(AppColor.muted)
         }
@@ -402,6 +408,7 @@ struct StatCard: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.card))
         .overlay(RoundedRectangle(cornerRadius: AppRadius.card).stroke(AppColor.muted.opacity(0.15), lineWidth: 1))
+        .accessibilityElement(children: .combine)
     }
 }
 

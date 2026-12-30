@@ -859,7 +859,11 @@ struct WorkoutSessionView: View {
                 // Statistiken
                 if recorder.activity.usesGPS {
                     HStack(spacing: AppSpacing.stack) {
-                        summaryStat("Distanz", recorder.distanceString, "", AppColor.text)
+                        summaryStat("Distanz",
+                                    recorder.distanceMeters >= 1000
+                                        ? String(format: "%.2f", recorder.distanceMeters / 1000)
+                                        : "\(Int(recorder.distanceMeters))",
+                                    recorder.distanceMeters >= 1000 ? "km" : "m", AppColor.text)
                         summaryStat(recorder.activity.isCycling ? "Tempo" : "Pace",
                                     recorder.paceString, "", AppColor.text)
                         summaryStat("Höhenmeter", "\(Int(recorder.elevationGain))", "m", AppColor.text)
@@ -928,19 +932,23 @@ struct WorkoutSessionView: View {
 
     private func summaryStat(_ label: String, _ value: String, _ unit: String, _ color: Color) -> some View {
         VStack(spacing: 4) {
-            Text(value)
-                .font(.app(17, weight: .black).monospacedDigit())
-                .foregroundStyle(color)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-            if !unit.isEmpty {
-                Text(unit).font(.caption).foregroundStyle(AppColor.muted)
+            // Einheit steht in allen Kacheln neben der Zahl, nie darunter
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(value)
+                    .font(.app(17, weight: .black).monospacedDigit())
+                    .foregroundStyle(color)
+                if !unit.isEmpty {
+                    Text(unit).font(.caption).foregroundStyle(AppColor.muted)
+                }
             }
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
             Text(label).font(.caption).foregroundStyle(AppColor.muted)
         }
         .padding(.vertical, 14)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.card))
+        .accessibilityElement(children: .combine)
     }
 
     /// Foto übernehmen: einmal zuschneiden (klein), als Vorschau halten und

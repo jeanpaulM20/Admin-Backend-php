@@ -276,19 +276,23 @@ struct TourDetailView: View {
 
     private func stat(_ label: String, _ value: String, _ unit: String) -> some View {
         VStack(spacing: 4) {
-            Text(value)
-                .font(.app(15, weight: .black))
-                .foregroundStyle(AppColor.text)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-            if !unit.isEmpty {
-                Text(unit).font(.caption).foregroundStyle(AppColor.muted)
+            // Einheit steht in allen Kacheln neben der Zahl, nie darunter
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(value)
+                    .font(.app(15, weight: .black))
+                    .foregroundStyle(AppColor.text)
+                if !unit.isEmpty {
+                    Text(unit).font(.caption).foregroundStyle(AppColor.muted)
+                }
             }
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
             Text(label).font(.caption).foregroundStyle(AppColor.muted)
         }
         .padding(.vertical, AppSpacing.card)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.card))
+        .accessibilityElement(children: .combine)
     }
 
     private func load() {
