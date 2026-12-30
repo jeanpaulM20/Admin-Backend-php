@@ -422,18 +422,19 @@ private struct TrainingLoadCard: View {
         let rating = trimp.map { TrainingReview.trimpRating($0) } ?? ""
         let value  = trimp.map { "\($0.rounded().formatted())" }  ?? "--"
 
+        // Gleicher Aufbau wie StatCard: Zahl mit Zusatz daneben, Bezeichnung darunter
         VStack(spacing: 4) {
-            Text(value)
-                .font(.app(17, weight: .black))
-                .foregroundStyle(color)
-            Text("Belastung")
-                .font(.caption).foregroundStyle(AppColor.muted)
-            if !rating.isEmpty {
-                Text(rating)
-                    .font(.caption.bold()).foregroundStyle(color)
-            } else {
-                Spacer(minLength: 14)
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(value)
+                    .font(.app(17, weight: .black))
+                    .foregroundStyle(color)
+                if !rating.isEmpty {
+                    Text(rating)
+                        .font(.caption.bold()).foregroundStyle(color)
+                }
             }
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
             Text("Trainingsbelastung")
                 .font(.caption).foregroundStyle(AppColor.muted)
                 .lineLimit(1).minimumScaleFactor(0.8)
@@ -443,6 +444,7 @@ private struct TrainingLoadCard: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.card))
         .overlay(RoundedRectangle(cornerRadius: AppRadius.card).stroke(AppColor.muted.opacity(0.15), lineWidth: 1))
+        .accessibilityElement(children: .combine)
     }
 }
 
