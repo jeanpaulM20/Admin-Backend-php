@@ -16,13 +16,13 @@ struct LoginView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     logo
-                    // Wortmarke SIHLMOVE (Schrift und Laufweite des SIHLTRAINING-Logos)
-                    Image("SihlmoveWordmark")
+                    // Wortmarke SIHLTRAINING® — das Original-Logo in Weiss
+                    Image("SihltrainingWordmark")
                         .resizable()
                         .scaledToFit()
                         .frame(height: 26)
                         .padding(.top, 24)
-                        .accessibilityLabel("SIHLMOVE")
+                        .accessibilityLabel("SIHLTRAINING")
                     // Anbieter wie im UID-Register
                     Text("Jean Paul Mvongo, Personal Training")
                         .font(.subheadline.weight(.semibold))
@@ -115,10 +115,10 @@ struct LoginView: View {
         if auth.error != nil { auth.clearError() }
     }
 
-    /// App-Marke: das S des App-Icons (Times New Roman auf Olive) — 1:1
+    /// App-Marke: das ST des App-Icons (Times New Roman auf Olive) — 1:1
     /// dieselbe Grafik wie das Icon, nur mit abgerundeten Ecken.
     private var logo: some View {
-        Image("SihlmoveMark")
+        Image("SihltrainingMark")
             .resizable()
             .frame(width: 72, height: 72)
             .clipShape(RoundedRectangle(cornerRadius: AppRadius.hero))

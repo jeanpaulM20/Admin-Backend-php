@@ -82,7 +82,7 @@ struct GlucoseView: View {
                 .font(.app(14))
                 .foregroundStyle(AppColor.muted)
                 .padding(.top, 1)
-            Text("SIHLMOVE ist kein Medizinprodukt. Die Blutzucker-Anzeige dient ausschliesslich als Kontext für dein Training. Triff keine Therapieentscheidungen (z. B. Insulindosierung) auf Basis dieser App — massgeblich sind die offiziellen FreeStyle-Libre-Apps und dein Arzt.")
+            Text("SIHLTRAINING ist kein Medizinprodukt. Die Blutzucker-Anzeige dient ausschliesslich als Kontext für dein Training. Triff keine Therapieentscheidungen (z. B. Insulindosierung) auf Basis dieser App — massgeblich sind die offiziellen FreeStyle-Libre-Apps und dein Arzt.")
                 .font(.app(12))
                 .foregroundStyle(AppColor.muted)
                 .lineSpacing(3)

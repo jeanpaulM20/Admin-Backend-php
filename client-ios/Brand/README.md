@@ -1,4 +1,13 @@
-# SIHLMOVE – Marke
+# Marke
+
+**Stand 30.12.2026:** Die App heisst wieder **SIHLTRAINING** und trägt das ST-Icon.
+Gültig für die App sind `app-icon-ST-1024.png` (ST in Times New Roman Regular,
+weiss auf Olive `#636B2F`, Lage und Grösse wie im früheren ST-Icon, neu
+gerendert statt hochskaliert) und `sihltraining-wordmark-white.png` (Original-Logo
+SIHLTRAINING® in Weiss, aus `logo_st_R_sw.tif`). Die SIHLMOVE-Dateien unten
+bleiben als Archiv liegen.
+
+## SIHLMOVE (Archiv)
 
 Abgeleitet 1:1 vom SIHLTRAINING-Logo (`logo_st_R_sw.eps.jpg`):
 

@@ -191,7 +191,7 @@ struct AppointmentDetailSheet: View {
         do {
             let data = try await APIClient.shared.get("api/training/\(appointment.id)/ical")
             let url = FileManager.default.temporaryDirectory
-                .appendingPathComponent("SIHLMOVE-Termin-\(appointment.id).ics")
+                .appendingPathComponent("SIHLTRAINING-Termin-\(appointment.id).ics")
             try data.write(to: url, options: [.atomic, .completeFileProtection])
             icsFile = url
         } catch {

@@ -1,12 +1,12 @@
-# App-Store-Einreichung SIHLMOVE 1.0
+# App-Store-Einreichung SIHLTRAINING 1.0
 
-Angaben zum Übertragen in App Store Connect → SIHLMOVE → Vertrieb → iOS-App 1.0.
+Angaben zum Übertragen in App Store Connect → SIHLTRAINING → Vertrieb → iOS-App 1.0.
 
 ---
 
 ## App-Informationen
 
-- **Name:** SIHLMOVE
+- **Name:** SIHLTRAINING
 - **Untertitel (max. 30 Zeichen):** Training, Touren & Coaching
 - **Kategorie:** Gesundheit und Fitness (Zweitkategorie: Navigation oder Sport)
 - **Datenschutzrichtlinie-URL:** https://admin-backend-php-production.up.railway.app/legal/datenschutz.html
@@ -19,7 +19,7 @@ Zeichne Läufe, Velotouren und Wanderungen auf, plane Routen per Fingertipp und 
 
 ## Beschreibung
 
-SIHLMOVE ist die App für Kundinnen und Kunden von Jean Paul Mvongo, Personal Training in Zürich. Sie verbindet dein persönliches Training mit Bewegung draussen: Du zeichnest Läufe, Velotouren und Wanderungen mit GPS und Herzfrequenz auf, planst neue Routen per Fingertipp und folgst ihnen unterwegs mit Abbiegehinweisen und Sprachansagen. Dein Trainer sieht deine Fortschritte und bleibt per Chat erreichbar.
+SIHLTRAINING ist die App für Kundinnen und Kunden von Jean Paul Mvongo, Personal Training in Zürich. Sie verbindet dein persönliches Training mit Bewegung draussen: Du zeichnest Läufe, Velotouren und Wanderungen mit GPS und Herzfrequenz auf, planst neue Routen per Fingertipp und folgst ihnen unterwegs mit Abbiegehinweisen und Sprachansagen. Dein Trainer sieht deine Fortschritte und bleibt per Chat erreichbar.
 
 TRAINING AUFZEICHNEN
 Joggen, Radfahren, Wandern oder Krafttraining mit Dauer, Distanz, Tempo, Höhenmetern und Herzfrequenz vom Brustgurt. Nach dem Training ein Foto dazu – fertig.
@@ -78,7 +78,7 @@ Nicht erhoben: Zahlungsinformationen (keine Zahlung in der App, Rechnung mit QR-
 
 **Hinweise (auf Englisch für das Review-Team):**
 
-SIHLMOVE is the companion app for clients of Jean Paul Mvongo, Personal Training, an independent personal trainer in Zurich, Switzerland. Accounts are created by the trainer after a client signs up in person; there is no in-app registration. "Demo ansehen" on the login screen shows sample data without an account. Please use the review account provided for full access.
+SIHLTRAINING is the companion app for clients of Jean Paul Mvongo, Personal Training, an independent personal trainer in Zurich, Switzerland. Accounts are created by the trainer after a client signs up in person; there is no in-app registration. "Demo ansehen" on the login screen shows sample data without an account. Please use the review account provided for full access.
 
 Payments: The app sells no digital content and processes no payments. "Lektionen & Guthaben" are packages for one-on-one personal-training sessions that take place in person, outdoors (guideline 3.1.3(e)); ordering one creates an invoice with a Swiss QR payment slip, paid outside the app. Online coaching content (training plans) is arranged with the trainer outside the app and only displayed in the app.
 

@@ -104,7 +104,7 @@ struct WorkoutSessionView: View {
             }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Erlaube SIHLMOVE in den Einstellungen den Zugriff auf die Kamera. Du kannst stattdessen auch ein Foto aus der Mediathek auswählen.")
+            Text("Erlaube SIHLTRAINING in den Einstellungen den Zugriff auf die Kamera. Du kannst stattdessen auch ein Foto aus der Mediathek auswählen.")
         }
     }
 

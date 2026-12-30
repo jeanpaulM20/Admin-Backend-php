@@ -16,7 +16,7 @@ targets:
     info:
       path: SihlClient/Info.plist
       properties:
-        CFBundleDisplayName: SIHLMOVE
+        CFBundleDisplayName: SIHLTRAINING
         # Version und Build aus den Build-Settings unten — xcodegen schriebe
         # sonst fest "1.0"/"1" in die Info.plist, und jeder weitere
         # TestFlight-Upload trüge wieder Build 1
@@ -40,11 +40,11 @@ targets:
           - location
           # Sprachhinweise der Routenführung auch bei gesperrtem Bildschirm
           - audio
-        NSBluetoothAlwaysUsageDescription: "SIHLMOVE verbindet sich mit deinem Herzfrequenz-Brustgurt (z.B. Polar H10), um dein Training aufzuzeichnen."
-        NSLocationWhenInUseUsageDescription: "SIHLMOVE nutzt deinen Standort, um Touren in deiner Nähe zu zeigen, Routen zu planen und während eines Trainings deine Strecke aufzuzeichnen und dich zu führen – auch bei gesperrtem Bildschirm, solange das Training läuft."
+        NSBluetoothAlwaysUsageDescription: "SIHLTRAINING verbindet sich mit deinem Herzfrequenz-Brustgurt (z.B. Polar H10), um dein Training aufzuzeichnen."
+        NSLocationWhenInUseUsageDescription: "SIHLTRAINING nutzt deinen Standort, um Touren in deiner Nähe zu zeigen, Routen zu planen und während eines Trainings deine Strecke aufzuzeichnen und dich zu führen – auch bei gesperrtem Bildschirm, solange das Training läuft."
         ITSAppUsesNonExemptEncryption: false
-        NSCameraUsageDescription: "SIHLMOVE nimmt nach dem Training auf Wunsch ein Foto auf, das in deiner Trainings-Galerie erscheint."
-        NSPhotoLibraryUsageDescription: "SIHLMOVE wählt auf Wunsch ein Foto aus deiner Mediathek für deine Trainings-Galerie."
+        NSCameraUsageDescription: "SIHLTRAINING nimmt nach dem Training auf Wunsch ein Foto auf, das in deiner Trainings-Galerie erscheint."
+        NSPhotoLibraryUsageDescription: "SIHLTRAINING wählt auf Wunsch ein Foto aus deiner Mediathek für deine Trainings-Galerie."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ch.sihltraining.SihlClient

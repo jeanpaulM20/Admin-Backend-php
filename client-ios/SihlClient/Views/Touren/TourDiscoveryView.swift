@@ -163,7 +163,7 @@ struct TourDiscoveryView: View {
             }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Erlaube SIHLMOVE in den Einstellungen den Standortzugriff, um Touren in deiner Nähe zu finden.")
+            Text("Erlaube SIHLTRAINING in den Einstellungen den Standortzugriff, um Touren in deiner Nähe zu finden.")
         }
         .toolbar {
             // Touren-Assistent (C1): Wunschtour beschreiben → Route
