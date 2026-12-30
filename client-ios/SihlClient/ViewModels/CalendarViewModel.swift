@@ -2,8 +2,10 @@ import Foundation
 
 // MARK: - Internal slot types
 
-struct CalTimeSlot: Identifiable {
-    let id = UUID()
+struct CalTimeSlot: Identifiable, Equatable {
+    /// Die Startminute ist an einem Tag eindeutig — stabile Identität über
+    /// jedes Neuzeichnen hinweg.
+    var id: Int { startMin }
     let startMin: Int
     var timeStr:    String { CalTimeSlot.fmt(startMin) }
     var endTimeStr: String { CalTimeSlot.fmt(startMin + 60) }
@@ -38,7 +40,16 @@ final class CalendarViewModel {
     // State
     var isLoading    = false
     var error: String?
-    var calendarData: CalendarData?
+    var calendarData: CalendarData? {
+        didSet { slotCache.removeAll() }
+    }
+
+    /// Berechnete Startzeiten je Tag. Die Monatsansicht fragt bei jedem
+    /// Neuzeichnen jeden Tag ab; neu gerechnet wird nur nach frischen Daten
+    /// oder wenn der Eintrag älter als eine Minute ist (12-Stunden-Regel
+    /// hängt an der Uhrzeit).
+    @ObservationIgnored private var slotCache: [String: (at: Date, slots: [CalTimeSlot])] = [:]
+    private static let slotCacheLifetime: TimeInterval = 60
 
     // Preferences
     var prefTrainerId:  String?
@@ -122,7 +133,14 @@ final class CalendarViewModel {
 
     func slotsForDay(_ day: Date) -> [CalTimeSlot] {
         guard let cal = calendarData else { return [] }
-        return generateSlots(day: day, calData: cal)
+        let key = dayString(day)
+        let now = Date()
+        if let hit = slotCache[key], now.timeIntervalSince(hit.at) < Self.slotCacheLifetime {
+            return hit.slots
+        }
+        let slots = generateSlots(day: day, calData: cal, now: now)
+        slotCache[key] = (now, slots)
+        return slots
     }
 
     func optionsForSlot(_ slot: CalTimeSlot, day: Date) -> [SlotOption] {
@@ -196,11 +214,10 @@ final class CalendarViewModel {
 
     // MARK: - Slot Generation (1:1 aus Flutter portiert)
 
-    private func generateSlots(day: Date, calData: CalendarData) -> [CalTimeSlot] {
+    func generateSlots(day: Date, calData: CalendarData, now: Date = Date()) -> [CalTimeSlot] {
         let slotDuration = 60
         let slotStep     = 30
         let dateStr      = dayString(day)
-        let now          = Date()
 
         let dayAvail = calData.availabilityIntervals.filter { $0.date == dateStr }
         if dayAvail.isEmpty { return [] }

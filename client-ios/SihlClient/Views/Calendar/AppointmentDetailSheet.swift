@@ -69,7 +69,8 @@ struct AppointmentDetailSheet: View {
                     // Buttons
                     HStack(spacing: 10) {
                         // "Zum Kalender" — teilt die vorab geladene .ics-Datei
-                        calendarButton
+                        // Abgesagte Termine gehören nicht in den Kalender
+                        if !isCancelled { calendarButton }
 
                         if canCancel {
                             Button {
@@ -102,7 +103,7 @@ struct AppointmentDetailSheet: View {
         }
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
-        .task { await loadICS() }
+        .task { if !isCancelled { await loadICS() } }
     }
 
     // MARK: - Kalender-Button

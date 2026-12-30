@@ -68,7 +68,7 @@ struct BookingSheet: View {
                             Image(systemName: "info.circle")
                                 .font(.app(12))
                                 .foregroundStyle(AppColor.orange)
-                            Text("Standort angepasst (Pufferzeit mit neuem Trainer)")
+                            Text("Der bisherige Standort ist bei diesem Trainer nicht frei.")
                                 .font(.app(11))
                                 .foregroundStyle(AppColor.orange)
                         }
@@ -76,7 +76,7 @@ struct BookingSheet: View {
                     }
 
                     // Buchungs-Zusammenfassung
-                    if let tid = selTrainerId, let lid = selLocationId {
+                    if canConfirm, let tid = selTrainerId, let lid = selLocationId {
                         confirmSummary(trainerId: tid, locationId: lid)
                             .padding(.top, 20)
                     }
@@ -175,7 +175,7 @@ struct BookingSheet: View {
         return Menu {
             ForEach(locs, id: \.self) { lid in
                 let name = locationName(id: lid)
-                Button(name) { selLocationId = lid }
+                Button(name) { selLocationId = lid; locationWasReset = false }
             }
         } label: {
             let current = selLocationId.flatMap { availableLocationIds.contains($0) ? $0 : nil }
@@ -283,10 +283,14 @@ struct BookingSheet: View {
 
     private func resetLocationIfNeeded(newTrainerId: String) {
         guard let current = selLocationId else { return }
-        if !isTrainerFreeForLocation(trainerId: newTrainerId, locationId: current) {
-            let avail = availableLocationIds
-            locationWasReset = true
+        // Beim neuen Trainer angeboten UND frei? (selTrainerId ist schon gesetzt)
+        let avail = availableLocationIds
+        if avail.contains(current) {
+            locationWasReset = false
+        } else {
+            // Bleibt nur einer übrig, ist er vorgewählt — sonst neu wählen lassen
             selLocationId = avail.count == 1 ? avail.first : nil
+            locationWasReset = true
         }
     }
 }

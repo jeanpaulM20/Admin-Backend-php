@@ -322,6 +322,51 @@ private struct MonthCalendarView: View {
         Self.monthFmt.string(from: displayMonth)
     }
 
+    private func monthStart(_ date: Date) -> Date {
+        cal.date(from: cal.dateComponents([.year, .month], from: date)) ?? date
+    }
+
+    /// Blättern nur so weit, wie es wählbare Tage gibt.
+    private var canGoBack: Bool {
+        guard let min = calendarData?.minimumDate else { return true }
+        return monthStart(displayMonth) > monthStart(min)
+    }
+    private var canGoForward: Bool {
+        guard let max = calendarData?.maximumDate else { return true }
+        return monthStart(displayMonth) < monthStart(max)
+    }
+
+    private var showsToday: Bool {
+        let today = Date()
+        return !cal.isDate(displayMonth, equalTo: today, toGranularity: .month)
+            || !cal.isDate(selectedDate, inSameDayAs: today)
+    }
+
+    /// Monat wechseln und die Auswahl mitnehmen: heute, wenn der Monat ihn
+    /// enthält, sonst der erste wählbare Tag — damit Tag-Überschrift und
+    /// Startzeiten nie zu einem Tag gehören, der gar nicht zu sehen ist.
+    private func showMonth(_ target: Date) {
+        let start = monthStart(target)
+        displayMonth = start
+        guard !cal.isDate(selectedDate, equalTo: start, toGranularity: .month) else { return }
+        let today = cal.startOfDay(for: Date())
+        if cal.isDate(today, equalTo: start, toGranularity: .month) {
+            selectedDate = today
+            return
+        }
+        var day = start
+        if let min = calendarData?.minimumDate, day < min { day = min }
+        if let max = calendarData?.maximumDate, day > max { day = max }
+        if cal.isDate(day, equalTo: start, toGranularity: .month) { selectedDate = day }
+    }
+
+    private func chevron(_ name: String, enabled: Bool) -> some View {
+        Image(systemName: name)
+            .foregroundStyle(AppColor.muted.opacity(enabled ? 1 : 0.3))
+            .frame(width: 44, height: 44)
+            .contentShape(Rectangle())
+    }
+
     private var monthDays: [Date?] {
         guard let start = cal.date(from: cal.dateComponents([.year, .month], from: displayMonth)),
               let range = cal.range(of: .day, in: .month, for: start) else { return [] }
@@ -337,27 +382,44 @@ private struct MonthCalendarView: View {
     var body: some View {
         VStack(spacing: 0) {
             // Month header
-            HStack {
-                Button {
-                    displayMonth = cal.date(byAdding: .month, value: -1, to: displayMonth) ?? displayMonth
-                } label: {
-                    Image(systemName: "chevron.left").foregroundStyle(AppColor.muted).padding(8)
-                }
-                .accessibilityLabel("Voriger Monat")
-                Spacer()
+            ZStack {
                 Text(monthTitle)
                     .font(.app(16, weight: .bold))
                     .foregroundStyle(AppColor.text)
-                Spacer()
-                Button {
-                    displayMonth = cal.date(byAdding: .month, value: 1, to: displayMonth) ?? displayMonth
-                } label: {
-                    Image(systemName: "chevron.right").foregroundStyle(AppColor.muted).padding(8)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    // Platz für Pfeil und „Heute" rechts (links gespiegelt, damit
+                    // der Titel mittig bleibt)
+                    .padding(.horizontal, 100)
+                    .accessibilityAddTraits(.isHeader)
+                HStack(spacing: 0) {
+                    Button {
+                        showMonth(cal.date(byAdding: .month, value: -1, to: displayMonth) ?? displayMonth)
+                    } label: {
+                        chevron("chevron.left", enabled: canGoBack)
+                    }
+                    .disabled(!canGoBack)
+                    .accessibilityLabel("Voriger Monat")
+                    Spacer()
+                    if showsToday {
+                        Button("Heute") { showMonth(Date()) ; selectedDate = cal.startOfDay(for: Date()) }
+                            .font(.app(13, weight: .semibold))
+                            .foregroundStyle(AppColor.primary)
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
+                            .accessibilityLabel("Zu heute springen")
+                    }
+                    Button {
+                        showMonth(cal.date(byAdding: .month, value: 1, to: displayMonth) ?? displayMonth)
+                    } label: {
+                        chevron("chevron.right", enabled: canGoForward)
+                    }
+                    .disabled(!canGoForward)
+                    .accessibilityLabel("Nächster Monat")
                 }
-                .accessibilityLabel("Nächster Monat")
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 10)
+            .padding(.horizontal, 4)
+            .padding(.vertical, 2)
 
             // Week day headers
             LazyVGrid(columns: columns, spacing: 0) {
@@ -502,7 +564,7 @@ private struct SlotGridView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
                 Image(systemName: "square.grid.2x2").font(.app(12)).foregroundStyle(AppColor.muted)
-                Text("Verfügbare Slots").font(.app(12, weight: .semibold)).foregroundStyle(AppColor.muted)
+                Text("Freie Startzeiten").font(.app(12, weight: .semibold)).foregroundStyle(AppColor.muted)
             }
             .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 4)
 
@@ -533,19 +595,23 @@ private struct SlotChip: View {
 
     var body: some View {
         Button(action: onTap) {
+            // Mindestbreite für ein ruhiges Raster; bei grosser Schrift wächst
+            // die Kachel mit, statt den Text zu stauchen
             Text(slot.rangeStr)
                 .font(.app(13, weight: .semibold))
                 .foregroundStyle(AppColor.green)
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .frame(width: 106)
-                .padding(.vertical, 10)
+                .fixedSize()
+                .padding(.horizontal, 8)
+                .frame(minWidth: 106, minHeight: 44)
             .background(AppColor.green.opacity(0.06))
             .clipShape(RoundedRectangle(cornerRadius: AppRadius.control))
             .overlay(RoundedRectangle(cornerRadius: AppRadius.control)
                 .stroke(AppColor.green.opacity(0.24), lineWidth: 1))
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("\(slot.timeStr) bis \(slot.endTimeStr) Uhr")
+        .accessibilityHint("Termin buchen")
     }
 }
 
