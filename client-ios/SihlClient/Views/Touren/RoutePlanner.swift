@@ -578,7 +578,7 @@ struct RoutePlannerPanel: View {
                     .lineLimit(1)
                     .foregroundStyle(AppColor.white)
                     .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
+                    .frame(height: AppSpacing.touch)
                     .background(AppColor.cta, in: RoundedRectangle(cornerRadius: AppRadius.control))
                     .fixedSize()
                 }
@@ -610,10 +610,13 @@ struct RoutePlannerPanel: View {
             VStack(spacing: 8) {
                 InlineErrorBanner(message: error)
                 if model.canRetry {
-                    Button("Nochmals versuchen") { model.retry() }
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(AppColor.text)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Button { model.retry() } label: {
+                        Text("Nochmals versuchen")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(AppColor.text)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .touchTarget(visibleHeight: 18)
+                    }
                 }
             }
         } else if let r = model.result {
@@ -724,7 +727,7 @@ struct RoutePlannerPanel: View {
             }
             .foregroundStyle(selected ? AppColor.white : AppColor.muted)
             .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .frame(height: AppSpacing.touch)
             .background(selected ? AppColor.primary : AppColor.surface2,
                         in: RoundedRectangle(cornerRadius: AppRadius.control))
             .overlay(RoundedRectangle(cornerRadius: AppRadius.control)

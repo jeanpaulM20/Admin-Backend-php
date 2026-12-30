@@ -382,6 +382,7 @@ struct TourDiscoveryView: View {
                     .foregroundStyle(AppColor.text)
                     .frame(width: 36, height: 36)
                     .background(AppColor.surface2, in: Circle())
+                    .touchTarget(visibleHeight: 36)
             }
             .accessibilityLabel("Planung abbrechen")
 
@@ -1271,8 +1272,8 @@ private struct NoticeBanner: View {
                 Image(systemName: "xmark")
                     .font(.app(12, weight: .semibold))
                     .foregroundStyle(AppColor.muted)
-                    .frame(width: 32, height: 32)
-                    .contentShape(Rectangle())
+                    .frame(width: AppSpacing.touch, height: 32)
+                    .touchTarget(visibleHeight: 32)
             }
             .accessibilityLabel("Hinweis schliessen")
         }
