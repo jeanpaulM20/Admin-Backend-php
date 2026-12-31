@@ -8,6 +8,9 @@ struct LoginView: View {
     @State private var password = ""
     @State private var obscurePassword = true
     @State private var showEmptyHint = false
+    /// Oberer Systemrand. Auf Geräten ohne Statusleiste oben (iPhone Duo)
+    /// ist er 0 — dann bekommt das Logo einen eigenen Mindestabstand.
+    @State private var topInset: CGFloat = 24
 
     var body: some View {
         ZStack {
@@ -16,6 +19,7 @@ struct LoginView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     logo
+                        .padding(.top, max(0, 24 - topInset))
                     // Anbieter wie im UID-Register
                     Text("Jean Paul Mvongo, Personal Training")
                         .font(.subheadline.weight(.semibold))
@@ -78,6 +82,7 @@ struct LoginView: View {
                 .padding(.horizontal, AppSpacing.screen)
                 .frame(maxWidth: .infinity)
             }
+            .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { topInset = $0 }
         }
         .alert("Bitte E-Mail und Passwort eingeben", isPresented: $showEmptyHint) {
             Button("OK", role: .cancel) {}

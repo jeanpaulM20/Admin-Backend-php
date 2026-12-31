@@ -383,11 +383,15 @@ struct WorkoutSessionView: View {
             .accessibilityLabel(photo == nil ? "Foto aufnehmen" : "Neues Foto aufnehmen")
             .accessibilityHint(photo == nil ? "" : "Ersetzt das bereits aufgenommene Foto")
 
-            Button(recorder.phase == .paused ? "Weiter" : "Pause") {
+            // Füllt seinen Platz wie „Beenden" (gleiche Breite, gleiche Höhe 50),
+            // statt mittig darin zu schweben
+            Button {
                 recorder.phase == .paused ? recorder.resume() : recorder.pause()
+            } label: {
+                Text(recorder.phase == .paused ? "Weiter" : "Pause")
+                    .frame(maxWidth: .infinity, minHeight: 26)
             }
             .buttonStyle(OutlineButtonStyle())
-            .frame(maxWidth: .infinity)
 
             Button("Beenden") { confirmStop = true }
                 .buttonStyle(PrimaryButtonStyle(fill: AppColor.red))
@@ -936,6 +940,7 @@ struct WorkoutSessionView: View {
                     Text("Demo-Modus: Das Training wird nicht ans Backend übertragen.")
                         .font(.caption)
                         .foregroundStyle(AppColor.muted)
+                        .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity, alignment: .center)
                 }
             }

@@ -441,6 +441,7 @@ struct TourDiscoveryView: View {
                     .foregroundStyle(AppColor.white)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 12)
+                    .frame(minHeight: AppSpacing.touch)
                     .background(AppColor.cta, in: RoundedRectangle(cornerRadius: AppRadius.control))
                     .fixedSize()
                 }
