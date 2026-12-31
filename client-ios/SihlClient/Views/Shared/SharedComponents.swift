@@ -341,6 +341,7 @@ struct DemoUnavailableView: View {
             Text("Im Demo-Modus nicht verfügbar")
                 .font(.headline)
                 .foregroundStyle(AppColor.text)
+                .multilineTextAlignment(.center)
             Text(message)
                 .font(.subheadline)
                 .foregroundStyle(AppColor.muted)
