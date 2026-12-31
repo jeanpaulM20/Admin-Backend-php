@@ -28,7 +28,9 @@ extension Dependencies {
         makePreferences: { PreferenceService() },
         makePolarAuth: { PolarAuthSession() },
         makeSavedRoutes: { SavedRouteRepository(clientId: $0, isDemo: $1) },
-        makeLibre: { LibreRepository() }
+        makeLibre: { LibreRepository() },
+        makePlaceSearch: { MapKitPlaceSearchAdapter() },
+        makeOneShotLocation: { CoreLocationOneShotAdapter() }
     )
 
     /// Was ViewModels und Anwendungsfälle ohne eigenes Argument verwenden.

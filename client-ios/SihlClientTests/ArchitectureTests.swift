@@ -99,7 +99,8 @@ final class ArchitectureTests: XCTestCase {
     private static let concrete = #"\b[A-Z]\w*(Service|Repository|Store|Client|Adapter|Scheduler)\b"#
         + #"|\b(RouteVoice|GPXFile|SavedStraps|PolarAuthSession|SessionCleanup|APIConfig"#
         + #"|BleHeartRateSource|SimulatedHeartRateSource|CoreLocationSource|SimulatedLocationSource"#
-        + #"|URLSession|URLRequest|JSONSerialization)\b"#
+        + #"|URLSession|URLRequest|JSONSerialization"#
+        + #"|CLLocationManager|MKLocalSearch\w*|CBCentralManager)\b"#
 
     func testAnwendungsschichtKenntKeineOberflaeche() {
         assertNone(hits(in: .application, #"^import SwiftUI\b|\bApp(Color|Spacing|Radius|Type)\b"#)

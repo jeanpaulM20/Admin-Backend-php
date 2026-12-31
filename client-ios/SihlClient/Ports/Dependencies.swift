@@ -34,4 +34,6 @@ struct Dependencies {
     var makePolarAuth: @MainActor () -> any PolarAuthPort
     var makeSavedRoutes: (_ clientId: String?, _ isDemo: Bool) -> any SavedRoutePort
     var makeLibre: () -> any LibrePort
+    var makePlaceSearch: @MainActor () -> any PlaceSearchPort
+    var makeOneShotLocation: @MainActor () -> any OneShotLocationPort
 }
