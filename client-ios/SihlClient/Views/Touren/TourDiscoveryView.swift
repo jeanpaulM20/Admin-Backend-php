@@ -1037,15 +1037,6 @@ struct TourDiscoveryView: View {
 
 // MARK: - PlannerPinsOverlay
 
-/// Zählt Kamerabewegungen der Karte — nur Views, die `tick` lesen, werden
-/// dabei neu gezeichnet.
-@Observable
-final class MapCameraTicker {
-    var tick = 0
-    /// Kartenmitte der letzten Kamerabewegung (nicht beobachtet)
-    @ObservationIgnored var center: CLLocationCoordinate2D?
-}
-
 /// Die Planer-Pins als Ebene über der Karte. Karten-Annotationen nehmen
 /// in SwiftUI nur Tipps an, keine Zieh-Gesten — darum werden die Pins hier
 /// selbst an ihre Bildschirmposition gesetzt und folgen der Karte über den

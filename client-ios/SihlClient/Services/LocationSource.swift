@@ -1,51 +1,6 @@
 import Foundation
 import CoreLocation
 
-// MARK: - Modelle
-
-/// Ein gefilterter GPS-Punkt der Aufzeichnung.
-struct TrackPoint: Codable {
-    let t:   Date
-    let lat: Double
-    let lon: Double
-    let ele: Double?
-    let acc: Double?
-}
-
-enum LocationSourceState: Equatable {
-    case idle
-    case requesting          // Berechtigung angefragt
-    case active(accuracy: Double?)   // liefert Punkte (letzte Genauigkeit in m)
-    case denied
-
-    var label: String {
-        switch self {
-        case .idle:       return "GPS aus"
-        case .requesting: return "Warte auf GPS-Freigabe…"
-        case .active(let a):
-            if let a { return "GPS aktiv (±\(Int(a)) m)" }
-            return "GPS aktiv"
-        case .denied:     return "Kein Standort-Zugriff (Einstellungen)"
-        }
-    }
-
-    var isActive: Bool {
-        if case .active = self { return true }
-        return false
-    }
-}
-
-/// Quelle für Standortdaten — echtes GPS oder Simulation (Demo/Simulator).
-@MainActor
-protocol LocationSource: AnyObject {
-    var onPoint: ((TrackPoint) -> Void)? { get set }
-    var onStateChange: ((LocationSourceState) -> Void)? { get set }
-    /// Blickrichtung in Grad (0 = Nord) — Kompass bzw. Bewegungsrichtung.
-    var onHeading: ((Double) -> Void)? { get set }
-    func start()
-    func stop()
-}
-
 // MARK: - CoreLocation (echtes GPS)
 
 /// Fitness-Tracking-Konfiguration: beste Genauigkeit, läuft im Hintergrund

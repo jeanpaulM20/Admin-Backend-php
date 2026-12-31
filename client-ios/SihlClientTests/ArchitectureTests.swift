@@ -12,6 +12,7 @@ import XCTest
 ///   konkreten Dienste — nur die Schnittstellen aus `Ports/`.
 /// - Ansichten sprechen nur mit ViewModels und Anwendungsfällen.
 /// - Konkrete Dienste verdrahtet einzig `App/CompositionRoot.swift`.
+/// - Fachtypen stehen in `Models/`, Zustandsklassen in `ViewModels/`.
 ///
 /// Kommentare zählen nicht. Läuft im Simulator, der das Dateisystem des
 /// Macs sieht.
@@ -114,6 +115,24 @@ final class ArchitectureTests: XCTestCase {
     func testAnsichtenSprechenNurMitDerAnwendungsschicht() {
         assertNone(hits(in: .views, Self.concrete),
                    "Ansicht greift an ViewModel und Anwendungsfall vorbei auf einen Dienst zu")
+    }
+
+    /// Fachliche Datentypen gehören zu den Modellen: In der Dienst-Schicht
+    /// stehen nur Dienste und ihre technischen Helfer.
+    func testDiensteDeklarierenKeineFachtypen() {
+        let allowed = #"\w*(Service|Repository|Store|Client|Adapter|Scheduler|Source)"#
+            + "|GPXFile|StrapIdentity|SavedStraps|PolarAuthSession|RouteVoice"
+            + "|DemoSavedRoutes|AuthToken|SessionCleanup|AnyCodable"
+        let pattern = #"^(?:(?:private|fileprivate|final|nonisolated) )*(?:struct|enum|class|actor) (?!(?:"#
+            + allowed + #")\b)\w+"#
+        assertNone(hits(in: .services, pattern),
+                   "Dienst-Datei deklariert einen Fachtyp — gehört nach Models/")
+    }
+
+    /// Beobachtbare Zustandsklassen gehören zu den ViewModels.
+    func testAnsichtenEnthaltenKeineModellklassen() {
+        assertNone(hits(in: .views, #"@Observable\b|\bObservableObject\b"#),
+                   "Ansichts-Datei enthält eine Modellklasse — gehört nach ViewModels/")
     }
 
     func testNurDieCompositionRootVerdrahtet() {

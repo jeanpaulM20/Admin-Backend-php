@@ -118,12 +118,6 @@ actor LibreAPIClient {
     }
 }
 
-struct LibreError: LocalizedError {
-    let code: Int
-    let message: String
-    var errorDescription: String? { message }
-}
-
 // Hilfsstruct um beliebige JSON-Werte zu wrappen
 struct AnyCodable: Codable {
     let value: Any
