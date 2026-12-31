@@ -90,7 +90,7 @@ struct WorkoutGalleryView: View {
     private func load() async {
         guard !isDemo, let clientId = auth.clientId else { photos = []; return }
         isLoading = photos.isEmpty
-        photos = (try? await WorkoutPhotoService.shared.list(
+        photos = (try? await WorkoutUseCases().photos(
             clientId: clientId, activity: activity)) ?? []
         isLoading = false
     }
@@ -170,7 +170,7 @@ private struct GalleryCard: View {
         .contentShape(RoundedRectangle(cornerRadius: AppRadius.card))
         .task {
             guard image == nil, let clientId = auth.clientId else { return }
-            image = await WorkoutPhotoService.shared.image(clientId: clientId, photoId: photo.id)
+            image = await WorkoutUseCases().photoImage(clientId: clientId, photoId: photo.id)
         }
     }
 }
@@ -249,14 +249,14 @@ private struct WorkoutPhotoDetailView: View {
         }
         .task {
             guard let clientId = auth.clientId else { return }
-            image = await WorkoutPhotoService.shared.image(clientId: clientId, photoId: photo.id)
+            image = await WorkoutUseCases().photoImage(clientId: clientId, photoId: photo.id)
         }
         .alert("Foto löschen?", isPresented: $confirmDelete) {
             Button("Abbrechen", role: .cancel) {}
             Button("Löschen", role: .destructive) {
                 Task {
                     if let clientId = auth.clientId {
-                        try? await WorkoutPhotoService.shared.delete(clientId: clientId, photoId: photo.id)
+                        try? await WorkoutUseCases().deletePhoto(clientId: clientId, photoId: photo.id)
                     }
                     onDeleted()
                 }

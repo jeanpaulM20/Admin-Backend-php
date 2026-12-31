@@ -66,17 +66,16 @@ struct MainTabView: View {
             }
             // Offline aufgezeichnete Trainings nachreichen — jetzt und später
             // bei Rückkehr in den Vordergrund bzw. wenn das Netz zurückkommt
-            let scheduler = PendingUploadScheduler.shared
-            scheduler.clientIdProvider = { [auth] in auth.clientId }
-            scheduler.startMonitoring()
-            scheduler.trigger(delay: .zero)
+            let workouts = WorkoutUseCases()
+            workouts.startPendingUploads { [auth] in auth.clientId }
+            workouts.retryPendingUploads(immediately: true)
             // Stammdaten für die Avatar-Initialen (kam bisher aus der Startseite)
             if start.startData == nil, let id = auth.clientId {
                 await start.load(clientId: id)
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active, !isDemo { PendingUploadScheduler.shared.trigger() }
+            if phase == .active, !isDemo { WorkoutUseCases().retryPendingUploads() }
         }
     }
 }

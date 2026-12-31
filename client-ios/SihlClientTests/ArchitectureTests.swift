@@ -3,19 +3,21 @@ import XCTest
 /// Architektur-Wächter: liest den Quellcode der App und prüft, dass die
 /// Abhängigkeiten nur nach innen zeigen.
 ///
-///     Views → ViewModels → Services/Networking → Models
+///     Views → ViewModels/UseCases → Ports ← Services/Networking
+///                         alle → Models
 ///
 /// - Modelle kennen weder Oberfläche noch Dienste.
 /// - Dienste kennen weder Oberfläche noch ViewModels.
-/// - ViewModels kennen keine Oberfläche.
-/// - Ansichten greifen nicht an den Diensten vorbei aufs Netzwerk zu.
-/// - Die Backend-Konfiguration liest nur die Netzwerkschicht.
+/// - ViewModels und Anwendungsfälle kennen keine Oberfläche und keine
+///   konkreten Dienste — nur die Schnittstellen aus `Ports/`.
+/// - Ansichten sprechen nur mit ViewModels und Anwendungsfällen.
+/// - Konkrete Dienste verdrahtet einzig `App/CompositionRoot.swift`.
 ///
 /// Kommentare zählen nicht. Läuft im Simulator, der das Dateisystem des
 /// Macs sieht.
 final class ArchitectureTests: XCTestCase {
 
-    private enum Layer { case models, services, viewModels, views, other }
+    private enum Layer { case models, ports, services, application, views, other }
 
     private struct Source {
         let path: String      // relativ zu SihlClient/
@@ -42,7 +44,9 @@ final class ArchitectureTests: XCTestCase {
 
     private func layer(of path: String) -> Layer {
         if path.hasPrefix("Views/") { return .views }
-        if path.hasSuffix("ViewModel.swift") || path.hasPrefix("ViewModels/") { return .viewModels }
+        if path.hasPrefix("Ports/") { return .ports }
+        if path.hasSuffix("ViewModel.swift") || path.hasPrefix("ViewModels/")
+            || path.hasPrefix("UseCases/") { return .application }
         if path.hasPrefix("Models/") || path.contains("/Models/") { return .models }
         if path.hasPrefix("Services/") || path.hasPrefix("Networking/")
             || path.hasPrefix("Auth/") || path.hasPrefix("Libre/") { return .services }
@@ -68,7 +72,7 @@ final class ArchitectureTests: XCTestCase {
 
     func testQuelltextWirdGefunden() {
         XCTAssertGreaterThan(Self.sources.count, 30, "Quellordner SihlClient nicht gefunden")
-        for wanted in [Layer.models, .services, .viewModels, .views] {
+        for wanted in [Layer.models, .ports, .services, .application, .views] {
             XCTAssertFalse(Self.sources.filter { layer(of: $0.path) == wanted }.isEmpty)
         }
     }
@@ -88,19 +92,32 @@ final class ArchitectureTests: XCTestCase {
                    "Dienst hängt von Oberfläche oder ViewModel ab")
     }
 
-    func testViewModelsKennenKeineOberflaeche() {
-        assertNone(hits(in: .viewModels, #"^import (SwiftUI|UIKit)\b|\bApp(Color|Spacing|Radius|Type)\b"#),
-                   "ViewModel hängt von der Oberfläche ab")
+    /// Konkrete Dienste und Infrastruktur — ausserhalb der Dienst-Schicht
+    /// und der Composition Root tabu. Nur Typnamen (Grossbuchstabe am
+    /// Anfang); Variablen wie `prefService` sind erlaubt.
+    private static let concrete = #"\b[A-Z]\w*(Service|Repository|Store|Client|Adapter|Scheduler)\b"#
+        + #"|\b(RouteVoice|GPXFile|SavedStraps|PolarAuthSession|SessionCleanup|APIConfig"#
+        + #"|BleHeartRateSource|SimulatedHeartRateSource|CoreLocationSource|SimulatedLocationSource"#
+        + #"|URLSession|URLRequest|JSONSerialization)\b"#
+
+    func testAnwendungsschichtKenntKeineOberflaeche() {
+        assertNone(hits(in: .application, #"^import SwiftUI\b|\bApp(Color|Spacing|Radius|Type)\b"#)
+                   + hits(in: .ports, #"^import SwiftUI\b|\bApp(Color|Spacing|Radius|Type)\b"#),
+                   "ViewModel, Anwendungsfall oder Schnittstelle hängt von der Oberfläche ab")
     }
 
-    func testAnsichtenGreifenNichtDirektAufsNetzwerkZu() {
-        assertNone(hits(in: .views, #"\b(APIClient|APIConfig|URLSession|URLRequest|JSONSerialization)\b"#),
-                   "Ansicht greift am Dienst vorbei aufs Netzwerk zu")
+    func testAnwendungsschichtKenntNurSchnittstellen() {
+        assertNone(hits(in: .application, Self.concrete) + hits(in: .ports, Self.concrete),
+                   "ViewModel, Anwendungsfall oder Schnittstelle nennt einen konkreten Dienst")
     }
 
-    func testBackendKonfigurationNurInDerNetzwerkschicht() {
-        let found = hits(in: .viewModels, #"\bAPIConfig\b"#) + hits(in: .other, #"\bAPIConfig\."#)
-            .filter { !$0.hasPrefix("Config/") }
-        assertNone(found, "APIConfig ausserhalb der Netzwerkschicht gelesen")
+    func testAnsichtenSprechenNurMitDerAnwendungsschicht() {
+        assertNone(hits(in: .views, Self.concrete),
+                   "Ansicht greift an ViewModel und Anwendungsfall vorbei auf einen Dienst zu")
+    }
+
+    func testNurDieCompositionRootVerdrahtet() {
+        let found = hits(in: .application, #"Dependencies\.live\b"#) + hits(in: .views, #"\bDependencies\b"#)
+        assertNone(found, "Abhängigkeiten ausserhalb der Composition Root verdrahtet")
     }
 }

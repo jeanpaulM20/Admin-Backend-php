@@ -223,12 +223,12 @@ struct DataPickerSheet: View {
         do {
             switch type {
             case .review:
-                let items = try await ChatService.shared.getReviews(clientId: clientId)
+                let items = try await ChatUseCases().reviews(clientId: clientId)
                 // Wie Flutter: neueste zuerst
                 rows = items.enumerated().reversed().map { Self.reviewRow($0.element, index: $0.offset) }
             case .performance:
                 // Bereits neueste zuerst
-                rows = try await ChatService.shared.getPerformanceTests(clientId: clientId)
+                rows = try await ChatUseCases().performanceTests(clientId: clientId)
                     .map(Self.performanceRow)
             }
         } catch {

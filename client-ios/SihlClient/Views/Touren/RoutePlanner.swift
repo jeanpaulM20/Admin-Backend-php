@@ -69,8 +69,8 @@ final class RoutePlannerModel {
         return [activity.label, result?.distanceKm.map { TourFormat.distance($0) }]
             .compactMap { $0 }.joined(separator: " · ")
     }
-    private var repository: SavedRouteRepository {
-        SavedRouteRepository(clientId: clientId, isDemo: isDemo)
+    private var repository: SavedRouteUseCases {
+        TourUseCases().savedRoutes(clientId: clientId, isDemo: isDemo)
     }
     var coordinates: [CLLocationCoordinate2D] { points.map(\.coordinate) }
 
@@ -414,7 +414,7 @@ final class RoutePlannerModel {
             guard !Task.isCancelled, let self else { return }
             defer { if !Task.isCancelled { isCalculating = false; task = nil } }
             if demo {
-                var r = TourService.demoPlannedRoute(points: coords, activity: act, roundtrip: loop)
+                var r = TourUseCases().demoPlannedRoute(points: coords, activity: act, roundtrip: loop)
                 r.waypoints = coords
                 result = r
                 return
@@ -424,7 +424,7 @@ final class RoutePlannerModel {
                 return
             }
             do {
-                let planned = try await TourService.shared.plannedRoute(
+                let planned = try await TourUseCases().plannedRoute(
                     clientId: cid, points: coords, activity: act, roundtrip: loop)
                 guard !Task.isCancelled else { return }
                 guard let planned else {

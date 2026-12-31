@@ -8,7 +8,7 @@ import SwiftUI
 struct SavedRoutesSheet: View {
     @Environment(\.dismiss) private var dismiss
 
-    let repository: SavedRouteRepository
+    let repository: SavedRouteUseCases
     let onOpen: (TourDetail) -> Void
     let onEdit: (SavedRoute) -> Void
 

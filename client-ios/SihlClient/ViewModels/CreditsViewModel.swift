@@ -2,6 +2,12 @@ import Foundation
 
 /// Pendant zu `CreditsProvider` — lädt Lektionen-Guthaben und -Pakete (Training vor Ort).
 @MainActor @Observable final class CreditsViewModel {
+    private let service: any CreditsPort
+
+    init(credits: (any CreditsPort)? = nil) {
+        self.service = credits ?? Dependencies.current.credits
+    }
+
     var credits:  [ClientCredit]  = []
     var packages: [CreditPackage] = []
     var isLoading = false
@@ -19,8 +25,8 @@ import Foundation
         isLoading = true
         error     = nil
         do {
-            async let creds = CreditsService.shared.listClientCredits(clientId: clientId)
-            async let pkgs  = CreditsService.shared.listPackages()
+            async let creds = service.listClientCredits(clientId: clientId)
+            async let pkgs  = service.listPackages()
             (credits, packages) = try await (creds, pkgs)
         } catch {
             self.error = error.localizedDescription

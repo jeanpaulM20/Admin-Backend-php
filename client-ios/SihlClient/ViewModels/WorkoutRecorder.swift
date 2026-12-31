@@ -772,7 +772,7 @@ final class WorkoutRecorder {
                 candidates.append(snap)
             } else {
                 try? FileManager.default.removeItem(at: url)
-                WorkoutPhotoService.clearActivePhoto(recordingId: rid)
+                Dependencies.current.workoutPhotos.clearActivePhoto(recordingId: rid)
             }
         }
         return candidates.min { $0.startedAt < $1.startedAt }

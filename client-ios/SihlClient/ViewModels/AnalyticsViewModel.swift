@@ -3,6 +3,12 @@ import Foundation
 /// Pendant zu `PerformanceProvider` — lädt Leistungsdaten, Metriken und Trainingsreviews.
 /// Gibt alle drei Quellen parallel ab (wie Flutter `Future.wait`).
 @MainActor @Observable final class AnalyticsViewModel {
+    private let performance: any PerformancePort
+
+    init(performance: (any PerformancePort)? = nil) {
+        self.performance = performance ?? Dependencies.current.performance
+    }
+
     var sections: [PerformanceSection] = []   // Metriken + Tests zusammen
     var reviews:  [TrainingReview]     = []
     var isLoading = false
@@ -20,9 +26,9 @@ import Foundation
         isLoading = true
         error     = nil
         do {
-            async let tests   = PerformanceService.shared.getPerformanceData(clientId: clientId)
-            async let metrics = PerformanceService.shared.getMetrics(clientId: clientId)
-            async let revs    = PerformanceService.shared.getReviews(clientId: clientId)
+            async let tests   = performance.getPerformanceData(clientId: clientId)
+            async let metrics = performance.getMetrics(clientId: clientId)
+            async let revs    = performance.getReviews(clientId: clientId)
 
             let (t, m, r) = try await (tests, metrics, revs)
             // Metriken zuerst, dann Tests — wie Flutter `[...metrics, ...tests]`

@@ -237,7 +237,7 @@ struct TokenImage<Placeholder: View>: View {
         self.size = size
         self.cornerRadius = cornerRadius
         self.placeholder = placeholder
-        _image = State(initialValue: TokenImageStore.shared.cached(urlString, maxPixel: Self.pixels(for: size)))
+        _image = State(initialValue: RemoteImages().cached(urlString, maxPixel: Self.pixels(for: size)))
     }
 
     var body: some View {
@@ -257,8 +257,8 @@ struct TokenImage<Placeholder: View>: View {
         // Fehlversuch ohne Token beim Start) wird neu geladen
         .task(id: "\(urlString)|\(token ?? "")") {
             let px = Self.pixels(for: size)
-            if let hit = TokenImageStore.shared.cached(urlString, maxPixel: px) { image = hit; return }
-            if let loaded = await TokenImageStore.shared.image(for: urlString, token: token, maxPixel: px) {
+            if let hit = RemoteImages().cached(urlString, maxPixel: px) { image = hit; return }
+            if let loaded = await RemoteImages().image(for: urlString, token: token, maxPixel: px) {
                 image = loaded
             }
         }
@@ -287,7 +287,7 @@ struct ExerciseBadge: View {
     /// Bild-URL einer Übung. Kacheln laden daraus ein Thumbnail, Vorschau
     /// und Vollbild das volle Bild.
     static func imageURL(exerciseId: Int) -> String {
-        TokenImageStore.exerciseImageURL(exerciseId: exerciseId)
+        RemoteImages().exerciseImageURL(exerciseId: exerciseId)
     }
 
     var body: some View {

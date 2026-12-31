@@ -10,7 +10,7 @@ struct InvoiceDetailSheet: View {
     @State private var qrLoading = false
     @State private var qrError: String?
 
-    private let svc = InvoiceService()
+    private let svc = AccountUseCases()
 
     private func fmt(_ date: Date?) -> String {
         date.map { SwissDay.display($0) } ?? "–"
@@ -191,7 +191,7 @@ struct InvoiceDetailSheet: View {
         qrLoading = true
         qrError   = nil
         do {
-            if let d = try await svc.fetchQrBill(invoiceNumber: invoice.invoiceNumber) {
+            if let d = try await svc.qrBill(invoiceNumber: invoice.invoiceNumber) {
                 qrData = d
             } else {
                 qrError = "QR-Rechnung konnte nicht geladen werden."

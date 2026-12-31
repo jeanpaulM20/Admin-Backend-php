@@ -4,6 +4,12 @@ import Foundation
 /// das ungelesene Badge für den Chat-Tab.
 /// Nachrichten eines einzelnen Threads werden direkt im `ChatThreadView` geladen.
 @MainActor @Observable final class ChatViewModel {
+    private let chat: any ChatPort
+
+    init(chat: (any ChatPort)? = nil) {
+        self.chat = chat ?? Dependencies.current.chat
+    }
+
     var conversations: [ChatConversation] = []
     var isLoading    = false
     var error: String?
@@ -21,7 +27,7 @@ import Foundation
         isLoading = true
         error     = nil
         do {
-            conversations = try await ChatService.shared.getConversations(clientId: clientId)
+            conversations = try await chat.getConversations(clientId: clientId)
         } catch {
             self.error = error.localizedDescription
         }
@@ -35,6 +41,6 @@ import Foundation
         if let i = conversations.firstIndex(where: { $0.trainerId == trainerId }) {
             conversations[i].unreadCount = 0
         }
-        try? await ChatService.shared.markAsRead(clientId: clientId, trainerId: trainerId)
+        try? await chat.markAsRead(clientId: clientId, trainerId: trainerId)
     }
 }

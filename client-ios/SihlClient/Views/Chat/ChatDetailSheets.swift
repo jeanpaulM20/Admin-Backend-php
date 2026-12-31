@@ -123,7 +123,7 @@ struct ReviewDetailSheet: View {
 
     private func load() async {
         do {
-            let rows = try await ChatService.shared.getReviews(clientId: clientId)
+            let rows = try await ChatUseCases().reviews(clientId: clientId)
             // Datensatz per Datum aus dem Nachrichtentext suchen (Flutter `_dateMatches`);
             // ohne Treffer keine fremde Aufzeichnung zeigen
             if let match = rows.first(where: { chatDateMatches($0["date"] as? String, matchDate) }) {
@@ -323,7 +323,7 @@ struct PerformanceDetailSheet: View {
 
     private func load() async {
         do {
-            let tests = try await ChatService.shared.getPerformanceTests(clientId: clientId)
+            let tests = try await ChatUseCases().performanceTests(clientId: clientId)
             // Nur den Test vom Datum der Nachricht zeigen
             test = tests.first(where: { chatDateMatches($0.date, matchDate) })
         } catch {
@@ -449,7 +449,7 @@ struct MetricDetailSheet: View {
     }
 
     private func load() async {
-        metric = try? await ProfileService().getProfileMetrics(clientId: clientId)
+        metric = try? await ChatUseCases().profileMetrics(clientId: clientId)
         isLoading = false
     }
 

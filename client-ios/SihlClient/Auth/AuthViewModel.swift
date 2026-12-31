@@ -9,11 +9,9 @@ import Observation
 @MainActor
 @Observable
 final class AuthViewModel {
-    private let service = AuthService()
-    private let api = APIClient.shared
+    private let session: any SessionPort
 
     private enum Keys {
-        static let token = "auth_token"      // Keychain
         static let clientId = "client_id"    // UserDefaults
     }
 
@@ -31,13 +29,15 @@ final class AuthViewModel {
     var isAuthenticated: Bool { (token?.isEmpty == false) }
     var isDemo: Bool { clientId == Self.demoClientId }
 
-    init() {
+    init(session: (any SessionPort)? = nil) {
+        let session = session ?? Dependencies.current.session
+        self.session = session
         // Synchron lesen (Keychain ist schnell): kein kurzes Aufblitzen des
         // Login-Screens beim Kaltstart.
-        token = KeychainStore.get(Keys.token)
+        token = session.storedToken()
         clientId = UserDefaults.standard.string(forKey: Keys.clientId)
         guard let token, !token.isEmpty else { return }
-        api.setToken(token)
+        session.setActiveToken(token)
         // clientId aus alter Session evtl. nicht gespeichert → vom Server holen.
         if clientId?.isEmpty != false {
             Task { await recoverMissingClientId() }
@@ -56,16 +56,14 @@ final class AuthViewModel {
     }
 
     private func recoverClientId() async {
-        guard let obj = try? await api.getJSONObject("api/client/me") else { return }
-        let id = (obj["id"] as? String) ?? (obj["id"] as? Int).map(String.init)
-        if let id, !id.isEmpty {
+        if let id = await session.fetchClientId(), !id.isEmpty {
             clientId = id
             UserDefaults.standard.set(id, forKey: Keys.clientId)
         }
     }
 
     private func saveAuth() {
-        KeychainStore.set(token, for: Keys.token)
+        session.storeToken(token)
         if let clientId, !clientId.isEmpty {
             UserDefaults.standard.set(clientId, forKey: Keys.clientId)
         } else {
@@ -80,10 +78,10 @@ final class AuthViewModel {
         isLoading = true
         error = nil
         do {
-            let auth = try await service.login(email: email, password: password)
+            let auth = try await session.login(email: email, password: password)
             token = auth.token
             clientId = auth.clientId
-            api.setToken(auth.token)
+            session.setActiveToken(auth.token)
             saveAuth()
             isLoading = false
             return true
@@ -101,21 +99,21 @@ final class AuthViewModel {
         clientId = Self.demoClientId
     }
 
-    /// Abmelden inkl. zentraler Aufräum-Routine (`SessionCleanup`).
+    /// Abmelden inkl. zentraler Aufräum-Routine.
     func logout() async {
         guard !isLoggingOut else { return }
         isLoggingOut = true
         defer { isLoggingOut = false }
 
         // Push-Abmeldung braucht noch das gültige Token
-        await SessionCleanup.beforeTokenRemoval(clientId: clientId)
+        await session.beforeTokenRemoval(clientId: clientId)
 
         token = nil
         clientId = nil
-        api.setToken(nil)
+        session.setActiveToken(nil)
         saveAuth()
 
-        await SessionCleanup.afterTokenRemoval()
+        await session.afterTokenRemoval()
     }
 
     /// Vom APIClient bei 401 ausgelöst: abmelden und Hinweis zeigen.

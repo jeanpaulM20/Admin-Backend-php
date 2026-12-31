@@ -9,7 +9,11 @@ final class TrainingViewModel {
     var subscription   = SubscriptionStatus()
     var exerciseIdMap: [String: Int] = [:]
 
-    private let service = TrainingPlanService()
+    private let service: any TrainingPlanPort
+
+    init(trainingPlans: (any TrainingPlanPort)? = nil) {
+        self.service = trainingPlans ?? Dependencies.current.trainingPlans
+    }
 
     func fetch(clientId: String) async {
         guard !isLoading else { return }

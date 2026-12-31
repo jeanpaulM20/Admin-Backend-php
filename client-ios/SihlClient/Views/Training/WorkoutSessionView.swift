@@ -18,7 +18,7 @@ struct WorkoutSessionView: View {
     @State private var routeToast: AppToast?
     @State private var wasOffRoute = false
     @State private var showArrival = false
-    @State private var voiceEnabled = RouteVoice.shared.isEnabled
+    @State private var voiceEnabled = WorkoutUseCases().voiceEnabled
 
     var body: some View {
         ZStack {
@@ -51,15 +51,15 @@ struct WorkoutSessionView: View {
         .onChange(of: recorder.hintCue) { _, cue in
             guard let cue else { return }
             switch cue.stage {
-            case .far:  RouteVoice.shared.speak("In \(Int(recorder.nextHintDistance / 10) * 10) Metern \(cue.hint.phrase)")
-            case .near: RouteVoice.shared.speak("Jetzt \(cue.hint.phrase)")
+            case .far:  WorkoutUseCases().speak("In \(Int(recorder.nextHintDistance / 10) * 10) Metern \(cue.hint.phrase)")
+            case .near: WorkoutUseCases().speak("Jetzt \(cue.hint.phrase)")
             case .now:  UIImpactFeedbackGenerator(style: .medium).impactOccurred()
             }
         }
         // Sprache endet mit der Aufzeichnung — nicht bei onDisappear, das
         // auch beim Öffnen der Kamera (fullScreenCover) feuert
         .onChange(of: recorder.phase) { _, phase in
-            if phase == .finished { RouteVoice.shared.stop() }
+            if phase == .finished { WorkoutUseCases().stopSpeaking() }
         }
         // Kein Sensor gespeichert: ohne Puls weiter, Hinweis wo man ihn hinzufügt
         .onChange(of: recorder.hrState) { _, state in
@@ -489,11 +489,11 @@ struct WorkoutSessionView: View {
             if voiceToggleVisible {
                 Button {
                     voiceEnabled.toggle()
-                    RouteVoice.shared.isEnabled = voiceEnabled
+                    WorkoutUseCases().voiceEnabled = voiceEnabled
                     if voiceEnabled {
-                        RouteVoice.shared.speak("Sprachhinweise ein")
+                        WorkoutUseCases().speak("Sprachhinweise ein")
                     } else {
-                        RouteVoice.shared.stop()
+                        WorkoutUseCases().stopSpeaking()
                     }
                 } label: {
                     Image(systemName: voiceEnabled ? "speaker.wave.2.fill" : "speaker.slash")
@@ -686,7 +686,7 @@ struct WorkoutSessionView: View {
                     Button {
                         self.photo = nil
                         photoItem = nil
-                        WorkoutPhotoService.clearActivePhoto(recordingId: recorder.recordingId)
+                        WorkoutUseCases().clearActivePhoto(recordingId: recorder.recordingId)
                     } label: {
                         Image(systemName: "xmark")
                             .font(.app(12, weight: .bold))
@@ -952,7 +952,7 @@ struct WorkoutSessionView: View {
             Button("Abbrechen", role: .cancel) {}
             Button("Verwerfen", role: .destructive) {
                 WorkoutRecorder.clearSnapshot(recordingId: recorder.recordingId)
-                WorkoutPhotoService.clearActivePhoto(recordingId: recorder.recordingId)
+                WorkoutUseCases().clearActivePhoto(recordingId: recorder.recordingId)
                 complete()
             }
         } message: {
@@ -985,10 +985,10 @@ struct WorkoutSessionView: View {
     /// sofort persistieren. Spart Speicher (kein 12-MP-Original im RAM) und
     /// übersteht einen App-Kill während der Aufzeichnung.
     private func attachPhoto(_ image: UIImage) {
-        guard let data = WorkoutPhotoService.prepare(image) else { photo = image; return }
+        guard let data = WorkoutUseCases().preparePhoto(image) else { photo = image; return }
         photo = UIImage(data: data) ?? image
         if let rid = recorder.recordingId {
-            WorkoutPhotoService.saveActivePhotoData(data, recordingId: rid)
+            WorkoutUseCases().saveActivePhoto(data, recordingId: rid)
         }
     }
 
@@ -1009,7 +1009,7 @@ struct WorkoutSessionView: View {
         let rid = recorder.recordingId
         if isDemo {
             WorkoutRecorder.clearSnapshot(recordingId: rid)
-            WorkoutPhotoService.clearActivePhoto(recordingId: rid)
+            WorkoutUseCases().clearActivePhoto(recordingId: rid)
             complete()
             return
         }
@@ -1019,7 +1019,7 @@ struct WorkoutSessionView: View {
         }
         isSaving = true
         saveError = nil
-        var payload = WorkoutUploadService.Payload(
+        var payload = WorkoutUseCases.Payload(
             clientId: clientId,
             trainingType: recorder.activity.rawValue,
             startedAt: started,
@@ -1031,70 +1031,46 @@ struct WorkoutSessionView: View {
         )
         payload.clientRecordingId = rid
         // Nur das Foto DIESER Aufzeichnung — nie eine Altlast
-        let photoData: Data? = WorkoutPhotoService.activePhotoData(recordingId: rid)
-            ?? photo.flatMap { WorkoutPhotoService.prepare($0) }
+        let workouts = WorkoutUseCases()
+        let photoData: Data? = workouts.activePhoto(recordingId: rid)
+            ?? photo.flatMap { workouts.preparePhoto($0) }
 
-        /// Vorübergehender Fehler: Training UND Foto in die Warteschlange — das
-        /// Backend dedupliziert über die Aufzeichnungs-ID, Nachreichen ist sicher.
-        func enqueueAndFinish(_ message: String) async {
-            var queued = payload
-            if let photoData { queued.photoFile = WorkoutUploadService.shared.stashPhoto(photoData) }
-            guard WorkoutUploadService.shared.queue(queued) else {
+
+        Task {
+            switch await WorkoutUseCases().save(payload, photoData: photoData, recordingId: rid) {
+            case .saved:
+                complete()
+            case .queued(let reason):
+                // Training UND Foto liegen in der Warteschlange
+                saveError = Self.queuedMessage(reason)
+                // isSaving bleibt gesetzt: kein zweiter Tipp im Wartefenster
+                try? await Task.sleep(nanoseconds: 2_500_000_000)
+                complete()
+            case .rejected(let reason):
+                // Erneutes Senden hilft nicht: nicht still einreihen.
+                // Der Snapshot bleibt, bis gespeichert oder verworfen wird.
+                saveError = "Training wurde nicht angenommen: \(reason). Du kannst es erneut versuchen oder verwerfen."
+                isSaving = false
+            case .notQueued:
                 // Nicht eingereiht: Snapshot bleibt, Wiederherstellung greift
                 saveError = "Training konnte nicht zwischengespeichert werden — bitte erneut versuchen."
                 isSaving = false
-                return
             }
-            WorkoutPhotoService.clearActivePhoto(recordingId: rid)
-            WorkoutRecorder.clearSnapshot(recordingId: rid)
-            saveError = message
-            // isSaving bleibt gesetzt: kein zweiter Tipp im Wartefenster
-            try? await Task.sleep(nanoseconds: 2_500_000_000)
-            complete()
         }
+    }
 
-        Task {
-            let reviewId: Int?
-            do {
-                reviewId = try await WorkoutUploadService.shared.upload(payload)
-            } catch {
-                switch WorkoutUploadService.classify(error) {
-                case .transient:
-                    await enqueueAndFinish(error is URLError
-                        ? "Kein Netz — Training gespeichert und wird automatisch nachgereicht."
-                        : "Server nicht erreichbar — Training gespeichert und wird automatisch nachgereicht.")
-                case .sessionExpired:
-                    await enqueueAndFinish("Sitzung abgelaufen — Training ist auf dem Gerät gesichert und wird nach dem erneuten Anmelden übertragen.")
-                case .forbidden:
-                    await enqueueAndFinish("Kein Zugriff auf dieses Konto — Training ist auf dem Gerät gesichert und wird nach dem erneuten Anmelden übertragen.")
-                case .rejected(let reason):
-                    // Erneutes Senden hilft nicht: nicht still einreihen.
-                    // Der Snapshot bleibt, bis gespeichert oder verworfen wird.
-                    saveError = "Training wurde nicht angenommen: \(reason). Du kannst es erneut versuchen oder verwerfen."
-                    isSaving = false
-                }
-                return
-            }
-            // Ohne id wäre das Foto nicht zuordenbar → wie vorübergehender
-            // Fehler behandeln, die Dedupe-ID macht den erneuten Upload gefahrlos
-            guard let reviewId else {
-                await enqueueAndFinish("Training wird automatisch nachgereicht.")
-                return
-            }
-
-            if let photoData, let image = UIImage(data: photoData) {
-                do {
-                    try await WorkoutPhotoService.shared.upload(
-                        clientId: clientId, reviewId: reviewId, image: image)
-                } catch {
-                    let name = WorkoutUploadService.shared.stashPhoto(photoData)
-                    WorkoutUploadService.shared.queuePhoto(
-                        clientId: clientId, reviewId: reviewId, photoFile: name)
-                }
-            }
-            WorkoutPhotoService.clearActivePhoto(recordingId: rid)
-            WorkoutRecorder.clearSnapshot(recordingId: rid)
-            complete()
+    private static func queuedMessage(_ reason: WorkoutUseCases.QueueReason) -> String {
+        switch reason {
+        case .noNetwork:
+            "Kein Netz — Training gespeichert und wird automatisch nachgereicht."
+        case .serverUnreachable:
+            "Server nicht erreichbar — Training gespeichert und wird automatisch nachgereicht."
+        case .sessionExpired:
+            "Sitzung abgelaufen — Training ist auf dem Gerät gesichert und wird nach dem erneuten Anmelden übertragen."
+        case .forbidden:
+            "Kein Zugriff auf dieses Konto — Training ist auf dem Gerät gesichert und wird nach dem erneuten Anmelden übertragen."
+        case .missingId:
+            "Training wird automatisch nachgereicht."
         }
     }
 }

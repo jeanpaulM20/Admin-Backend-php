@@ -302,7 +302,7 @@ struct TourDetailView: View {
         error = nil
         isLoading = true
         if isDemo {
-            detail = TourService.demoDetail(tourId)
+            detail = TourUseCases().demoDetail(tourId)
             isLoading = false
             prepareGPX()
             return
@@ -315,7 +315,7 @@ struct TourDetailView: View {
         }
         Task {
             do {
-                detail = try await TourService.shared.detail(clientId: clientId, tourId: tourId)
+                detail = try await TourUseCases().detail(clientId: clientId, tourId: tourId)
                 if detail == nil { error = "Route konnte nicht geladen werden." }
             } catch {
                 self.error = "Route konnte nicht geladen werden."
@@ -327,7 +327,7 @@ struct TourDetailView: View {
 
     private func prepareGPX() {
         guard let d = detail, !d.segments.isEmpty else { return }
-        gpxURL = GPXFile.write(name: d.name, segments: d.segments, elevations: d.elevations)
+        gpxURL = TourUseCases().writeGPX(name: d.name, segments: d.segments, elevations: d.elevations)
     }
 }
 

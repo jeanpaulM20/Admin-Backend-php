@@ -15,12 +15,20 @@ final class SensorSettingsModel {
     private(set) var straps: [DiscoveredStrap] = []
     /// Suche nach neuen Sensoren offen (Liste „In Reichweite")
     private(set) var isAdding = false
-    private(set) var saved: [SavedStrap] = SavedStraps.all
+    private(set) var saved: [SavedStrap]
     /// Gerade verbundener gespeicherter Sensor
     private(set) var connectedId: UUID?
 
     @ObservationIgnored private var hrSource: HeartRateSource?
     @ObservationIgnored private var gpsSource: LocationSource?
+    @ObservationIgnored private let workouts: WorkoutUseCases
+
+    @MainActor
+    init(workouts: WorkoutUseCases? = nil) {
+        let workouts = workouts ?? WorkoutUseCases()
+        self.workouts = workouts
+        saved = workouts.savedStraps
+    }
 
     /// Gurte in Reichweite, die noch nicht gespeichert sind
     var newStraps: [DiscoveredStrap] {
@@ -31,22 +39,23 @@ final class SensorSettingsModel {
     @MainActor
     func start(demo: Bool) {
         guard hrSource == nil else { return }
-        let hr = demo ? SimulatedHeartRateSource() as HeartRateSource : BleHeartRateSource()
+        let hr = workouts.makeSettingsHeartRateSource(demo: demo)
         hr.onStateChange = { [weak self] state in
             guard let self else { return }
             self.hrState = state
-            self.connectedId = (self.hrSource as? BleHeartRateSource)?.connectedId
+            self.connectedId = (self.hrSource as? StrapManaging)?.connectedId
             if !state.isConnected { self.currentHR = nil }
-            self.saved = SavedStraps.all   // Name/zuletzt verbunden nachführen
+            self.saved = self.workouts.savedStraps   // Name/zuletzt verbunden nachführen
         }
         hr.onSample = { [weak self] bpm in self?.currentHR = bpm }
-        (hr as? BleHeartRateSource)?.onStrapsChange = { [weak self] list in
-            self?.straps = list
-            self?.saved = SavedStraps.all   // nachgelesene Seriennummer zeigen
+        (hr as? StrapManaging)?.onStrapsChange = { [weak self] list in
+            guard let self else { return }
+            self.straps = list
+            self.saved = self.workouts.savedStraps   // nachgelesene Seriennummer zeigen
         }
         hrSource = hr
 
-        let gps = demo ? SimulatedLocationSource() as LocationSource : CoreLocationSource()
+        let gps = workouts.makeSettingsLocationSource(demo: demo)
         gps.onStateChange = { [weak self] state in self?.gpsState = state }
         gpsSource = gps
         gps.start()
@@ -56,7 +65,7 @@ final class SensorSettingsModel {
         if demo {
             hr.start()
         } else if !saved.isEmpty {
-            (hr as? BleHeartRateSource)?.startDiscovery()
+            (hr as? StrapManaging)?.startDiscovery()
         }
     }
 
@@ -64,7 +73,7 @@ final class SensorSettingsModel {
     @MainActor
     func beginAdding() {
         isAdding = true
-        (hrSource as? BleHeartRateSource)?.startDiscovery()
+        (hrSource as? StrapManaging)?.startDiscovery()
     }
 
     @MainActor
@@ -72,16 +81,16 @@ final class SensorSettingsModel {
 
     @MainActor
     func add(_ strap: DiscoveredStrap) {
-        (hrSource as? BleHeartRateSource)?.add(strap.id)
-        saved = SavedStraps.all
+        (hrSource as? StrapManaging)?.add(strap.id)
+        saved = workouts.savedStraps
         isAdding = false
     }
 
     @MainActor
     func remove(_ strap: SavedStrap) {
-        (hrSource as? BleHeartRateSource)?.remove(strap.id)
+        (hrSource as? StrapManaging)?.remove(strap.id)
         if connectedId == strap.id { connectedId = nil; currentHR = nil }
-        saved = SavedStraps.all
+        saved = workouts.savedStraps
     }
 
     /// Beim Verlassen der Seite alles freigeben — sonst konkurriert die

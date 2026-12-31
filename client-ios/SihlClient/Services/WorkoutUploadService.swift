@@ -11,26 +11,7 @@ struct WorkoutUploadService {
     static let shared = WorkoutUploadService()
     private init() {}
 
-    struct Payload: Codable {
-        let clientId: String
-        let trainingType: String
-        let startedAt: Date
-        let duration: String
-        let samples: [HrSample]
-        var track: [TrackPoint]? = nil
-        var distanceMeters: Double? = nil
-        var elevationGain: Double? = nil
-        /// Optionales Trainingsfoto: Dateiname der beigelegten JPEG in der
-        /// Warteschlange. So überlebt das Foto Offline-Speicherung und App-Kill.
-        var photoFile: String? = nil
-        /// Idempotenz-Schlüssel (UUID der Aufzeichnung): Backend legt bei
-        /// erneutem Upload kein zweites Training an, sondern liefert die id.
-        var clientRecordingId: String? = nil
-        /// Fehlversuche beim Nachreichen — nach `maxAttempts` wird verworfen,
-        /// sonst würde ein dauerhaft abgelehnter Eintrag bei jedem Start erneut
-        /// hochgeladen (MB-Payloads, für immer).
-        var attempts: Int = 0
-    }
+    typealias Payload = WorkoutPayload
 
     /// Wartender Foto-Upload für den Fall, dass das Training online gespeichert
     /// wurde (reviewId bekannt), der Foto-Upload aber scheiterte.
@@ -105,16 +86,7 @@ struct WorkoutUploadService {
 
     // MARK: - Fehlerart
 
-    enum Failure: Equatable {
-        /// Kein Netz, Timeout, Server 5xx/408/429, unlesbare Antwort
-        case transient
-        /// 401: Token abgelaufen — nach erneutem Login nachreichen
-        case sessionExpired
-        /// 403: kein Zugriff auf dieses Konto (Server prüft Mandant)
-        case forbidden
-        /// Übrige 4xx bzw. inhaltliche Ablehnung — erneutes Senden hilft nicht
-        case rejected(String)
-    }
+    typealias Failure = WorkoutUploadFailure
 
     static func classify(_ error: Error) -> Failure {
         if error is URLError { return .transient }

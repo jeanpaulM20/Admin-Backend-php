@@ -37,11 +37,7 @@ struct PolarStatus {
 @MainActor
 final class PolarAuthSession: NSObject, ASWebAuthenticationPresentationContextProviding {
 
-    enum Outcome {
-        case connected
-        case cancelled
-        case failed(String)
-    }
+    typealias Outcome = PolarAuthOutcome
 
     static let callbackScheme = "sihlmove"
 

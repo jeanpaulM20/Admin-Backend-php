@@ -11,7 +11,11 @@ final class StartViewModel {
     var error: String?
     var startData: StartData?
 
-    private let service = AppointmentService()
+    private let service: any AppointmentPort
+
+    init(appointments: (any AppointmentPort)? = nil) {
+        self.service = appointments ?? Dependencies.current.appointments
+    }
 
     // MARK: - Public
 

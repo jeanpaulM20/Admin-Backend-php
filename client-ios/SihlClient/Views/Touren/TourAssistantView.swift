@@ -314,7 +314,7 @@ struct TourAssistantView: View {
             isThinking = true
             Task {
                 try? await Task.sleep(for: .seconds(1))
-                messages.append(TourAssistantService.demoReply(for: text))
+                messages.append(TourUseCases().demoAssistantReply(for: text))
                 isThinking = false
             }
             return
@@ -323,7 +323,7 @@ struct TourAssistantView: View {
         isThinking = true
         Task {
             do {
-                let reply = try await TourAssistantService.send(clientId: clientId, history: messages)
+                let reply = try await TourUseCases().assistantReply(clientId: clientId, history: messages)
                 messages.append(reply)
             } catch {
                 messages.append(AssistantMessage(
@@ -339,11 +339,6 @@ struct TourAssistantView: View {
 // MARK: - Einwilligung
 
 /// Speicherort der Einwilligung zur KI-Übermittlung.
-enum TourAssistantConsent {
-    static let storageKey = "tourAssistant.aiConsent.v1"
-    static let privacyURL = AppLinks.privacy
-}
-
 /// Hinweis und Einwilligung vor der ersten Nutzung des Assistenten.
 struct TourAssistantConsentView: View {
     let onAccept: () -> Void
@@ -369,7 +364,7 @@ struct TourAssistantConsentView: View {
                 .foregroundStyle(AppColor.text)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Link(destination: TourAssistantConsent.privacyURL) {
+            Link(destination: AppLinks.privacy) {
                 HStack(spacing: 4) {
                     Text("Datenschutz")
                     Image(systemName: "arrow.up.right.square")

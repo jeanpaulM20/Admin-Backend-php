@@ -20,7 +20,7 @@ struct CommentsSheet: View {
     /// Senden/Löschen fehlgeschlagen — Banner über der Eingabe
     @State private var actionError: String?
 
-    private let service = TrainingPlanService()
+    private let service = TrainingPlanUseCases()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -186,7 +186,7 @@ struct CommentsSheet: View {
     private func load() async {
         isLoading = comments.isEmpty
         do {
-            comments  = try await service.getComments(planId: planId, exerciseKey: exerciseKey)
+            comments  = try await service.comments(planId: planId, exerciseKey: exerciseKey)
             loadError = nil
         } catch {
             if comments.isEmpty {

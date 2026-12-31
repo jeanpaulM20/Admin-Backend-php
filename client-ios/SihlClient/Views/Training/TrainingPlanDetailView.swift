@@ -32,14 +32,14 @@ private final class PlanDetailViewModel {
     var commentCounts: [String: Int] = [:]
 
     private let planId:  Int
-    private let service = TrainingPlanService()
+    private let service = TrainingPlanUseCases()
 
     init(planId: Int) { self.planId = planId }
 
     func load() async {
         isLoading = plan == nil; error = nil
         do {
-            let p = try await service.getPlan(planId)
+            let p = try await service.plan(planId)
             likes = p.clientLikes
             await loadCommentCounts()
             plan      = p
@@ -53,7 +53,7 @@ private final class PlanDetailViewModel {
 
     func loadCommentCounts() async {
         guard planId > 0 else { return }
-        if let counts = try? await service.getCommentCounts(planId: planId) {
+        if let counts = try? await service.commentCounts(planId: planId) {
             commentCounts = counts
         }
     }
@@ -91,7 +91,6 @@ struct TrainingPlanDetailView: View {
     /// Offenes Übungsbild im Vollbild — hier statt in der Karte präsentiert,
     /// damit ein Neuladen des Plans (SSE) das offene Bild nicht schliesst
     @State private var viewerItem: ExerciseImageItem?
-    @State private var sse = SSEClient()
 
     init(planId: Int, planName: String?, exerciseIdMap: [String: Int]) {
         self.planId        = planId
@@ -125,11 +124,7 @@ struct TrainingPlanDetailView: View {
         .task {
             await vm.load()
             guard !Task.isCancelled else { return }
-            await subscribeRealtime()
-            while !Task.isCancelled {
-                try? await Task.sleep(nanoseconds: 3_600_000_000_000)
-            }
-            await sse.disconnect()
+            await listenRealtime()
         }
         .onAppear { timer.attach() }
         .onDisappear {
@@ -154,15 +149,14 @@ struct TrainingPlanDetailView: View {
 
     /// Pendant zu Flutter `_subscribeRealtime()` — lädt den Plan bei
     /// `plan_updated` / `plan_comment` Events auf `client_<clientId>` neu.
-    private func subscribeRealtime() async {
+    private func listenRealtime() async {
         guard let clientId = auth.clientId,
               let token = auth.token, !token.isEmpty else { return }
-        // Nur das ViewModel schwach halten — kein Zyklus über die View
-        await sse.connect(channel: "client_\(clientId)", token: token) {
-            [weak vm] eventType in
-            guard eventType == "plan_updated" || eventType == "plan_comment",
-                  let vm else { return }
-            Task { @MainActor in await vm.load() }
+        // Der Strom endet mit dieser Task — keine verwaiste Verbindung
+        for await eventType in TrainingPlanUseCases().events(clientId: clientId, token: token) {
+            guard !Task.isCancelled else { return }
+            guard eventType == "plan_updated" || eventType == "plan_comment" else { continue }
+            await vm.load()
         }
     }
 
@@ -563,8 +557,8 @@ private struct ExerciseTile: View {
         // behält das Bild, solange Platz ist — erneutes Aufklappen ist sofort da)
         .task(id: isExpanded ? imageURL.map { "\($0)|\(auth.token ?? "")" } : nil) {
             guard isExpanded, let imageURL else { previewImage = nil; return }
-            if let hit = TokenImageStore.shared.cached(imageURL) { previewImage = hit; return }
-            let loaded = await TokenImageStore.shared.image(for: imageURL, token: auth.token)
+            if let hit = RemoteImages().cached(imageURL) { previewImage = hit; return }
+            let loaded = await RemoteImages().image(for: imageURL, token: auth.token)
             withAnimation(.easeInOut(duration: 0.2)) { previewImage = loaded }
         }
     }

@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Pendant zu `_ChatThread` in Flutter `chat_screen.dart`.
 /// Zeigt Nachrichten mit Datum-Separatoren, Bubbles, Datenkarten und Kreis-Gruppen.
-/// Realtime-Updates via SSE (`SSEClient`).
+/// Realtime-Updates via SSE.
 struct ChatThreadView: View {
     let trainerId:      String
     let trainerName:    String
@@ -182,7 +182,7 @@ struct ChatThreadView: View {
         }
         isLoading = true
         do {
-            let fresh = try await ChatService.shared.getMessages(clientId: clientId, trainerId: trainerId)
+            let fresh = try await ChatUseCases().messages(clientId: clientId, trainerId: trainerId)
             guard !Task.isCancelled else { return }
             messages  = fresh
             loadError = nil
@@ -203,10 +203,10 @@ struct ChatThreadView: View {
     /// Bei jedem Chat-Event neu laden und als gelesen markieren (wie Flutter `_refresh`).
     private func subscribeRealtime() async {
         guard let clientId, let token = auth.token, !token.isEmpty else { return }
-        for await eventType in SSEClient.events(channel: "client_\(clientId)", token: token) {
+        for await eventType in ChatUseCases().events(clientId: clientId, token: token) {
             guard !Task.isCancelled else { return }
             guard eventType == "chat" else { continue }
-            guard let fresh = try? await ChatService.shared.getMessages(
+            guard let fresh = try? await ChatUseCases().messages(
                 clientId: clientId, trainerId: trainerId) else { continue }
             guard !Task.isCancelled else { return }
             messages = fresh
@@ -229,7 +229,7 @@ struct ChatThreadView: View {
         let savedText = messageText
         messageText = ""
         do {
-            if let msg = try await ChatService.shared.sendMessage(
+            if let msg = try await ChatUseCases().send(
                 clientId: clientId, trainerId: trainerId, text: text),
                // SSE-Reload kann die Nachricht schon geliefert haben
                !messages.contains(where: { $0.id == msg.id }) {

@@ -5,7 +5,7 @@ import Observation
 @MainActor
 @Observable
 final class LibreViewModel {
-    private let repo = LibreRepository()
+    private let repo: any LibrePort
 
     private(set) var readings: [GlucoseReading] = []
     private(set) var isLoggedIn = false
@@ -16,11 +16,13 @@ final class LibreViewModel {
 
     var latestReading: GlucoseReading? { readings.last }
 
-    init() {
+    init(libre: (any LibrePort)? = nil) {
+        let repo = libre ?? Dependencies.current.makeLibre()
+        self.repo = repo
         guard AppFeatures.glucose else {
             // Funktion ausgeblendet: nichts laden, Altdaten bisheriger
             // Tester einmalig entfernen (Datenschutz)
-            LibreStorageService().purgeIfPresent()
+            repo.purgeStoredData()
             return
         }
         Task { await initialize() }

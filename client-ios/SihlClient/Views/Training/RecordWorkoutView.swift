@@ -375,19 +375,11 @@ struct RecordWorkoutView: View {
     // MARK: Helfer
 
     static func makeHeartRateSource(demo: Bool) -> HeartRateSource {
-        #if targetEnvironment(simulator)
-        return SimulatedHeartRateSource()
-        #else
-        return demo ? SimulatedHeartRateSource() : BleHeartRateSource()
-        #endif
+        WorkoutUseCases().makeHeartRateSource(demo: demo)
     }
 
     static func makeLocationSource(demo: Bool) -> LocationSource {
-        #if targetEnvironment(simulator)
-        return SimulatedLocationSource()
-        #else
-        return demo ? SimulatedLocationSource() : CoreLocationSource()
-        #endif
+        WorkoutUseCases().makeLocationSource(demo: demo)
     }
 
     static func format(_ t: TimeInterval) -> String {
@@ -425,7 +417,7 @@ private struct RecoveryAlert: ViewModifier {
             }
             Button("Verwerfen", role: .destructive) {
                 WorkoutRecorder.clearSnapshot(recordingId: snap.recordingId)
-                WorkoutPhotoService.clearActivePhoto(recordingId: snap.recordingId)
+                WorkoutUseCases().clearActivePhoto(recordingId: snap.recordingId)
                 recovered = nil
             }
             Button("Später", role: .cancel) {}
@@ -447,7 +439,8 @@ private struct RecoveryAlert: ViewModifier {
         // Sonst nichts löschen — der Snapshot gehört einem echten Konto.
         guard !isDemo, let clientId, let rid,
               snap.ownerClientId == nil || snap.ownerClientId == clientId else { return }
-        var payload = WorkoutUploadService.Payload(
+        let workouts = WorkoutUseCases()
+        var payload = WorkoutUseCases.Payload(
             clientId: clientId,
             trainingType: snap.activity.rawValue,
             startedAt: snap.startedAt,
@@ -458,43 +451,17 @@ private struct RecoveryAlert: ViewModifier {
             elevationGain: snap.elevationGain
         )
         payload.clientRecordingId = rid
-        let photoData = WorkoutPhotoService.activePhotoData(recordingId: rid)
+        let photoData = workouts.activePhoto(recordingId: rid)
         RecoveryUploads.inFlight.insert(rid)
         Task { @MainActor in
             defer { RecoveryUploads.inFlight.remove(rid) }
-            let reviewId: Int?
-            do {
-                reviewId = try await WorkoutUploadService.shared.upload(payload)
-            } catch {
-                if case .rejected(let reason) = WorkoutUploadService.classify(error) {
-                    // Endgültig abgelehnt: Snapshot bleibt, Nutzer entscheidet
-                    failure = "\(reason). Das Training bleibt auf dem Gerät, bis du es verwirfst."
-                    return
-                }
-                reviewId = nil
+            // Gespeichert oder eingereiht: Sicherungskopie und Foto räumt der
+            // Anwendungsfall auf. Nicht eingereiht: Snapshot bleibt liegen.
+            if case .rejected(let reason) = await workouts.save(
+                payload, photoData: photoData, recordingId: rid) {
+                // Endgültig abgelehnt: Snapshot bleibt, Nutzer entscheidet
+                failure = "\(reason). Das Training bleibt auf dem Gerät, bis du es verwirfst."
             }
-            guard let reviewId else {
-                // Netz/Sitzung oder ohne id: Training UND Foto in die Warteschlange
-                if let photoData {
-                    payload.photoFile = WorkoutUploadService.shared.stashPhoto(photoData)
-                }
-                guard WorkoutUploadService.shared.queue(payload) else { return }
-                WorkoutPhotoService.clearActivePhoto(recordingId: rid)
-                WorkoutRecorder.clearSnapshot(recordingId: rid)
-                return
-            }
-            if let photoData, let image = UIImage(data: photoData) {
-                do {
-                    try await WorkoutPhotoService.shared.upload(
-                        clientId: clientId, reviewId: reviewId, image: image)
-                } catch {
-                    let name = WorkoutUploadService.shared.stashPhoto(photoData)
-                    WorkoutUploadService.shared.queuePhoto(
-                        clientId: clientId, reviewId: reviewId, photoFile: name)
-                }
-            }
-            WorkoutPhotoService.clearActivePhoto(recordingId: rid)
-            WorkoutRecorder.clearSnapshot(recordingId: rid)
         }
     }
 }

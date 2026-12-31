@@ -223,7 +223,7 @@ struct TourDiscoveryView: View {
         }
         .fileImporter(isPresented: $showImporter,
                       allowedContentTypes: [UTType(filenameExtension: "gpx") ?? .xml]) { result in
-            if case .success(let url) = result, let detail = GPXFile.parse(url: url) {
+            if case .success(let url) = result, let detail = TourUseCases().readGPX(url: url) {
                 generatedDetail = detail
             } else {
                 notice = "GPX-Datei konnte nicht gelesen werden."
@@ -236,7 +236,7 @@ struct TourDiscoveryView: View {
         content
         .sheet(isPresented: $showSavedRoutes) {
             SavedRoutesSheet(
-                repository: SavedRouteRepository(clientId: auth.clientId, isDemo: isDemo),
+                repository: TourUseCases().savedRoutes(clientId: auth.clientId, isDemo: isDemo),
                 onOpen: { detail in
                     showSavedRoutes = false
                     generatedDetail = detail
@@ -875,7 +875,7 @@ struct TourDiscoveryView: View {
         previewCache = [:]
         if isDemo {
             isLoading = false
-            tours = TourService.demoTours(activity: activity)
+            tours = TourUseCases().demoTours(activity: activity)
             visibleTourId = tours.first?.id
             loadPreview(for: visibleTourId)
             return
@@ -886,7 +886,7 @@ struct TourDiscoveryView: View {
         let radius = radiusKm, act = activity
         loadTask = Task {
             do {
-                let result = try await TourService.shared.tours(
+                let result = try await TourUseCases().tours(
                     clientId: clientId, lat: lat, lon: lon, radiusKm: radius, activity: act)
                 guard !Task.isCancelled else { return }
                 tours = result
@@ -953,13 +953,13 @@ struct TourDiscoveryView: View {
     private func loadPreview(for id: String?) {
         guard let id, previewCache[id] == nil, !loadingPreviews.contains(id) else { return }
         if isDemo {
-            previewCache[id] = TourService.demoDetail(id)
+            previewCache[id] = TourUseCases().demoDetail(id)
             return
         }
         guard let clientId = auth.clientId else { return }
         loadingPreviews.insert(id)
         Task {
-            if let detail = try? await TourService.shared.detail(clientId: clientId, tourId: id) {
+            if let detail = try? await TourUseCases().detail(clientId: clientId, tourId: id) {
                 previewCache[id] = detail
             }
             loadingPreviews.remove(id)
@@ -1223,7 +1223,7 @@ private struct PlanTourSheet: View {
     private func generate() {
         error = nil
         if isDemo {
-            onDone(TourService.demoRoundtrip(lat: center.latitude, lon: center.longitude,
+            onDone(TourUseCases().demoRoundtrip(lat: center.latitude, lon: center.longitude,
                                              distanceKm: distanceKm, activity: chosenActivity))
             return
         }
@@ -1232,7 +1232,7 @@ private struct PlanTourSheet: View {
         generateTask?.cancel()
         generateTask = Task {
             do {
-                let detail = try await TourService.shared.roundtrip(
+                let detail = try await TourUseCases().roundtrip(
                     clientId: clientId, lat: center.latitude, lon: center.longitude,
                     distanceKm: distanceKm, activity: chosenActivity)
                 // Sheet inzwischen geschlossen → Ergebnis nicht mehr öffnen

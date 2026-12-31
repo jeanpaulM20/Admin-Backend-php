@@ -22,7 +22,7 @@ struct ProfileView: View {
 
     /// Gespeicherte Herzfrequenz-Sensoren (beim Erscheinen nachgeführt,
     /// z. B. nach Rückkehr aus Profil → Sensoren)
-    @State private var savedStraps: [SavedStrap] = SavedStraps.all
+    @State private var savedStraps: [SavedStrap] = WorkoutUseCases().savedStraps
 
     // Push Notifications
     @State private var pushEnabled  = false
@@ -53,7 +53,7 @@ struct ProfileView: View {
         }
         .navigationTitle("Profil")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { savedStraps = SavedStraps.all }
+        .onAppear { savedStraps = WorkoutUseCases().savedStraps }
         .task {
             if vm.data == nil, let id = auth.clientId {
                 await vm.load(clientId: id)
@@ -466,9 +466,9 @@ struct ProfileView: View {
     }
 
     private func refreshPushStatus() async {
-        let status = await PushNotificationService.shared.authorizationStatus()
-        pushDenied  = (status == .denied)
-        pushEnabled = await PushNotificationService.shared.isEnabled
+        let status = await AccountUseCases().pushStatus()
+        pushDenied  = status.denied
+        pushEnabled = status.enabled
     }
 
     private func togglePush(enable: Bool) async {
@@ -481,12 +481,12 @@ struct ProfileView: View {
                     await UIApplication.shared.open(url)
                 }
             } else {
-                let ok = await PushNotificationService.shared.requestAndRegister(clientId: id)
+                let ok = await AccountUseCases().enablePush(clientId: id)
                 pushEnabled = ok
                 await refreshPushStatus()
             }
         } else {
-            await PushNotificationService.shared.disable(clientId: id)
+            await AccountUseCases().disablePush(clientId: id)
             pushEnabled = false
             await refreshPushStatus()
         }

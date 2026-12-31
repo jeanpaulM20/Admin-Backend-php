@@ -20,8 +20,13 @@ final class ProfileViewModel {
     var polarLastSync: Date?
     var polarLoading    = false
 
-    private let service = ProfileService()
-    private let polarAuth = PolarAuthSession()
+    private let service: any ProfilePort
+    private let polarAuth: any PolarAuthPort
+
+    init(profile: (any ProfilePort)? = nil, polarAuth: (any PolarAuthPort)? = nil) {
+        self.service = profile ?? Dependencies.current.profile
+        self.polarAuth = polarAuth ?? Dependencies.current.makePolarAuth()
+    }
 
     // MARK: - Laden
 

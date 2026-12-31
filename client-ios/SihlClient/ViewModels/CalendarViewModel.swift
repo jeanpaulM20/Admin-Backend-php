@@ -68,8 +68,13 @@ final class CalendarViewModel {
         return cal.date(from: c) ?? Date()
     }()
 
-    private let apptService = AppointmentService()
-    private let prefService  = PreferenceService()
+    private let apptService: any AppointmentPort
+    private let prefService: any PreferencePort
+
+    init(appointments: (any AppointmentPort)? = nil, preferences: (any PreferencePort)? = nil) {
+        self.apptService = appointments ?? Dependencies.current.appointments
+        self.prefService = preferences ?? Dependencies.current.makePreferences()
+    }
 
     // MARK: - Load
 

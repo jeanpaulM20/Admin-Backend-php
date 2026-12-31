@@ -156,7 +156,7 @@ struct CreditsView: View {
     private func orderOnInvoice(_ pkg: CreditPackage) async {
         purchasing = true
         do {
-            let r = try await CreditsService.shared.purchasePackage(
+            let r = try await AccountUseCases().purchasePackage(
                 clientId: auth.clientId ?? "", packageId: pkg.id)
             showToast(r.message, ok: r.success)
             if r.success { await credits.fetch(clientId: auth.clientId ?? "") }
