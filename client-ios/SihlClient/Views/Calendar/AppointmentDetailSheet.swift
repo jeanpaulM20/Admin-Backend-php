@@ -184,12 +184,12 @@ struct AppointmentDetailSheet: View {
 
     // MARK: - iCal
 
-    /// Lädt die .ics per `APIClient` (Token im Header) und legt sie als
+    /// Lädt die .ics über den `AppointmentService` und legt sie als
     /// temporäre Datei ab — Safari-Aufruf mit `?token=` entfällt.
     private func loadICS() async {
         icsFailed = false
         do {
-            let data = try await APIClient.shared.get("api/training/\(appointment.id)/ical")
+            let data = try await AppointmentService().icsData(appointmentId: "\(appointment.id)")
             let url = FileManager.default.temporaryDirectory
                 .appendingPathComponent("SIHLTRAINING-Termin-\(appointment.id).ics")
             try data.write(to: url, options: [.atomic, .completeFileProtection])

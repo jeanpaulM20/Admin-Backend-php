@@ -42,6 +42,11 @@ struct AppointmentService {
         _ = try await APIClient.shared.post("api/client/appointment/\(clientId)", body: body)
     }
 
+    /// Termin als iCal-Datei (.ics), Token im Header.
+    func icsData(appointmentId: String) async throws -> Data {
+        try await APIClient.shared.get("api/training/\(appointmentId)/ical")
+    }
+
     /// Gibt den vollen Response-Body zurück (enthält `creditRefunded`), oder `nil` wenn
     /// `success != true` — analog zur Flutter-Implementierung.
     func cancelAppointment(clientId: String, appointmentId: String) async throws -> [String: Any]? {

@@ -106,7 +106,7 @@ actor PushNotificationService {
     /// Logout: beim Backend abmelden (solange das Token noch gilt), lokales
     /// Token und Einstellungen verwerfen, clientId zurücksetzen.
     func logoutCleanup(clientId: String?) async {
-        if let clientId, !clientId.isEmpty, clientId != AuthViewModel.demoClientId {
+        if let clientId, !clientId.isEmpty, clientId != DemoAccount.clientId {
             await unsubscribe(clientId: clientId)
         } else {
             UserDefaults.standard.removeObject(forKey: tokenKey)

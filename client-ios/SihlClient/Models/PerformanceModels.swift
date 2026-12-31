@@ -1,5 +1,4 @@
 import Foundation
-import SwiftUI
 
 // MARK: - MetricHistoryPoint
 
@@ -64,11 +63,12 @@ struct PerformanceItem: Hashable {
         return ["gewicht", "fett", "bmi", "puls", "umfang", "taille"].contains { n.contains($0) }
     }
 
-    /// Farbe codiert die Bedeutung (Fortschritt grün, Rückschritt rot),
-    /// nicht das Vorzeichen — in Liste und Detail gleich.
-    var changeColor: Color {
-        guard let direction = changeDirection else { return AppColor.muted }
-        return (direction == .down) == lowerIsBetter ? AppColor.green : AppColor.red
+    /// Fortschritt oder Rückschritt — nach Bedeutung, nicht nach Vorzeichen.
+    /// `nil`, wenn sich die Richtung nicht ablesen lässt. Die Farbe dazu
+    /// vergibt die Oberfläche (`PerformanceColors.swift`).
+    var isImprovement: Bool? {
+        guard let direction = changeDirection else { return nil }
+        return (direction == .down) == lowerIsBetter
     }
 }
 
@@ -201,15 +201,6 @@ struct TrainingReview: Identifiable, Hashable {
         if t < 200 { return "Hart" }
         if t < 300 { return "Sehr hart" }
         return "Extrem"
-    }
-
-    static func trimpColor(_ t: Double) -> Color {
-        if t < 50  { return Color(hex: 0x4CAF50) }
-        if t < 100 { return Color(hex: 0x8BC34A) }
-        if t < 150 { return Color(hex: 0xFFC107) }
-        if t < 200 { return Color(hex: 0xFF9800) }
-        if t < 300 { return Color(hex: 0xFF5722) }
-        return Color(hex: 0xF44336)
     }
 
     // Hashable

@@ -284,13 +284,10 @@ struct ExerciseBadge: View {
         liked ? AppColor.green : disliked ? AppColor.red : color
     }
 
-    /// Bild-URL einer Übung — das Backend liefert unter icon.png das Bild in
-    /// voller Grösse (1024 px bei KI-Bildern). Kacheln laden daraus ein
-    /// Thumbnail, Vorschau und Vollbild das volle Bild.
+    /// Bild-URL einer Übung. Kacheln laden daraus ein Thumbnail, Vorschau
+    /// und Vollbild das volle Bild.
     static func imageURL(exerciseId: Int) -> String {
-        let base = APIConfig.baseURL.absoluteString
-            .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-        return "\(base)/api/exercise/\(exerciseId)/icon.png"
+        TokenImageStore.exerciseImageURL(exerciseId: exerciseId)
     }
 
     var body: some View {

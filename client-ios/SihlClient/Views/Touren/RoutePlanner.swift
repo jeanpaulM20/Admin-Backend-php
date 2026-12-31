@@ -437,17 +437,12 @@ final class RoutePlannerModel {
                 for (i, meters) in planned.offRouteM.enumerated() where i < snapshot.count {
                     if let meters, meters > Self.offRouteThresholdM { offRoute[snapshot[i].id] = meters }
                 }
+            } catch let point as UnreachableRoutePoint where snapshot.indices.contains(point.index) {
+                guard !Task.isCancelled else { return }
+                unreachableID = snapshot[point.index].id
+                self.error = "\(label(of: snapshot[point.index])) ist nicht erreichbar — verschieben oder löschen."
             } catch {
                 guard !Task.isCancelled else { return }
-                // 422 mit pointIndex: genau dieser Punkt ist nicht erreichbar
-                if let api = error as? APIError, api.statusCode == 422,
-                   let body = api.body,
-                   let json = try? JSONSerialization.jsonObject(with: body) as? [String: Any],
-                   let index = json["pointIndex"] as? Int, snapshot.indices.contains(index) {
-                    unreachableID = snapshot[index].id
-                    self.error = "\(label(of: snapshot[index])) ist nicht erreichbar — verschieben oder löschen."
-                    return
-                }
                 let (message, retryable) = Self.classify(error)
                 self.error = message
                 canRetry = retryable
@@ -460,6 +455,9 @@ final class RoutePlannerModel {
         if let url = error as? URLError,
            [.notConnectedToInternet, .networkConnectionLost, .dataNotAllowed].contains(url.code) {
             return ("Kein Netz — die Route kann gerade nicht berechnet werden.", true)
+        }
+        if let point = error as? UnreachableRoutePoint, !point.message.isEmpty {
+            return (point.message, false)
         }
         if let api = error as? APIError {
             // 400/422: fachliche Antwort des Servers (Punkte, keine Route) — kein Retry

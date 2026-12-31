@@ -451,6 +451,7 @@ struct TourService {
     }
 
     /// Routenplaner: Start → Zwischenpunkte → Ziel in dieser Reihenfolge,
+    /// Wirft `UnreachableRoutePoint`, wenn ein einzelner Punkt nicht erreichbar ist.
     /// Wegeführung je Aktivität (BRouter, inkl. Höhen und Abstieg).
     /// `roundtrip` führt vom letzten Punkt zurück zum Start.
     func plannedRoute(clientId: String, points: [CLLocationCoordinate2D],
@@ -460,9 +461,20 @@ struct TourService {
             "activity": activity.rawValue,
             "roundtrip": roundtrip,
         ]
-        guard let json = try await APIClient.shared
-            .postJSONObject("/api/client/tours/route/\(clientId)", body: body, timeout: 45),
-              let detail = TourDetail(json: json) else { return nil }
+        let response: [String: Any]?
+        do {
+            response = try await APIClient.shared
+                .postJSONObject("/api/client/tours/route/\(clientId)", body: body, timeout: 45)
+        } catch let api as APIError where api.statusCode == 422 {
+            // 422 mit pointIndex: genau dieser Punkt ist nicht erreichbar
+            if let raw = api.body,
+               let info = try? JSONSerialization.jsonObject(with: raw) as? [String: Any],
+               let index = info["pointIndex"] as? Int {
+                throw UnreachableRoutePoint(index: index, message: api.message)
+            }
+            throw api
+        }
+        guard let json = response, let detail = TourDetail(json: json) else { return nil }
         let off = (json["waypoints"] as? [[String: Any]] ?? []).map { Int("\($0["offRouteM"] ?? "")") }
         return PlannedRoute(detail: detail, offRouteM: off)
     }
@@ -607,4 +619,12 @@ struct TourService {
             "segments": [seg],
         ])!
     }
+}
+
+/// Routenplaner: Der Punkt mit diesem Index (in der gesendeten Reihenfolge)
+/// ist für die gewählte Aktivität nicht erreichbar.
+struct UnreachableRoutePoint: Error {
+    let index: Int
+    /// Meldung des Servers, falls der Index zu keinem Punkt mehr passt.
+    let message: String
 }

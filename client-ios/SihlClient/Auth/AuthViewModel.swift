@@ -17,7 +17,7 @@ final class AuthViewModel {
         static let clientId = "client_id"    // UserDefaults
     }
 
-    nonisolated static let demoClientId = "demo"
+    nonisolated static let demoClientId = DemoAccount.clientId
 
     private(set) var token: String?
     private(set) var clientId: String?

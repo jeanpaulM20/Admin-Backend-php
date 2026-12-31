@@ -21,6 +21,14 @@ import UIKit
 actor TokenImageStore {
     static let shared = TokenImageStore()
 
+    /// Bild-URL einer Übung — das Backend liefert unter icon.png das Bild in
+    /// voller Grösse (1024 px bei KI-Bildern).
+    nonisolated static func exerciseImageURL(exerciseId: Int) -> String {
+        let base = APIConfig.baseURL.absoluteString
+            .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        return "\(base)/api/exercise/\(exerciseId)/icon.png"
+    }
+
     /// Fertige Bilder je Schlüssel (`url` = Vollbild, `url#px` = Thumbnail).
     /// NSCache ist threadsicher — darum auch ohne Actor-Hop lesbar.
     // NSCache ist threadsicher, aber nicht als Sendable markiert
