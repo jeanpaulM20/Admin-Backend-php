@@ -71,6 +71,14 @@ import Foundation
         ])]
     }
 
+    /// Zeitstempel eines Demo-Messpunkts: alle 30 Sekunden ab `startMinute`
+    /// (Minuten seit Mitternacht, UTC), damit die Zeitachse durchläuft.
+    private static func demoTime(day: String, startMinute: Int, index: Int) -> String {
+        let seconds = startMinute * 60 + index * 30
+        return String(format: "%@T%02d:%02d:%02d.000Z",
+                      day, seconds / 3600, seconds / 60 % 60, seconds % 60)
+    }
+
     private static func demoReviews() -> [TrainingReview] {
         // HR-Kurve: 120 Punkte, Aufwärmen → Intervalle → Cooldown
         var chart: [[String: Any]] = []
@@ -78,7 +86,7 @@ import Foundation
             let base = 105.0 + 55.0 * sin(Double(i) / 120.0 * .pi)
             let interval = i > 30 && i < 100 ? 12.0 * sin(Double(i) / 6.0) : 0
             chart.append([
-                "t": String(format: "2026-08-20T18:%02d:00.000Z", i % 60),
+                "t": demoTime(day: "2026-08-20", startMinute: 18 * 60, index: i),
                 "v": (base + interval).rounded(),
             ])
         }
@@ -93,7 +101,7 @@ import Foundation
                 "trainingType": "Grundlagenausdauer", "duration": "00:45:00",
                 "hrMax": 148, "hrAvg": 126,
                 "chart": (0..<90).map { i in
-                    ["t": String(format: "2026-08-14T07:%02d:00.000Z", i % 60),
+                    ["t": demoTime(day: "2026-08-14", startMinute: 7 * 60 + 30, index: i),
                      "v": (118.0 + 18.0 * sin(Double(i) / 90.0 * .pi)).rounded()]
                 },
             ]),

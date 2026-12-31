@@ -48,11 +48,27 @@ struct PerformanceItem: Hashable {
     static func == (l: Self, r: Self) -> Bool { l.name == r.name }
     func hash(into hasher: inout Hasher) { hasher.combine(name) }
 
-    /// Farbe für change-Wert (+ = grün, - = rot).
+    enum ChangeDirection { case up, down }
+
+    /// Richtung der Veränderung, `nil` wenn sie sich nicht ablesen lässt.
+    var changeDirection: ChangeDirection? {
+        let c = change.lowercased()
+        if c == "up" || c == "increase" || c.hasPrefix("+") { return .up }
+        if c == "down" || c == "decrease" || c.hasPrefix("-") { return .down }
+        return nil
+    }
+
+    /// Bei diesen Metriken ist ein Rückgang ein Fortschritt (Ziel: weniger).
+    var lowerIsBetter: Bool {
+        let n = name.lowercased()
+        return ["gewicht", "fett", "bmi", "puls", "umfang", "taille"].contains { n.contains($0) }
+    }
+
+    /// Farbe codiert die Bedeutung (Fortschritt grün, Rückschritt rot),
+    /// nicht das Vorzeichen — in Liste und Detail gleich.
     var changeColor: Color {
-        if change.hasPrefix("+") || change == "up"   { return .green }
-        if change.hasPrefix("-") || change == "down"  { return .red   }
-        return AppColor.muted
+        guard let direction = changeDirection else { return AppColor.muted }
+        return (direction == .down) == lowerIsBetter ? AppColor.green : AppColor.red
     }
 }
 

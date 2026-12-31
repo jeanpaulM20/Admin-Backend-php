@@ -141,7 +141,9 @@ struct TrainingCompareView: View {
         .chartXScale(domain: 0...100)
         .chartXAxis {
             AxisMarks(values: [0.0, 50.0, 100.0]) { value in
-                AxisValueLabel {
+                // Randmarken nach innen ausrichten, sonst fällt «100%» weg.
+                let v = value.as(Double.self) ?? 50
+                AxisValueLabel(anchor: v >= 100 ? .topTrailing : v <= 0 ? .topLeading : .top) {
                     if let v = value.as(Double.self) {
                         Text("\(Int(v))%")
                             .font(.app(10))

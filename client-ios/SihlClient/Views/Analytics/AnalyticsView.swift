@@ -211,24 +211,14 @@ struct PerformanceItemRow: View {
         }
     }
 
-    /// Bei diesen Metriken ist ein Rückgang ein Fortschritt (Ziel: weniger).
-    private var lowerIsBetter: Bool {
-        let n = item.name.lowercased()
-        return ["gewicht", "fett", "bmi", "puls", "umfang", "taille"].contains { n.contains($0) }
-    }
-
     @ViewBuilder
     private var changeIcon: some View {
-        let c = item.change.lowercased()
-        let isUp   = c == "up" || c == "increase" || c == "+" || (c.hasPrefix("+") && c.count > 1)
-        let isDown = c == "down" || c == "decrease" || c == "-" || c.hasPrefix("-")
-        if isUp || isDown {
+        if let direction = item.changeDirection {
             // Farbe codiert die Bedeutung (Fortschritt/Rückschritt),
             // der Pfeil die Richtung — nicht beides dasselbe.
-            let improving = isDown == lowerIsBetter
-            Image(systemName: isUp ? "arrow.up" : "arrow.down")
+            Image(systemName: direction == .up ? "arrow.up" : "arrow.down")
                 .font(.caption)
-                .foregroundStyle(improving ? AppColor.green : AppColor.red)
+                .foregroundStyle(item.changeColor)
         } else if !item.change.isEmpty && item.change != "0" {
             Text(item.change).font(.caption.bold()).foregroundStyle(item.changeColor)
         }
